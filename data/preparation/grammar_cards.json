@@ -1,0 +1,1083 @@
+[
+  {
+    "id": "topic",
+    "forms": [
+      "-은",
+      "-는"
+    ],
+    "meaning": "topic",
+    "attach_uz": "Undoshdan keyin 은, unlidan keyin 는",
+    "rule_uz": "Suhbat nima haqida ekanini yoki qiyosni ko‘rsatadi.",
+    "contrast_uz": "O‘zbekchada mavzu ko‘pincha so‘z tartibi orqali bilinadi.",
+    "limits_uz": "Mavzu har doim grammatik ega bo‘lavermaydi.",
+    "examples": [
+      {
+        "ko": "커피는 마셔요.",
+        "uz": "Qahva ichaman."
+      },
+      {
+        "ko": "음악은 좋아해요.",
+        "uz": "Musiqani yaxshi ko‘raman."
+      }
+    ],
+    "mistake": {
+      "ko": "음악는 좋아해요.",
+      "fix": "음악은 좋아해요.",
+      "why_uz": "음악 oxiri undosh."
+    },
+    "compare": [
+      "subject"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "subject",
+    "forms": [
+      "-이",
+      "-가"
+    ],
+    "meaning": "subject",
+    "attach_uz": "Undoshdan keyin 이, unlidan keyin 가",
+    "rule_uz": "Kim yoki nima harakat qilganini yoki holatda ekanini ko‘rsatadi.",
+    "contrast_uz": "O‘zbekchada ega uchun odatda alohida yuklama ishlatilmaydi.",
+    "limits_uz": "제가 va 내가 kabi qisqargan shakllar bor.",
+    "examples": [
+      {
+        "ko": "불이 켜졌어요.",
+        "uz": "Chiroq yondi."
+      },
+      {
+        "ko": "고양이가 뛰어요.",
+        "uz": "Mushuk yuguryapti."
+      }
+    ],
+    "mistake": {
+      "ko": "고양이이 뛰어요.",
+      "fix": "고양이가 뛰어요.",
+      "why_uz": "고양이 oxiri unli."
+    },
+    "compare": [
+      "topic"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "object",
+    "forms": [
+      "-을",
+      "-를"
+    ],
+    "meaning": "object",
+    "attach_uz": "Undoshdan keyin 을, unlidan keyin 를",
+    "rule_uz": "O‘timli fe’lning bevosita to‘ldiruvchisini belgilaydi.",
+    "contrast_uz": "O‘zbekchadagi -ni ga yaqin.",
+    "limits_uz": "Og‘zaki nutqda yuklama tushishi mumkin.",
+    "examples": [
+      {
+        "ko": "신문을 읽어요.",
+        "uz": "Gazeta o‘qiyman."
+      },
+      {
+        "ko": "모자를 벗어요.",
+        "uz": "Bosh kiyimimni yechaman."
+      }
+    ],
+    "mistake": {
+      "ko": "모자을 벗어요.",
+      "fix": "모자를 벗어요.",
+      "why_uz": "모자 oxiri unli."
+    },
+    "compare": [
+      "subject"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "destination",
+    "forms": [
+      "-에"
+    ],
+    "meaning": "destination",
+    "attach_uz": "Yo‘nalish yoki mavjudlik joyini bildiruvchi otdan keyin",
+    "rule_uz": "Borish manzili, mavjudlik joyi yoki aniq vaqtni belgilaydi.",
+    "contrast_uz": "O‘zbekchada vaziyatga ko‘ra -ga yoki -da bo‘ladi.",
+    "limits_uz": "에서 chiqish joyini ham bildirishi mumkin.",
+    "examples": [
+      {
+        "ko": "은행에 가요.",
+        "uz": "Bankka boraman."
+      },
+      {
+        "ko": "책은 선반에 있어요.",
+        "uz": "Kitob tokchada."
+      }
+    ],
+    "mistake": {
+      "ko": "은행에서 가요.",
+      "fix": "은행에 가요.",
+      "why_uz": "Bank boriladigan manzil deb nazarda tutilgan."
+    },
+    "compare": [
+      "action_place"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "action_place",
+    "forms": [
+      "-에서"
+    ],
+    "meaning": "action_location",
+    "attach_uz": "Harakat bajariladigan joy otidan keyin",
+    "rule_uz": "Harakat qayerda sodir bo‘lishini bildiradi.",
+    "contrast_uz": "O‘zbekchadagi -da koreyschada harakat turiga qarab turlicha ifodalanadi.",
+    "limits_uz": "오다 bilan 출발 nuqtasini ham ko‘rsatadi.",
+    "examples": [
+      {
+        "ko": "체육관에서 운동해요.",
+        "uz": "Sport zalida mashq qilaman."
+      },
+      {
+        "ko": "마당에서 공을 던져요.",
+        "uz": "Hovlida to‘p otaman."
+      }
+    ],
+    "mistake": {
+      "ko": "체육관에 운동해요.",
+      "fix": "체육관에서 운동해요.",
+      "why_uz": "Mashq qilinadigan joy 에서 bilan belgilanadi."
+    },
+    "compare": [
+      "destination"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "direction",
+    "forms": [
+      "-(으)로",
+      "-로"
+    ],
+    "meaning": "direction_or_means",
+    "attach_uz": "Undoshdan keyin 으로, unli yoki ㄹ dan keyin 로",
+    "rule_uz": "Yo‘nalish yoki harakat vositasini bildiradi.",
+    "contrast_uz": "O‘zbekchada -ga yoki bilan shakllariga mos kelishi mumkin.",
+    "limits_uz": "Maqsad nuqtasi uchun 에 ham ishlatiladi.",
+    "examples": [
+      {
+        "ko": "오른쪽으로 도세요.",
+        "uz": "O‘ngga buriling."
+      },
+      {
+        "ko": "전철로 출근해요.",
+        "uz": "Metro bilan ishga boraman."
+      }
+    ],
+    "mistake": {
+      "ko": "전철으로 출근해요.",
+      "fix": "전철로 출근해요.",
+      "why_uz": "ㄹ dan keyin 로 keladi."
+    },
+    "compare": [
+      "destination"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "range",
+    "forms": [
+      "-부터",
+      "-까지"
+    ],
+    "meaning": "range",
+    "attach_uz": "Boshlanish yoki tugash nuqtasini bildiruvchi birlikdan keyin",
+    "rule_uz": "부터 boshlanishni, 까지 chegarani belgilaydi.",
+    "contrast_uz": "O‘zbekchadagi -dan va -gacha ma’nolariga yaqin.",
+    "limits_uz": "부터 va 까지 alohida ham keladi.",
+    "examples": [
+      {
+        "ko": "아홉 시부터 일해요.",
+        "uz": "Soat to‘qqizdan ish boshlayman."
+      },
+      {
+        "ko": "금요일까지 기다려요.",
+        "uz": "Jumagacha kutaman."
+      }
+    ],
+    "mistake": {
+      "ko": "금요일부터 기다려요.",
+      "fix": "금요일까지 기다려요.",
+      "why_uz": "Juma kutishning oxiri deb nazarda tutilgan."
+    },
+    "compare": [
+      "action_place"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "honorific",
+    "forms": [
+      "-(으)시-",
+      "-시-"
+    ],
+    "meaning": "subject_honorific",
+    "attach_uz": "Fe’l yoki sifat negiziga mos variant ulanadi",
+    "rule_uz": "Gap egasiga hurmat bildiradi.",
+    "contrast_uz": "Muloyim gap oxiri bilan ega hurmati alohida belgilanadi.",
+    "limits_uz": "계시다 va 주무시다 maxsus hurmat fe’llaridir.",
+    "examples": [
+      {
+        "ko": "할머니께서 웃으세요.",
+        "uz": "Buvim kulyaptilar."
+      },
+      {
+        "ko": "선생님이 오셨어요.",
+        "uz": "Ustoz keldilar."
+      }
+    ],
+    "mistake": {
+      "ko": "선생님이 웃시어요.",
+      "fix": "선생님이 웃으세요.",
+      "why_uz": "웃 negizi undosh bilan tugaydi."
+    },
+    "compare": [
+      "formal"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "formal",
+    "forms": [
+      "-습니다",
+      "-ㅂ니다"
+    ],
+    "meaning": "formal_statement",
+    "attach_uz": "Undosh negizdan keyin 습니다, unlidan keyin ㅂ니다",
+    "rule_uz": "Rasmiy muloyim darak gapni tugatadi.",
+    "contrast_uz": "O‘zbekchada rasmiylik ko‘proq so‘z tanlovi bilan ifodalanadi.",
+    "limits_uz": "ㄹ oxirli negizda ㄹ tushishi mumkin.",
+    "examples": [
+      {
+        "ko": "문을 닫습니다.",
+        "uz": "Eshikni yopaman."
+      },
+      {
+        "ko": "내일 출발합니다.",
+        "uz": "Ertaga jo‘nayman."
+      }
+    ],
+    "mistake": {
+      "ko": "문을 닫ㅂ니다.",
+      "fix": "문을 닫습니다.",
+      "why_uz": "닫 negizi ㄷ bilan tugaydi."
+    },
+    "compare": [
+      "honorific"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "negation",
+    "forms": [
+      "-안",
+      "-지 않다"
+    ],
+    "meaning": "negation",
+    "attach_uz": "안 odatda kesimdan oldin, 지 않다 negizdan keyin",
+    "rule_uz": "Ishning bajarilmasligi yoki holatning mavjud emasligini bildiradi.",
+    "contrast_uz": "O‘zbekchadagi -ma va emas shakllariga mos keladi.",
+    "limits_uz": "하다 bilan tuzilgan ayrim fe’llarda 안 ot va 하다 orasida keladi.",
+    "examples": [
+      {
+        "ko": "오늘은 안 바빠요.",
+        "uz": "Bugun band emasman."
+      },
+      {
+        "ko": "매운 음식은 먹지 않아요.",
+        "uz": "Achchiq ovqat yemayman."
+      }
+    ],
+    "mistake": {
+      "ko": "음식을 먹 않아요.",
+      "fix": "음식을 먹지 않아요.",
+      "why_uz": "Uzun inkorda 지 kerak."
+    },
+    "compare": [
+      "inability"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "inability",
+    "forms": [
+      "-못",
+      "-지 못하다"
+    ],
+    "meaning": "inability",
+    "attach_uz": "못 fe’ldan oldin yoki 지 못하다 negizdan keyin",
+    "rule_uz": "Imkoniyat yo‘qligi yoki bajarishga qodir bo‘lmaslikni bildiradi.",
+    "contrast_uz": "Oddiy inkordan farqli ma’nosi ko‘pincha -a olmaslikdir.",
+    "limits_uz": "못 faqat tashqi to‘siqni anglatmaydi.",
+    "examples": [
+      {
+        "ko": "발이 아파서 못 뛰어요.",
+        "uz": "Oyog‘im og‘rigani uchun yugura olmayman."
+      },
+      {
+        "ko": "아직 결정하지 못했어요.",
+        "uz": "Hali qaror qila olmadim."
+      }
+    ],
+    "mistake": {
+      "ko": "아직 결정 못하지 했어요.",
+      "fix": "아직 결정하지 못했어요.",
+      "why_uz": "지 못하다 ketma-ketligini saqlash kerak."
+    },
+    "compare": [
+      "negation"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "conditional",
+    "forms": [
+      "-(으)면",
+      "-면"
+    ],
+    "meaning": "condition",
+    "attach_uz": "Undoshdan keyin 으면, unli yoki ㄹ dan keyin 면",
+    "rule_uz": "Keyingi natijaning shartini ko‘rsatadi.",
+    "contrast_uz": "O‘zbekchadagi -sa ga yaqin.",
+    "limits_uz": "Har doim taxmin emas, takroriy sharoit ham bo‘lishi mumkin.",
+    "examples": [
+      {
+        "ko": "시간이 있으면 전화해요.",
+        "uz": "Vaqtingiz bo‘lsa, qo‘ng‘iroq qiling."
+      },
+      {
+        "ko": "날이 풀리면 산책해요.",
+        "uz": "Kun isiganda sayr qilamiz."
+      }
+    ],
+    "mistake": {
+      "ko": "시간이 있면 전화해요.",
+      "fix": "시간이 있으면 전화해요.",
+      "why_uz": "있 negiziga 으면 ulanadi."
+    },
+    "compare": [
+      "concessive"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "concessive",
+    "forms": [
+      "-아도",
+      "-어도",
+      "-해도"
+    ],
+    "meaning": "concession",
+    "attach_uz": "Negizga 아도 yoki 어도, 하다 ga 해도 ulanadi",
+    "rule_uz": "Sharoitga qaramay natija saqlanishini bildiradi.",
+    "contrast_uz": "O‘zbekchadagi -sa ham ma’nosiga yaqin.",
+    "limits_uz": "Ruxsat so‘rovida boshqa vazifa bajaradi.",
+    "examples": [
+      {
+        "ko": "멀어도 갈 거예요.",
+        "uz": "Uzoq bo‘lsa ham boraman."
+      },
+      {
+        "ko": "설명해도 이해하기 어려워요.",
+        "uz": "Tushuntirsa ham tushunish qiyin."
+      }
+    ],
+    "mistake": {
+      "ko": "멀아도 갈 거예요.",
+      "fix": "멀어도 갈 거예요.",
+      "why_uz": "멀 negizida 어도 ishlatiladi."
+    },
+    "compare": [
+      "permission"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "reason",
+    "forms": [
+      "-아서",
+      "-어서",
+      "-해서"
+    ],
+    "meaning": "cause",
+    "attach_uz": "Fe’l yoki sifat negiziga unliga mos variant ulanadi",
+    "rule_uz": "Keyingi holatning sababini yoki harakatlarning bog‘lanishini ifodalaydi.",
+    "contrast_uz": "O‘zbekchada sabab uchun -gani uchun ishlatiladi.",
+    "limits_uz": "Har doim sabab emas, ketma-ket harakat ham bo‘lishi mumkin.",
+    "examples": [
+      {
+        "ko": "목이 말라서 물을 마셨어요.",
+        "uz": "Chanqaganim uchun suv ichdim."
+      },
+      {
+        "ko": "길이 막혀서 늦었어요.",
+        "uz": "Yo‘l tirband bo‘lgani uchun kech qoldim."
+      }
+    ],
+    "mistake": {
+      "ko": "길이 막하서 늦었어요.",
+      "fix": "길이 막혀서 늦었어요.",
+      "why_uz": "막히다 negizi 어서 bilan 막혀서 bo‘ladi."
+    },
+    "compare": [
+      "conditional"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "future",
+    "forms": [
+      "-(으)ㄹ 거예요",
+      "-ㄹ 거예요"
+    ],
+    "meaning": "future_or_plan",
+    "attach_uz": "Undoshdan keyin 을, unli negizdan keyin ㄹ",
+    "rule_uz": "Kelajak rejasini yoki taxminini ifodalaydi.",
+    "contrast_uz": "O‘zbekchadagi -aman yoki taxminiy bo‘ladi shakliga mos keladi.",
+    "limits_uz": "ㄹ bilan tugagan negizga yana ㄹ qo‘shilmaydi.",
+    "examples": [
+      {
+        "ko": "저녁에 편지를 쓸 거예요.",
+        "uz": "Kechqurun xat yozaman."
+      },
+      {
+        "ko": "주말에 쉴 거예요.",
+        "uz": "Dam olish kuni dam olaman."
+      }
+    ],
+    "mistake": {
+      "ko": "주말에 쉬을 거예요.",
+      "fix": "주말에 쉴 거예요.",
+      "why_uz": "쉬 oxiri unli."
+    },
+    "compare": [
+      "intention"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "intention",
+    "forms": [
+      "-(으)려고 하다",
+      "-려고 하다"
+    ],
+    "meaning": "intention",
+    "attach_uz": "Harakat fe’li negiziga ulanadi",
+    "rule_uz": "Biror ishni qilish niyatini bildiradi.",
+    "contrast_uz": "O‘zbekchadagi -moqchi ga yaqin.",
+    "limits_uz": "Odatda sifat negiziga ulanmaydi.",
+    "examples": [
+      {
+        "ko": "새 노트를 사려고 해요.",
+        "uz": "Yangi daftar olmoqchiman."
+      },
+      {
+        "ko": "잠깐 쉬려고 해요.",
+        "uz": "Biroz dam olmoqchiman."
+      }
+    ],
+    "mistake": {
+      "ko": "쉬으려고 해요.",
+      "fix": "쉬려고 해요.",
+      "why_uz": "쉬 negizidan keyin 려고 keladi."
+    },
+    "compare": [
+      "future"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "desire",
+    "forms": [
+      "-고 싶다"
+    ],
+    "meaning": "desire",
+    "attach_uz": "Harakat fe’li negizi va 고 dan keyin 싶다",
+    "rule_uz": "Gapiruvchining istagini bildiradi.",
+    "contrast_uz": "O‘zbekchadagi -gim keladi shakliga yaqin.",
+    "limits_uz": "Uchinchi shaxs istagida 싶어 하다 ishlatilishi mumkin.",
+    "examples": [
+      {
+        "ko": "바다를 보고 싶어요.",
+        "uz": "Dengizni ko‘rgim keladi."
+      },
+      {
+        "ko": "작은 집에서 살고 싶어요.",
+        "uz": "Kichkina uyda yashagim keladi."
+      }
+    ],
+    "mistake": {
+      "ko": "바다를 봐 싶어요.",
+      "fix": "바다를 보고 싶어요.",
+      "why_uz": "Fe’l va 싶다 orasida 고 kerak."
+    },
+    "compare": [
+      "intention"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "permission",
+    "forms": [
+      "-아도 되다",
+      "-어도 되다",
+      "-해도 되다"
+    ],
+    "meaning": "permission",
+    "attach_uz": "Fe’l negizi va concessive shaklidan keyin 되다",
+    "rule_uz": "Biror faoliyatga ruxsat borligini bildiradi.",
+    "contrast_uz": "O‘zbekchadagi -sa bo‘ladi yoki -sam maylimi shakliga mos.",
+    "limits_uz": "돼요 yozilishi 되어요 qisqarishidan keladi.",
+    "examples": [
+      {
+        "ko": "사진을 찍어도 돼요?",
+        "uz": "Suratga olsam bo‘ladimi?"
+      },
+      {
+        "ko": "먼저 시작해도 돼요.",
+        "uz": "Avval boshlasangiz bo‘ladi."
+      }
+    ],
+    "mistake": {
+      "ko": "사진을 찍아도 돼요?",
+      "fix": "사진을 찍어도 돼요?",
+      "why_uz": "찍 negizida 어도 keladi."
+    },
+    "compare": [
+      "prohibition"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "prohibition",
+    "forms": [
+      "-지 말다"
+    ],
+    "meaning": "prohibition",
+    "attach_uz": "Harakat fe’li negizi va 지 dan keyin 말다",
+    "rule_uz": "Biror harakatni qilmaslikni so‘raydi yoki buyuradi.",
+    "contrast_uz": "O‘zbekchadagi -mang ga yaqin.",
+    "limits_uz": "Oddiy darak inkori uchun ishlatilmaydi.",
+    "examples": [
+      {
+        "ko": "창문을 열지 마세요.",
+        "uz": "Derazani ochmang."
+      },
+      {
+        "ko": "여기서 뛰지 마세요.",
+        "uz": "Bu yerda yugurmang."
+      }
+    ],
+    "mistake": {
+      "ko": "창문을 열어 마세요.",
+      "fix": "창문을 열지 마세요.",
+      "why_uz": "Taqiq shaklida 지 kerak."
+    },
+    "compare": [
+      "permission"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "ability",
+    "forms": [
+      "-(으)ㄹ 수 있다",
+      "-ㄹ 수 있다"
+    ],
+    "meaning": "ability_or_possibility",
+    "attach_uz": "Fe’l negiziga 을 yoki ㄹ, so‘ng ajratib 수 있다",
+    "rule_uz": "Qobiliyat yoki vaziyatdagi imkoniyatni bildiradi.",
+    "contrast_uz": "O‘zbekchadagi -a olmoq shakliga yaqin.",
+    "limits_uz": "Inkor shakli 수 없다.",
+    "examples": [
+      {
+        "ko": "혼자 고칠 수 있어요.",
+        "uz": "O‘zim tuzata olaman."
+      },
+      {
+        "ko": "여기서 기다릴 수 있어요.",
+        "uz": "Bu yerda kuta olamiz."
+      }
+    ],
+    "mistake": {
+      "ko": "기다릴수 있어요.",
+      "fix": "기다릴 수 있어요.",
+      "why_uz": "수 ajratib yoziladi."
+    },
+    "compare": [
+      "inability"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "past",
+    "forms": [
+      "-았어요",
+      "-었어요",
+      "-했어요"
+    ],
+    "meaning": "past",
+    "attach_uz": "Fe’l yoki sifat negiziga unliga qarab ulanadi",
+    "rule_uz": "O‘tgan ish yoki holatni bildiradi.",
+    "contrast_uz": "O‘zbekchadagi -di ga yaqin.",
+    "limits_uz": "Ayrim negizlarda o‘zgarish yoki qisqarish bo‘ladi.",
+    "examples": [
+      {
+        "ko": "편지를 받았어요.",
+        "uz": "Xat oldim."
+      },
+      {
+        "ko": "일찍 도착했어요.",
+        "uz": "Erta yetib keldim."
+      }
+    ],
+    "mistake": {
+      "ko": "편지를 받었어요.",
+      "fix": "편지를 받았어요.",
+      "why_uz": "받 negiziga 았어요 ulanadi."
+    },
+    "compare": [
+      "future"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "progressive",
+    "forms": [
+      "-고 있다"
+    ],
+    "meaning": "progressive",
+    "attach_uz": "Harakat fe’li negizidan keyin",
+    "rule_uz": "Hozir yoki belgilangan vaqtda davom etayotgan harakatni ko‘rsatadi.",
+    "contrast_uz": "O‘zbekchadagi -yapti ga yaqin.",
+    "limits_uz": "입고 있다 kabi gaplar saqlanib turgan holatni bildirishi mumkin.",
+    "examples": [
+      {
+        "ko": "동생이 자고 있어요.",
+        "uz": "Ukam uxlayapti."
+      },
+      {
+        "ko": "기사를 쓰고 있어요.",
+        "uz": "Maqola yozyapman."
+      }
+    ],
+    "mistake": {
+      "ko": "기사를 써고 있어요.",
+      "fix": "기사를 쓰고 있어요.",
+      "why_uz": "고 bevosita 쓰 negiziga ulanadi."
+    },
+    "compare": [
+      "past"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "before",
+    "forms": [
+      "-기 전에"
+    ],
+    "meaning": "before",
+    "attach_uz": "Fe’l negizi va 기 dan keyin 전에",
+    "rule_uz": "Bir ish ikkinchisidan avval bajarilishini bildiradi.",
+    "contrast_uz": "O‘zbekchadagi -ishdan oldin shakliga yaqin.",
+    "limits_uz": "Ot bilan 기 ishlatilmaydi.",
+    "examples": [
+      {
+        "ko": "수영하기 전에 준비 운동을 해요.",
+        "uz": "Suzishdan oldin badan qizdiraman."
+      },
+      {
+        "ko": "문을 닫기 전에 확인해요.",
+        "uz": "Eshikni yopishdan oldin tekshiraman."
+      }
+    ],
+    "mistake": {
+      "ko": "문을 닫기전 확인해요.",
+      "fix": "문을 닫기 전에 확인해요.",
+      "why_uz": "전 oldidan bo‘sh joy qo‘yiladi."
+    },
+    "compare": [
+      "after"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "after",
+    "forms": [
+      "-고 나서"
+    ],
+    "meaning": "after",
+    "attach_uz": "Harakat fe’li negizidan keyin",
+    "rule_uz": "Birinchi harakat tugagach keyingisi bajarilishini bildiradi.",
+    "contrast_uz": "O‘zbekchadagi -gandan keyin ga yaqin.",
+    "limits_uz": "Harakat ketma-ketligida 고 ham kelishi mumkin.",
+    "examples": [
+      {
+        "ko": "청소하고 나서 쉬었어요.",
+        "uz": "Yig‘ishtirib bo‘lgach dam oldim."
+      },
+      {
+        "ko": "약을 먹고 나서 잤어요.",
+        "uz": "Dori ichgach uxladim."
+      }
+    ],
+    "mistake": {
+      "ko": "약을 먹어 나서 잤어요.",
+      "fix": "약을 먹고 나서 잤어요.",
+      "why_uz": "Tugallangan harakatga 고 나서 ulanadi."
+    },
+    "compare": [
+      "before"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "contrast",
+    "forms": [
+      "-지만"
+    ],
+    "meaning": "contrast",
+    "attach_uz": "Fe’l yoki sifat negizidan keyin",
+    "rule_uz": "Ikki holatni bir-biriga qarshi qo‘yadi.",
+    "contrast_uz": "O‘zbekchadagi lekin bog‘lovchisiga yaqin.",
+    "limits_uz": "Ot kesimda 이지만 shakli kelishi mumkin.",
+    "examples": [
+      {
+        "ko": "작지만 편해요.",
+        "uz": "Kichik, lekin qulay."
+      },
+      {
+        "ko": "빠르지만 비싸요.",
+        "uz": "Tez, lekin qimmat."
+      }
+    ],
+    "mistake": {
+      "ko": "빠르으지만 비싸요.",
+      "fix": "빠르지만 비싸요.",
+      "why_uz": "지만 oldidan 으 qo‘shilmaydi."
+    },
+    "compare": [
+      "concessive"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "irregular_b",
+    "forms": [
+      "-ㅂ 불규칙"
+    ],
+    "meaning": "b_irregular",
+    "attach_uz": "Ayrim ㅂ oxirli negizlar unli qo‘shimcha oldida o‘zgaradi",
+    "rule_uz": "Ko‘p negizlarda ㅂ o‘rnidan 우 yoki 오 keladi.",
+    "contrast_uz": "Lug‘at shakliga qarab tuslangan shaklni aynan ko‘chirib bo‘lmaydi.",
+    "limits_uz": "입다 va 잡다 odatdagi shaklda tuslanadi.",
+    "examples": [
+      {
+        "ko": "방이 추워요.",
+        "uz": "Xona sovuq."
+      },
+      {
+        "ko": "가방이 가벼워요.",
+        "uz": "Sumka yengil."
+      }
+    ],
+    "mistake": {
+      "ko": "가방이 가볍어요.",
+      "fix": "가방이 가벼워요.",
+      "why_uz": "가볍다 unli qo‘shimchadan oldin o‘zgaradi."
+    },
+    "compare": [
+      "irregular_d"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "irregular_d",
+    "forms": [
+      "-ㄷ 불규칙"
+    ],
+    "meaning": "d_irregular",
+    "attach_uz": "Ayrim ㄷ negizli fe’llar unli qo‘shimchadan oldin o‘zgaradi",
+    "rule_uz": "Tasdiqlangan istisnolarda ㄷ o‘rniga ㄹ keladi.",
+    "contrast_uz": "Har bir ㄷ oxirli fe’lga shu qoidani qo‘llab bo‘lmaydi.",
+    "limits_uz": "닫다 va 받다 o‘zgarmaydi.",
+    "examples": [
+      {
+        "ko": "라디오를 들어요.",
+        "uz": "Radio tinglayman."
+      },
+      {
+        "ko": "공원을 걸어요.",
+        "uz": "Bog‘da piyoda yuraman."
+      }
+    ],
+    "mistake": {
+      "ko": "라디오를 듣어요.",
+      "fix": "라디오를 들어요.",
+      "why_uz": "듣다 unli qo‘shimcha oldidan o‘zgaradi."
+    },
+    "compare": [
+      "irregular_b"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "native_counter",
+    "forms": [
+      "한",
+      "-두",
+      "-세",
+      "-네"
+    ],
+    "meaning": "native_counter",
+    "attach_uz": "Sanoq oti oldida bir necha asl koreys soni qisqaradi",
+    "rule_uz": "하나, 둘, 셋, 넷 sanoq birligidan oldin 한, 두, 세, 네 shaklida keladi.",
+    "contrast_uz": "O‘zbekchadagi dona o‘rniga predmetga mos birlik tanlanadi.",
+    "limits_uz": "Sana va pulda odatda xitoycha kelib chiqishli sonlar keladi.",
+    "examples": [
+      {
+        "ko": "컵 두 개를 준비해요.",
+        "uz": "Ikkita piyola tayyorlayman."
+      },
+      {
+        "ko": "강아지 세 마리가 자요.",
+        "uz": "Uchta kuchuk uxlayapti."
+      }
+    ],
+    "mistake": {
+      "ko": "컵 둘 개를 준비해요.",
+      "fix": "컵 두 개를 준비해요.",
+      "why_uz": "둘 sanoq oti oldida 두 bo‘ladi."
+    },
+    "compare": [
+      "sino_number"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "sino_number",
+    "forms": [
+      "일",
+      "이",
+      "삼",
+      "십",
+      "백",
+      "천",
+      "만"
+    ],
+    "meaning": "sino_korean_numbers",
+    "attach_uz": "Sana, miqdor va pul birliklari bilan",
+    "rule_uz": "십 o‘n, 천 ming, 만 o‘n mingni bildiradi.",
+    "contrast_uz": "Katta sonlar 만 atrofida guruhlanishiga e’tibor bering.",
+    "limits_uz": "Soat va daqiqada turli son tizimlari qo‘llanishi mumkin.",
+    "examples": [
+      {
+        "ko": "오천 원이에요.",
+        "uz": "Besh ming von."
+      },
+      {
+        "ko": "삼만 원을 냈어요.",
+        "uz": "O‘ttiz ming von to‘ladim."
+      }
+    ],
+    "mistake": {
+      "ko": "삼천 원을 냈어요.",
+      "fix": "삼만 원을 냈어요.",
+      "why_uz": "O‘ttiz ming uchun 삼만 kerak."
+    },
+    "compare": [
+      "native_counter"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  },
+  {
+    "id": "purpose",
+    "forms": [
+      "-(으)러 가다",
+      "-러 가다"
+    ],
+    "meaning": "purpose_of_movement",
+    "attach_uz": "Harakat fe’li negiziga 러 yoki 으러 ulanadi",
+    "rule_uz": "Boshqa harakatni qilish maqsadida borish yoki kelishni bildiradi.",
+    "contrast_uz": "O‘zbekchadagi -gani bormoq ga yaqin.",
+    "limits_uz": "ㄹ oxirli negizga 러 ulanadi, o‘zgaruvchan negizlarni alohida tekshiring.",
+    "examples": [
+      {
+        "ko": "약을 받으러 가요.",
+        "uz": "Dori olgani ketyapman."
+      },
+      {
+        "ko": "사진을 찍으러 왔어요.",
+        "uz": "Suratga olgani keldim."
+      }
+    ],
+    "mistake": {
+      "ko": "사진을 찍러 왔어요.",
+      "fix": "사진을 찍으러 왔어요.",
+      "why_uz": "찍 negizi 받침 bilan tugaydi."
+    },
+    "compare": [
+      "intention"
+    ],
+    "review": "draft",
+    "source": {
+      "reference_id": "nikl-grammar",
+      "entry_verified": false,
+      "examples": "Original EMILIA examples"
+    }
+  }
+]

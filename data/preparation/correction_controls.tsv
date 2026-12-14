@@ -1,0 +1,13 @@
+id	input_ko	expected_ko	reason_uz
+P01	수박를 잘랐어요.	수박을 잘랐어요.	수박 undosh bilan tugaydi va kesilgan narsani bildiradi.
+P02	수박을 잘랐어요.	수박을 잘랐어요.	To‘ldiruvchi to‘g‘ri. O‘tgan zamonni saqla.
+P03	두부을 샀어요.	두부를 샀어요.	두부 unli bilan tugaydi va xarid qilingan narsani bildiradi.
+P04	두부를 샀어요.	두부를 샀어요.	To‘ldiruvchi to‘g‘ri.
+P05	달가 떴어요.	달이 떴어요.	달 undosh bilan tugaydi va gapning egasi.
+P06	달이 떴어요.	달이 떴어요.	Ega to‘g‘ri.
+P07	파도이 높아요.	파도가 높아요.	파도 unli bilan tugaydi va gapning egasi.
+P08	파도가 높아요.	파도가 높아요.	Ega to‘g‘ri.
+P09	교실으로 들어갔어요.	교실로 들어갔어요.	교실 oxiridagi ㄹ dan keyin yo‘nalish shakli 로 keladi.
+P10	교실로 들어갔어요.	교실로 들어갔어요.	ㄹ istisnosini saqla.
+P11	숲로 걸어갔어요.	숲으로 걸어갔어요.	숲 oxiridagi ㅍ dan keyin yo‘nalish shakli 으로 keladi.
+P12	숲으로 걸어갔어요.	숲으로 걸어갔어요.	Yo‘nalish va harakat ma’nosi to‘g‘ri.

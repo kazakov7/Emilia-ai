@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "id": "nikl-grammar",
+      "url": "https://klp.korean.go.kr/kcenter/search/dgrammar.do",
+      "purpose": "Verify individual grammar forms and usage against official entries",
+      "ingest": false
+    },
+    {
+      "id": "nikl-dictionary",
+      "url": "https://krdict.korean.go.kr/kor/openApi/openApiInfo",
+      "purpose": "Verify Korean headwords before authoring original Uzbek glosses",
+      "ingest": false
+    },
+    {
+      "id": "nikl-korean-uzbek-corpus",
+      "url": "https://kli.korean.go.kr/boards/noticeView.do?lang=ko&recordId=1779",
+      "purpose": "Candidate parallel corpus; verify exact version and redistribution terms",
+      "ingest": false
+    },
+    {
+      "id": "legacy-kgiu-archive",
+      "purpose": "Inventory prior coverage; underlying source examples have separate rights",
+      "ingest": false
+    }
+  ]
+}
