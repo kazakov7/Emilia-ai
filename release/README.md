@@ -81,6 +81,8 @@ V37 yangi 30 savolda **19/30** oldi. Grammatika 6/10, KO → UZ 3/5, UZ → KO 5
 
 V38 regressiyada **145/150** oldi. Ochiq savollarda 30/30, avvalgi N, B, F, H to‘plamlarida 29/30, 30/30, 30/30 va 26/30. H to‘plamida 8 ta xato tuzaldi, H va N da bittadan yangi xato chiqdi. Qolgan beshta xato grammatik izohlarga tegishli. Alohida agent 25 ta o‘zgargan regressiya javobini baholadi. Toza ishga tushirishdagi 9 ta natija V36 bilan bir xil. Yangi mustaqil sinovdagi so‘nggi natija V37 dagi 19/30 bo‘lib qoladi.
 
+V39 regressiyada **150/150** oldi. V38 ga nisbatan 5 ta xato tuzaldi. Alohida agent o‘zgargan 5 ta regressiya javobini avvalgi mezonlar bilan baholadi. Ochiq to‘plamda bitta javob o‘zgardi va mazmunan to‘g‘ri deb baholandi. Qolgan 144 ta javob aynan saqlandi. Toza ishga tushirishdagi 9 ta natija V36 bilan bir xil. Gemma 4 31B IT konfiguratsiyasi yangi mustaqil sinov uchun muzlatildi. 150/150 faqat avval sinovdan o‘tgan savollarga tegishli.
+
 Tajriba natijalari `emilia-2.2` branchida saqlanadi. Yangi yopiq to‘plamda **30/30** hali tasdiqlanmagan.
 
 ## Natijani qayta olish va tiklash
