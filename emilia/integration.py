@@ -12,7 +12,7 @@ from .runtime import ModelSpec, environment
 
 
 def measure_product(prompts, tutor, stream, variant="D"):
-    for row in prompts:
+    for index, row in enumerate(prompts, start=1):
         start = monotonic()
         result = {}
         error = None
@@ -32,6 +32,8 @@ def measure_product(prompts, tutor, stream, variant="D"):
             "validation": result.get("validation"),
             "seconds": monotonic() - start,
         })
+        if index % 10 == 0 or index == len(prompts):
+            print(f"EMILIA evaluation progress {index}/{len(prompts)}", flush=True)
 
 
 def cold_start_checks(tutor):

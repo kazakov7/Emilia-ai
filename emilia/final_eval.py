@@ -11,7 +11,7 @@ from .runtime import environment
 
 
 def evaluate(tutor, prompts, stream):
-    for row in prompts:
+    for index, row in enumerate(prompts, start=1):
         start = monotonic()
         answer, error = "", None
         try:
@@ -20,6 +20,8 @@ def evaluate(tutor, prompts, stream):
             error = f"{type(exc).__name__}: {exc}"
         sync_row(stream, {"id": row["id"], "answer": answer, "error": error,
                           "seconds": monotonic() - start})
+        if index % 10 == 0 or index == len(prompts):
+            print(f"EMILIA evaluation progress {index}/{len(prompts)}", flush=True)
 
 
 def run_final(root):
