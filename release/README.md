@@ -79,6 +79,8 @@ V36 ochiq savollarda 30/30 va uchta avvalgi nazorat to‘plamida 90/90 oldi. V35
 
 V37 yangi 30 savolda **19/30** oldi. Grammatika 6/10, KO → UZ 3/5, UZ → KO 5/5, gap tuzatish 5/10. Alohida agent oldindan belgilangan mezonda baholadi. Inson ekspert tekshirmagan. Texnik xato va bo‘sh javob yo‘q. Gap tekshirishdagi besh xatoda o‘zbekcha izoh chala yoki haddan tashqari umumiy edi. V38 da ushbu to‘plam faqat regressiya uchun ishlatiladi.
 
+V38 regressiyada **145/150** oldi. Ochiq savollarda 30/30, avvalgi N, B, F, H to‘plamlarida 29/30, 30/30, 30/30 va 26/30. H to‘plamida 8 ta xato tuzaldi, H va N da bittadan yangi xato chiqdi. Qolgan beshta xato grammatik izohlarga tegishli. Alohida agent 25 ta o‘zgargan regressiya javobini baholadi. Toza ishga tushirishdagi 9 ta natija V36 bilan bir xil. Yangi mustaqil sinovdagi so‘nggi natija V37 dagi 19/30 bo‘lib qoladi.
+
 Tajriba natijalari `emilia-2.2` branchida saqlanadi. Yangi yopiq to‘plamda **30/30** hali tasdiqlanmagan.
 
 ## Natijani qayta olish va tiklash

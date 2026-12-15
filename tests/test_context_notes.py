@@ -42,3 +42,37 @@ class ContextNotes(unittest.TestCase):
         ]:
             system = grounded_messages(route(q), [], True)[0]["content"]
             self.assertEqual("Uslubiy tavsiyani" in system, applies)
+
+
+class ExplanationReview(unittest.TestCase):
+    @unittest.skipUnless(_analyzer(), "Requires Kiwi")
+    def test_construction_constraints(self):
+        from emilia.tutor import explanation_checks
+        for phrase, expected in [
+            ("잠들기 전에 이를 닦아요.", "B → A"),
+            ("책을 읽거나 쉬어요. 책을 읽고 음악도 들어요.", "-고"),
+            ("벌써 늦었잖아요.", "Taklif"),
+            ("차를 놓쳐 버렸어요.", "dalil"),
+            ("이름을 쓰기만 하면 돼요.", "misolning"),
+        ]:
+            with self.subTest(phrase=phrase):
+                self.assertIn(expected, " ".join(explanation_checks(phrase)))
+        self.assertEqual(list(explanation_checks("이전에 학교에 다녔어요.")), [])
+
+        self.assertEqual(list(explanation_checks("쓰레기를 버렸어요.")), [])
+
+    def test_review_receives_constraints_only_for_grammar(self):
+        import json
+        from emilia.tutor import audited_answer
+        request = route("먹기 전에 손을 씻어요. Grammatikani tushuntir.")
+        messages = grounded_messages(request, [], True)
+        self.assertIn("explanation_checks", json.loads(messages[-1]["content"]))
+        seen = []
+        def review(payload):
+            seen.extend(payload)
+            return '{"decision":"keep"}'
+        audited_answer(review, messages, "Izoh", request)
+        self.assertIn("explanation_checks", seen[0]["content"])
+        self.assertIn("explanation_checks", json.loads(seen[-1]["content"]))
+        translation = route("먹기 전에 손을 씻어요. O‘zbekchaga tarjima qil.")
+        self.assertNotIn("explanation_checks", grounded_messages(translation, [], True)[-1]["content"])

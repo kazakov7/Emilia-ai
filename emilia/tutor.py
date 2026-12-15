@@ -79,6 +79,28 @@ def correction_source(question):
     return quoted[0] if quoted else literal_sentence(question)
 
 
+def explanation_checks(question):
+    """Keep sentence-specific constraints in both drafting and review."""
+    if re.search(r"기\s*전에", question):
+        yield ("A-기 전에 B shaklida vaqt tartibi B → A. Birinchi bajariladigan ishni "
+               "gapdagi so‘z tartibiga qarab belgilama. A-(으)ㄴ 후에 B da esa A → B.")
+    if "거나" in question and re.search(r"[가-힣]고\s", question):
+        yield ("Tanlov va sanashni solishtirganda har ikkala bog‘lovchini nomla. "
+               "-거나 muqobil beradi, sanashdagi -고 ikki harakatni bog‘laydi. "
+               "도 bo‘lsa, uning vazifasini alohida ayt.")
+    if "잖아" in question:
+        yield ("-잖아(요) bilan eslatilgan umumiy ma’lumot suhbatda nima uchun aytilganini "
+               "tushuntir. Taklif yoki xulosa bo‘lsa, bu fakt unga qanday asos bo‘lishini aniq ayt.")
+    if re.search(r"[가-힣]\s*버(?:리|려|렸|린|릴|립)", question) and any(
+            "-아/어 버리다" in note for note in lexical_notes(question)):
+        yield ("Yordamchi -아/어 버리다 bilan tugallangan harakatni va vaziyatdagi hissiy "
+               "ohangni ajrat. Manbada dalil bo‘lmasa, natijani tiklash imkoni haqida hukm chiqarma.")
+    if re.search(r"기만\s*하면", question):
+        yield ("-기만 하면 shaklida gap tuzish so‘ralgan bo‘lsa, misolning o‘zida fe’lga "
+               "bevosita 기만 하면 ulanib tursin. Hurmat shakli -시기만 하면. "
+               "Izohdagi qo‘shimcha misolda ham aynan mavjudligini tekshir.")
+
+
 def grounded_messages(request, cards, review_answers=False):
     content = {"question": request.question, "tasks": request.tasks,
                "translation_direction": request.direction, "relevant_context": request.context,
@@ -138,6 +160,10 @@ def grounded_messages(request, cards, review_answers=False):
                        "oxirgi vaqtini ayt. Yuklama so‘zning gapdagi rolini ko‘rsatadi. So‘zning ma’nosini "
                        "uning o‘zidan kelib chiqib tushuntir.")
     elif review_answers and "explain" in request.tasks:
+        checks = list(explanation_checks(request.question))
+        if checks:
+            content["explanation_checks"] = checks
+            system += " Javobni explanation_checks bo‘yicha tekshir."
         system += (
             " So‘rovning har bir qismini bajar. Grammatik shaklni gapning aniq bo‘lagiga bog‘la. "
             "Vaqt tartibi so‘ralganda har bir gap uchun birinchi va keyingi ishni tekshir. "
@@ -163,6 +189,11 @@ def review_response(generator, messages, draft, instruction, **context):
 
 def audited_answer(generator, messages, draft, request):
     instruction = REVIEW_SYSTEM
+    if "explanation_checks" in json.loads(messages[-1]["content"]):
+        instruction += (" Apply every relevant explanation_checks item to the draft. Revise if "
+                        "a claim contradicts the translation, adds an unsupported implication, "
+                        "or leaves the role of a contrasted form implicit. Check requested patterns "
+                        "in the actual example, ignoring mentions in the explanation.")
     if "correct" in request.tasks and json.loads(messages[-1]["content"]).get("verified_vocabulary"):
         instruction += (" For a natural sentence, keep the original Hangul and verify that the explanation "
                         "communicates the concrete meaning of each relevant clause. For a correction, "
