@@ -69,7 +69,9 @@ V32 ochiq sinovda **30/30**, ikkala avvalgi yopiq to‘plam bo‘yicha regressiy
 
 V33 ochiq sinovda va ikkala regressiya to‘plamida **30/30** dan oldi. So‘nggi ikki tuzatish gap ohangi va o‘zbekcha izoh so‘rovini aniqlashga tegishli. V32 bilan qiyosda o‘zgargan yettita javobni alohida agent tekshirdi. To‘qqizta ishga tushirish tekshiruvi ham o‘tdi.
 
-2.2 va 2.3 sinovlari `emilia-2.2` branchida saqlanadi. V33 nomzodi muzlatilgan. Yangi 30 savolli mustaqil sinov V34’da ishlaydi.
+V34 V33’ning muzlatilgan konfiguratsiyasi bilan yangi mustaqil sinovda **22/30** oldi. Grammatika **9/10**, KO → UZ **4/5**, UZ → KO **4/5**, gap tuzatish **5/10**. Barcha 30 javob qaytdi. Asosiy kamchilik to‘g‘ri koreyscha gapga chala yoki noto‘g‘ri o‘zbekcha izoh berilishi bo‘ldi. Alohida agent baholadi. Inson ekspert tekshirmagan.
+
+Tajriba natijalari `emilia-2.2` branchida saqlanadi. Yangi yopiq to‘plamda **30/30** hali tasdiqlanmagan.
 
 ## Natijani qayta olish va tiklash
 

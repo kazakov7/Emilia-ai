@@ -150,6 +150,7 @@ def confirmed_particle_explanation(question, answer):
 
 def construction_notes(phrase, tokens):
     endings = {token.form for token in tokens if token.tag == "EF"}
+    forms = {token.form for token in tokens}
     if endings & {"더라고", "더라고요"}:
         yield ("-더라고(요) — gapiruvchi o‘zi boshdan kechirib, ko‘rib yoki eshitib bilganini aytadi. "
                "Tarjimada o‘zbekchadagi «… ekan» bu kuzatuvni berishi mumkin.")
@@ -165,6 +166,21 @@ def construction_notes(phrase, tokens):
            and c.tag == "VV" and c.form == "알" for a, b, c in zip(tokens, tokens[1:], tokens[2:])):
         yield ("-(으)ㄹ 수 있다 imkon yoki qobiliyatni, -(으)ㄹ 줄 알다 esa biror ishni qanday qilishni "
                "bilishni bildiradi. Qobiliyat ma’nosida 수 알다 shu ikki qolipni aralashtirib yuboradi.")
+    if any(a.form == "게" and a.tag == "EC" and b.form == "되" and b.tag.startswith(("VV", "VX"))
+           for a, b in zip(tokens, tokens[1:])):
+        yield ("-게 되다 o‘zgarish yoki yuzaga kelgan natijani bildiradi. Shu shaklning o‘zidan kim qaror "
+               "qilgani yoki narsa majburan yuz berganini aniqlab bo‘lmaydi.")
+    if "터" in forms and any(a.tag == "EP" and a.form in {"았", "었", "였"}
+                             and b.form in {"으면", "면"} and b.tag == "EC"
+                             for a, b in zip(tokens, tokens[1:])):
+        yield ("O‘tgan zamondagi -(으)면 va -았/었을 텐데(요) birga kelganda amalga oshmagan shart va "
+               "uning taxminiy natijasini bildirishi mumkin. Izohda aynan qaysi shart va qaysi natija ekanini ayt.")
+    if {"살", "많", "보다"} <= forms and any(t.form == "보다" and t.tag == "JKB" for t in tokens):
+        yield ("Yosh qiyosida son + 살 yoshlar orasidagi farqni bildiradi. 많다 bu miqdorni to‘ldiruvchi sifatida "
+               "olmaydi. 살 dan keyin 이 kelgan yoki yuklamasiz shakl tabiiy bo‘lishi mumkin.")
+    if "끝나" in forms and any(t.tag == "JKO" for t in tokens):
+        yield ("끝나다 — ish yoki voqea tugamoq. Kimdir ishni tugatganini yoki tugata olmaganini aytganda "
+               "ish to‘ldiruvchi bo‘lib, 끝내다 ishlatiladi. Farq ishning egasi yoki to‘ldiruvchi ekanida.")
 
 
 def lexical_notes(question):
@@ -195,6 +211,12 @@ def lexical_notes(question):
             notes.append("예약 — oldindan band qilingan joy yoki vaqt. Tibbiy vaziyatda qabulga yozilgan vaqt.")
         if "횡단보도" in words:
             notes.append("횡단보도 — yo‘lni kesib o‘tish uchun belgilangan piyodalar o‘tish joyi.")
+        if {"지하", "층"} <= set(words):
+            notes.append("지하 + raqam + 층 — yerosti qavati. Qavat raqamini ham, yer ostida ekanini ham saqla.")
+        if "모레" in words:
+            notes.append("모레 — indin. 모레까지 — indingacha. Bu muddat bo‘lsa, undan oldin ham bajarilishi mumkin.")
+        if "떨어지" in words and {"쌀", "우유", "기름", "물", "식량", "재료", "돈"}.intersection(words):
+            notes.append("Zaxira haqida 떨어지다 — tugamoq. Sabab izohida zaxira nimadan iboratligi va undan keyin nima qilinganini ayt.")
         if "미루" in words and {"약속", "일정", "회의", "공연", "수업", "제출", "마감", "발표"}.intersection(words):
             notes.append("Biror reja yoki muddatni 미루다 — keyinga surmoq, kechiktirmoq.")
         if any(a.form == "생각" and b.form == "보다" and b.tag == "JKB" for a, b in zip(tokens, tokens[1:])):

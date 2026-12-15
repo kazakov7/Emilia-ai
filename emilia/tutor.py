@@ -125,6 +125,10 @@ def grounded_messages(request, cards, review_answers=False):
             "saqla. Zarur tuzatish bo‘lsa, to‘liq tuzatilgan gapni yoz. Tabiiy gap saqlansa ham, izoh "
             "so‘ralganda aniq shaklning shu gapdagi vazifasini ayt. Misol faqat so‘ralganda ber."
         )
+        if content.get("verified_vocabulary"):
+            system += (" Sabab, shart yoki muddat izohida o‘zbekchada gapning aniq sababini, natijasini yoki "
+                       "oxirgi vaqtini ayt. Yuklama so‘zning gapdagi rolini ko‘rsatadi. So‘zning ma’nosini "
+                       "uning o‘zidan kelib chiqib tushuntir.")
     elif review_answers and "explain" in request.tasks:
         system += (
             " So‘rovning har bir qismini bajar. Grammatik shaklni gapning aniq bo‘lagiga bog‘la. "
@@ -150,7 +154,13 @@ def review_response(generator, messages, draft, instruction, **context):
 
 
 def audited_answer(generator, messages, draft, request):
-    result = review_response(generator, messages, draft, REVIEW_SYSTEM)
+    instruction = REVIEW_SYSTEM
+    if "correct" in request.tasks and json.loads(messages[-1]["content"]).get("verified_vocabulary"):
+        instruction += (" For a natural sentence, keep the original Hangul and verify that the explanation "
+                        "communicates the concrete meaning of each relevant clause. For a correction, "
+                        "check the reason against the exact changed words and their roles. Remove false "
+                        "generalizations and unsupported claims about intent.")
+    result = review_response(generator, messages, draft, instruction)
     if result.get("decision") != "revise":
         return draft
     answer = result.get("answer")

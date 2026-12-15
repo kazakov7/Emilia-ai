@@ -19,10 +19,10 @@ KOREAN_TARGET = re.compile(r"\bkoreys(?:cha(?:ga|da|sini)?|\s+tili(?:ga|da))\b")
 UZBEK_TARGET = re.compile(r"\bo'zbek(?:cha(?:ga|da|sini)?|\s+tili(?:ga|da))\b")
 RENDER = re.compile(
     rf"(?P<language>{KOREAN_TARGET.pattern}|{UZBEK_TARGET.pattern})"
-    r"(?:\s+(?:ham|tabiiy|qisqa|muloyim))*\s+(?:ayt(?:ing)?|yoz(?:ing)?|ifodala(?:ng)?)\b"
+    r"(?:\s+(?:ham|tabiiy|qisqa|muloyim|xabar|jumla))*\s+(?:ayt(?:ing)?|yoz(?:ing)?|ifodala(?:ng)?)\b"
 )
 EXPLANATION_OBJECT = re.compile(r"\b(?:sababini|izohini|farqini|qoidasini)(?:\s+\w+){0,2}\s+$")
-ENDING_QUESTION = re.compile(r"\b(?:qanday|qayerdan|ohang\w*|sezdir\w*|solishtir\w*)\b")
+ENDING_QUESTION = re.compile(r"\b(?:qanday|qayerdan|ohang\w*|sezdir\w*|solishtir\w*|bilib bo'ladimi)\b")
 
 
 @dataclass(frozen=True)

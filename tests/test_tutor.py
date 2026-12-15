@@ -169,6 +169,13 @@ class TutorTests(unittest.TestCase):
             "횡단보도에서 기다려요.": ("piyodalar o‘tish joyi",),
             "아무리 추워도 두 번은 갈 거예요.": ("eng kam",),
             "공연을 다음 주로 미뤘어요.": ("keyinga surmoq",),
+            "동아리에 들어가게 됐어요.": ("kim qaror",),
+            "지하 3층으로 가세요.": ("yerosti qavati",),
+            "기름이 떨어져서 샀어요.": ("tugamoq",),
+            "열쇠를 찾았으면 집에 들어갔을 텐데요.": ("amalga oshmagan shart",),
+            "시험을 못 끝났어요.": ("egasi yoki to‘ldiruvchi",),
+            "저보다 세 살이 많아요.": ("yoshlar orasidagi farq",),
+            "모레까지 일을 마칠게요.": ("indingacha",),
         }
         for sentence, expected in cases.items():
             with self.subTest(sentence=sentence):

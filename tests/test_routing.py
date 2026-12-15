@@ -20,9 +20,13 @@ class RoutingTests(unittest.TestCase):
 
     def test_language_and_ending_requests_without_translation_keyword(self):
         self.assertEqual(route("Koreyscha ayting: ertaga dam olaman.").direction, "uz-ko")
+        message = route("Hamkasbingizga koreyscha xabar yozing: Besh daqiqaga kech qolaman.")
+        self.assertEqual((message.tasks, message.direction), (("translate",), "uz-ko"))
         mixed = route("«직접 먹어 보니까 맵더라고요.» -더라고요 nimani sezdiradi? O‘zbekchada ham ayting.")
         self.assertEqual((mixed.tasks, mixed.direction), (("translate", "explain"), "ko-uz"))
         self.assertEqual(route("«시간이 없는데요.» -는데요 qanday ohang beradi?").tasks, ("explain",))
+        hybrid = route("«다음 주에 만나게 됐어요.» O‘zbekchaga o‘giring. -게 되다 dan sababni bilib bo‘ladimi?")
+        self.assertEqual(hybrid.tasks, ("translate", "explain"))
 
     def test_explanation_language_does_not_add_translation(self):
         correction = route("«집에 책을 읽어요.» Tekshiring va sababini qisqacha o‘zbekcha ayting.")
