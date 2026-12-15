@@ -67,7 +67,9 @@ V31 alohida tuzilgan yangi yopiq to‘plamda **21/30** oldi. Grammatika **6/10**
 
 V32 ochiq sinovda **30/30**, ikkala avvalgi yopiq to‘plam bo‘yicha regressiyada **29/30** dan oldi. V31’dagi to‘qqiz xatoning sakkiztasi tuzaldi. Birinchi to‘plamda bitta izohda yangi xato chiqdi. V32 ning barcha 90 javobi xesh va noyob savol ID bo‘yicha tekshirildi.
 
-2.2 sinovlari `emilia-2.2` branchida saqlanadi. Yangi yopiq to‘plam uchun 30/30 maqsadi ochiq.
+V33 ochiq sinovda va ikkala regressiya to‘plamida **30/30** dan oldi. So‘nggi ikki tuzatish gap ohangi va o‘zbekcha izoh so‘rovini aniqlashga tegishli. V32 bilan qiyosda o‘zgargan yettita javobni alohida agent tekshirdi. To‘qqizta ishga tushirish tekshiruvi ham o‘tdi.
+
+2.2 va 2.3 sinovlari `emilia-2.2` branchida saqlanadi. V33 nomzodi muzlatilgan. Yangi 30 savolli mustaqil sinov V34’da ishlaydi.
 
 ## Natijani qayta olish va tiklash
 
