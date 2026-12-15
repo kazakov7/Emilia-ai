@@ -65,6 +65,8 @@ V30 avvalgi to‘plamda **30/30** oldi. Barcha toifalar to‘liq o‘tdi. V29’
 
 V31 alohida tuzilgan yangi yopiq to‘plamda **21/30** oldi. Grammatika **6/10**, KO → UZ **3/5**, UZ → KO **4/5**, gap tuzatish **8/10**. Savollarni tuzgan va javoblarni baholagan agentlar alohida ishladi. Inson ekspert tekshirmagan. Gapdagi vaqt va ohangni talqin qilish, tarjimada eng kam miqdorni saqlash hamda so‘ralgan muloyim uslubni tanlashda kamchiliklar chiqdi. Shu to‘plam endi regressiya uchun ishlatiladi.
 
+V32 ochiq sinovda **30/30**, ikkala avvalgi yopiq to‘plam bo‘yicha regressiyada **29/30** dan oldi. V31’dagi to‘qqiz xatoning sakkiztasi tuzaldi. Birinchi to‘plamda bitta izohda yangi xato chiqdi. V32 ning barcha 90 javobi xesh va noyob savol ID bo‘yicha tekshirildi.
+
 2.2 sinovlari `emilia-2.2` branchida saqlanadi. Yangi yopiq to‘plam uchun 30/30 maqsadi ochiq.
 
 ## Natijani qayta olish va tiklash

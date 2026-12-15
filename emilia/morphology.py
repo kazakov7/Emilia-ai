@@ -154,9 +154,9 @@ def construction_notes(phrase, tokens):
         yield ("-더라고(요) — gapiruvchi o‘zi boshdan kechirib, ko‘rib yoki eshitib bilganini aytadi. "
                "Tarjimada o‘zbekchadagi «… ekan» bu kuzatuvni berishi mumkin.")
     if phrase.endswith(("는데요", "은데요", "인데요")) or endings & {"ᆫ데요", "은데요"}:
-        yield ("Gap oxiridagi -(으)ㄴ/는데요 vaziyatni bildirish va suhbatdoshga javob yoki yechim uchun "
-               "imkon qoldirish vazifasida kelishi mumkin. Oddiy -아요/-어요 shakli faktni aytadi. "
-               "Rad etish ma’nosini vaziyatga qarab izohla.")
+        yield ("Oddiy -아요/-어요 va gap oxiridagi -(으)ㄴ/는데요 bilan bitta faktni yetkazish mumkin. "
+               "Taqqoslashda avval ikkala gapning umumiy mazmunini ayt. -아요/-어요 neytral xabar ham bo‘la oladi. "
+               "-(으)ㄴ/는데요 faktni suhbat uchun asos qilib, tinglovchiga javob yoki yechim taklif qilish imkonini qoldirishi mumkin.")
     if any(a.tag == "EP" and a.form in {"았", "었", "였"} and b.form == "다가" and b.tag == "EC"
            for a, b in zip(tokens, tokens[1:])):
         yield ("-았/었다가 birinchi ish tugagach ikkinchisiga o‘tilishini bildirishi mumkin. "

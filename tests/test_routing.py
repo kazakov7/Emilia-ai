@@ -24,6 +24,12 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual((mixed.tasks, mixed.direction), (("translate", "explain"), "ko-uz"))
         self.assertEqual(route("«시간이 없는데요.» -는데요 qanday ohang beradi?").tasks, ("explain",))
 
+    def test_explanation_language_does_not_add_translation(self):
+        correction = route("«집에 책을 읽어요.» Tekshiring va sababini qisqacha o‘zbekcha ayting.")
+        self.assertEqual((correction.tasks, correction.direction), (("correct", "explain"), None))
+        mixed = route("«길이 막혀요.» O‘zbekcha ayting va sababini tushuntiring.")
+        self.assertEqual((mixed.tasks, mixed.direction), (("translate", "explain"), "ko-uz"))
+
     def test_follow_up_uses_only_provided_user_history(self):
         previous = "학교에 가요."
         result = route("Nega bu yerda shunday?", [

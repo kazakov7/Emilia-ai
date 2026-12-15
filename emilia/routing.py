@@ -21,6 +21,7 @@ RENDER = re.compile(
     rf"(?P<language>{KOREAN_TARGET.pattern}|{UZBEK_TARGET.pattern})"
     r"(?:\s+(?:ham|tabiiy|qisqa|muloyim))*\s+(?:ayt(?:ing)?|yoz(?:ing)?|ifodala(?:ng)?)\b"
 )
+EXPLANATION_OBJECT = re.compile(r"\b(?:sababini|izohini|farqini|qoidasini)(?:\s+\w+){0,2}\s+$")
 ENDING_QUESTION = re.compile(r"\b(?:qanday|qayerdan|ohang\w*|sezdir\w*|solishtir\w*)\b")
 
 
@@ -44,7 +45,8 @@ def route(question, history=None):
         return Request(question, (), None, None, "Qaysi gap yoki qoidani ko‘rib chiqamiz?")
     korean_target = KOREAN_TARGET.search(text)
     uzbek_target = UZBEK_TARGET.search(text)
-    render_request = RENDER.search(text)
+    render_request = next((match for match in RENDER.finditer(text)
+                           if not EXPLANATION_OBJECT.search(text[:match.start()])), None)
     has_translation_target = bool(render_request or (TRANSLATE.search(text) and (korean_target or uzbek_target)))
     context = None
     if (FOLLOW_UP.search(text) and not has_translation_target
