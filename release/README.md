@@ -27,9 +27,11 @@ print(emilia("Nega bu yerda -에 ishlatilgan?", history=history))
 
 ## FAMORA integratsiyasi
 
-Kaggle notebooki va FAMORA bir xil `emilia` Python paketidan foydalanishi mumkin. Model, adapterlar va kod bir muhitda bo‘lganda `emilia.notebook.configure` hamda `run` orqali tutorni bir marta yarating. So‘ng uni `emilia(savol, history=oldingi_xabarlar)` shaklida chaqiring. Oldingi xabarlar `role` va `content` maydonlaridan iborat ro‘yxat. 60 ta grammatika kartasi [data/verified_grammar.json](../data/verified_grammar.json) faylida joylashgan.
+Kaggle notebooki va FAMORA bir xil `emilia` Python paketidan foydalanishi mumkin. Model, adapterlar va kod bir muhitda bo‘lganda `emilia.notebook.configure` hamda `run` orqali tutorni bir marta yarating. So‘ng uni `emilia(savol, history=oldingi_xabarlar)` shaklida chaqiring. Oldingi xabarlar `role` va `content` maydonlaridan iborat ro‘yxat. Ishlab chiqish nusxasidagi 66 ta grammatika kartasi [data/verified_grammar.json](../data/verified_grammar.json) faylida joylashgan.
 
 ## Natijalar
+
+[V01–V36 tahlili va keyingi tajriba](NATIJALAR.md) yangi savollardagi sifat, qayta sinovlar va usullar o‘rtasidagi farqni alohida ko‘rsatadi.
 
 | Baholash | Kaggle versiyasi | Grammatika /10 | KO → UZ /5 | UZ → KO /5 | Tuzatish /10 | Jami /30 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
