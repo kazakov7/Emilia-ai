@@ -25,7 +25,7 @@ STAGES = {"smoke": "S04", "baseline": "S04", "evaluate_dev": "S05",
 
 
 def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, model_source=None, thinking=False,
-          structured_correction=False):
+          structured_correction=False, task=None):
     if review_answers and mode not in {"candidate", "regression"}:
         raise ValueError("Answer review is available for tutor evaluations")
     if model_source and (model_source not in ALTERNATE_MODELS or trained_artifact or cpu
@@ -35,6 +35,8 @@ def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, 
         raise ValueError("This thinking experiment requires an unadapted model")
     if structured_correction and not review_answers:
         raise ValueError("Structured correction requires answer review")
+    if task and (mode not in {"candidate", "regression"} or task not in {"G", "KU", "UK", "C"}):
+        raise ValueError("Task filtering is available for tutor evaluations")
     adapter_modes = {"compare", "candidate", "regression"}
     if mode in adapter_modes and not model_source:
         if not trained_artifact or not re.fullmatch(r"[\w-]+/[\w-]+", trained_artifact["dataset"]):
@@ -98,6 +100,8 @@ def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, 
                                           "task": criteria[row["id"]]["task"]} for row in rows)
         regression = {"prompt_sha256": holdout_sha, "criteria_sha256": criteria_sha,
                       "tasks": {key: value["task"] for key, value in criteria.items()}}
+    if task:
+        extras["job-prompts.json"] = [row for row in extras["job-prompts.json"] if row["task"] == task]
     contents = {name: digest(ROOT / name) for name in
                 (*files, "scripts/stage_kaggle.py", "scripts/build_notebook.py")}
     contents.update({name: hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
@@ -134,7 +138,7 @@ def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, 
         metadata.update(enable_gpu=False, machine_shape="")
     fingerprint = hashlib.sha256(json.dumps({"inputs": contents, "mode": mode, "kernel": metadata,
                                             "review_answers": review_answers, "model_spec": model_spec,
-                                            "structured_correction": structured_correction},
+                                            "structured_correction": structured_correction, "task_filter": task},
                                             sort_keys=True).encode()).hexdigest()
     job = {"run_id": run_id, "input_fingerprint": fingerprint, "mode": mode, "device": "cpu" if cpu else "default"}
     if mode in adapter_modes and not model_source:
@@ -147,6 +151,8 @@ def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, 
         job["review_answers"] = True
     if structured_correction:
         job["structured_correction"] = True
+    if task:
+        job["task_filter"] = task
     extras["job-spec.json"] = job
     atomic_json(staging / "kernel-metadata.json", metadata)
     atomic_json(folder / "job-spec.json", job)
@@ -166,11 +172,12 @@ if __name__ == "__main__":
     parser.add_argument("--model-source", choices=sorted(ALTERNATE_MODELS))
     parser.add_argument("--thinking", action="store_true")
     parser.add_argument("--structured-correction", action="store_true")
+    parser.add_argument("--task", choices=("G", "KU", "UK", "C"))
     args = parser.parse_args()
     artifact = json.loads(args.trained_artifact.read_text()) if args.trained_artifact else None
     fingerprint, staging = stage(args.mode, args.run_id, trained_artifact=artifact, review_answers=args.review_answers,
                                  model_source=args.model_source, thinking=args.thinking,
-                                 structured_correction=args.structured_correction)
+                                 structured_correction=args.structured_correction, task=args.task)
     if not begin(WORK, STAGES[args.mode], args.run_id, fingerprint, REF):
         sys.exit("An active job already owns this step")
     print(staging)

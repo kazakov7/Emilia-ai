@@ -53,6 +53,8 @@ def verify_answers(job, manifest, answers):
         with (ROOT / "data/preparation/correction_controls.tsv").open() as f:
             for case in csv.DictReader(f, delimiter="\t"):
                 expected[case["id"], "generated"] = "C"
+    if spec.get("task_filter"):
+        expected = {key: task for key, task in expected.items() if task == spec["task_filter"]}
     rows = [json.loads(line) for line in answers.splitlines()]
     if len(rows) != manifest["rows"] or len(rows) != len(expected):
         raise ValueError("Unexpected output count")

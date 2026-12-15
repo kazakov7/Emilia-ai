@@ -35,6 +35,8 @@ def freeze(run_id):
     result = json.loads(result_path.read_text())
     if result["run_id"] != run_id or len(result["cold_start_checks"]) != 9:
         raise ValueError("Cold-start result does not identify the reviewed run")
+    if result.get("task_filter"):
+        raise ValueError("A task-only experiment cannot freeze a release candidate")
     notebook = json.loads((job / "staging/EMILIA_AI_2_0.ipynb").read_text())
     source = "".join(notebook["cells"][4]["source"])
     bundle_line = next(line for line in source.splitlines() if line.startswith("BUNDLE = "))
