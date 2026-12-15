@@ -63,6 +63,10 @@ QUOTED_KOREAN = re.compile(r"""«([^»\n]+)»|“([^”\n]+)”|‘([^’\n]+)�
 GENERIC_VERDICT = re.compile(r"\b(?:gap|jumla)\s+(?:grammatik jihatdan\s+)?(?:to'g'ri|tabiiy|xato)\b")
 UZBEK_WORD = re.compile(r"[a-z]+(?:'[a-z]+)*")
 NEGATIVE_REQUEST = re.compile(r"\b(?:\w+masang(?:iz|lar)?|\w+mang(?:lar)?)\b")
+VISIT_DURATION = re.compile(
+    r"\b(?:\d+|bir|ikki|uch|to'rt|besh|olti|yetti|sakkiz|to'qqiz|o'n|bir necha)"
+    r"\s+(?:kun|hafta|oy|yil)ga\s+(?:bor\w*|ket\w*)\b"
+)
 
 
 def correction_source(question):
@@ -95,11 +99,18 @@ def grounded_messages(request, cards, review_answers=False):
         notes = lexical_notes(request.question)
         if notes:
             content["verified_vocabulary"] = notes
-    if request.direction == "uz-ko" and "rasmiy" in normalize(request.question).split():
-        system += " Rasmiy koreyscha tarjimada -습니다/-ㅂ니다, rasmiy iltimosda -십시오 uslubini saqla."
     if request.direction == "uz-ko":
+        query = normalize(request.question)
+        words = query.split()
+        if "rasmiy" in words:
+            system += " Rasmiy koreyscha tarjimada -습니다/-ㅂ니다, rasmiy iltimosda -십시오 uslubini saqla."
+        elif "muloyim" in words:
+            system += (" Kundalik muloyim nutq uchun -아요/-어요 uslubini ishlat. "
+                       "Tinglovchi kim bo‘lishidan qat’i nazar, so‘ralgan uslubni saqla.")
         system += " Egalik qo‘shimchasi ma’noga ta’sir qilsa, egalik va shaxsni koreyschada ham ifodala."
-        if NEGATIVE_REQUEST.search(normalize(request.question)):
+        if VISIT_DURATION.search(query):
+            system += " Safar muddati berilsa, yetib borish va o‘sha yerda qancha qolishni alohida ifodala."
+        if NEGATIVE_REQUEST.search(query):
             system += (
                 " Kimdandir biror ishni qilmaslikni so‘ralganda iltimosning yo‘nalishini aniq saqla. "
                 "Vaziyatga mos -지 말아 주세요 yoki muloyim ijobiy muqobil ishlatilishi mumkin."

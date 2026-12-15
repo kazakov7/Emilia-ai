@@ -148,6 +148,25 @@ def confirmed_particle_explanation(question, answer):
     return None
 
 
+def construction_notes(phrase, tokens):
+    endings = {token.form for token in tokens if token.tag == "EF"}
+    if endings & {"더라고", "더라고요"}:
+        yield ("-더라고(요) — gapiruvchi o‘zi boshdan kechirib, ko‘rib yoki eshitib bilganini aytadi. "
+               "Tarjimada o‘zbekchadagi «… ekan» bu kuzatuvni berishi mumkin.")
+    if phrase.endswith(("는데요", "은데요", "인데요")) or endings & {"ᆫ데요", "은데요"}:
+        yield ("Gap oxiridagi -(으)ㄴ/는데요 vaziyatni bildirish va suhbatdoshga javob yoki yechim uchun "
+               "imkon qoldirish vazifasida kelishi mumkin. Oddiy -아요/-어요 shakli faktni aytadi. "
+               "Rad etish ma’nosini vaziyatga qarab izohla.")
+    if any(a.tag == "EP" and a.form in {"았", "었", "였"} and b.form == "다가" and b.tag == "EC"
+           for a, b in zip(tokens, tokens[1:])):
+        yield ("-았/었다가 birinchi ish tugagach ikkinchisiga o‘tilishini bildirishi mumkin. "
+               "Asosiy kesimdagi vaqtni tekshir. Reja ifodalansa, birinchi ish ham hali yuz bermagan bo‘lishi mumkin.")
+    if any(a.tag == "ETM" and a.form in {"ᆯ", "을"} and b.tag == "NNB" and b.form == "수"
+           and c.tag == "VV" and c.form == "알" for a, b, c in zip(tokens, tokens[1:], tokens[2:])):
+        yield ("-(으)ㄹ 수 있다 imkon yoki qobiliyatni, -(으)ㄹ 줄 알다 esa biror ishni qanday qilishni "
+               "bilishni bildiradi. Qobiliyat ma’nosida 수 알다 shu ikki qolipni aralashtirib yuboradi.")
+
+
 def lexical_notes(question):
     analyzer = _analyzer()
     if analyzer is None:
@@ -156,6 +175,7 @@ def lexical_notes(question):
     for phrase in re.findall(r"[가-힣0-9]+(?:[ \t]+[가-힣0-9]+)*", question):
         tokens = analyzer.tokenize(phrase)
         words = [token.form for token in tokens]
+        notes.extend(construction_notes(phrase, tokens))
         if any(a == "우산" and b in {"을", "를"} and c == "쓰"
                for a, b, c in zip(words, words[1:], words[2:])):
             notes.append("우산을 쓰다 — soyabonni ochib tutmoq.")
@@ -173,6 +193,21 @@ def lexical_notes(question):
             notes.append("오전 — tushgacha. Soat bilan kelganida shu tafsilotni tarjimada saqla.")
         if "예약" in words:
             notes.append("예약 — oldindan band qilingan joy yoki vaqt. Tibbiy vaziyatda qabulga yozilgan vaqt.")
+        if "횡단보도" in words:
+            notes.append("횡단보도 — yo‘lni kesib o‘tish uchun belgilangan piyodalar o‘tish joyi.")
+        if "미루" in words and {"약속", "일정", "회의", "공연", "수업", "제출", "마감", "발표"}.intersection(words):
+            notes.append("Biror reja yoki muddatni 미루다 — keyinga surmoq, kechiktirmoq.")
+        if any(a.form == "생각" and b.form == "보다" and b.tag == "JKB" for a, b in zip(tokens, tokens[1:])):
+            notes.append("생각보다 — o‘ylaganidan yoki kutganidan ko‘ra. Tarjimada qiyosni va qiyoslangan belgini saqla.")
+        if "아무리" in words and any(a.tag in {"MM", "SN"} and b.form == "번" and b.tag == "NNB"
+                                     and c.form == "은" and c.tag == "JX"
+                                     for a, b, c in zip(tokens, tokens[1:], tokens[2:])):
+            notes.append("Har qanday sharoitda bajarishga ahd qilganda, miqdor + 번은 eng kam takror sonini bildirishi mumkin.")
+        if any(t.form == "깨지" and t.tag == "VV" for t in tokens):
+            notes.append("깨지다 — egaga nima bo‘lganini bildiradi. Sababchi alohida aytilmasa, kim sabab bo‘lganini xulosa qilib bo‘lmaydi.")
+        if any(t.form == "깨" and t.tag == "VV" for t in tokens) and any(t.tag == "JKO" for t in tokens):
+            notes.append("깨다 o‘timli qo‘llanganda bajaruvchi ega, ta’sirlangan narsa to‘ldiruvchi bo‘ladi. "
+                         "제가 ega bo‘lsa, ishni gapiruvchining o‘zi bajarganini ayt.")
         if any(a == "아무" and b == "도" for a, b in zip(words, words[1:])):
             notes.append("Hech kim yoki hech narsa ma’nosidagi 아무도 inkor kesim bilan keladi.")
         if resultative(tokens):

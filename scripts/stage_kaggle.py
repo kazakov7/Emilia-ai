@@ -24,6 +24,44 @@ STAGES = {"smoke": "S04", "baseline": "S04", "evaluate_dev": "S05",
           "compare": "S11", "candidate": "S12", "regression": "S09"}
 
 
+def retired_prompts():
+    with locked_state() as state:
+        if state["step"] != "S09":
+            raise ValueError("Retired evaluations are only available during regression")
+        selections = state.get("regression_holdouts")
+        if not selections:
+            selection = state.get("regression_holdout")
+            if not selection:
+                from seal_eval import HOLDOUT
+
+                retired = json.loads((ROOT / state["final_evaluation"]["retired_set"]).read_text())
+                selection = {"path": HOLDOUT, "sha256": retired["heldout_sha256"],
+                             "criteria_path": state["grading_criteria"]["path"],
+                             "criteria_sha256": state["grading_criteria"]["sha256"]}
+            selections = [selection]
+        sealed = (state.get("evaluation_holdout") or {}).get("sha256")
+        rows, sources, tasks = [], [], {}
+        for selection in selections:
+            holdout = ROOT / selection["path"]
+            criteria_path = ROOT / selection["criteria_path"]
+            holdout_sha, criteria_sha = selection["sha256"], selection["criteria_sha256"]
+            if digest(holdout) != holdout_sha or digest(criteria_path) != criteria_sha or holdout_sha == sealed:
+                raise ValueError("Only the explicitly retired evaluation sets can be used for regression")
+            assessment = json.loads(criteria_path.read_text())
+            criteria = assessment.get("criteria", assessment)
+            prompts = [json.loads(line) for line in holdout.read_text().splitlines()]
+            if (len(prompts) != 30 or len(criteria) != 30 or {row["id"] for row in prompts} != set(criteria)
+                    or set(criteria).intersection(tasks)):
+                raise ValueError("Retired evaluation IDs must be unique and match the grading criteria")
+            new_tasks = {identifier: item["task"] for identifier, item in criteria.items()}
+            rows.extend({"question_id": row["id"], "question": row["question"], "task": new_tasks[row["id"]]}
+                        for row in prompts)
+            sources.append({"prompt_sha256": holdout_sha, "criteria_sha256": criteria_sha})
+            tasks.update(new_tasks)
+    metadata = sources[0] if len(sources) == 1 else {"sources": sources}
+    return rows, {**metadata, "tasks": tasks}
+
+
 def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, model_source=None, thinking=False,
           structured_correction=False, task=None):
     if review_answers and mode not in {"candidate", "regression"}:
@@ -75,31 +113,11 @@ def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, 
                 for r in csv.DictReader(stream, delimiter="\t"))
     regression = None
     if mode == "regression":
-        from seal_eval import HOLDOUT
-
-        with locked_state() as state:
-            selection = state.get("regression_holdout")
-            if selection:
-                holdout = ROOT / selection["path"]
-                criteria_path = ROOT / selection["criteria_path"]
-                holdout_sha, criteria_sha = selection["sha256"], selection["criteria_sha256"]
-            else:
-                retired = json.loads((ROOT / state["final_evaluation"]["retired_set"]).read_text())
-                holdout = HOLDOUT
-                holdout_sha = retired["heldout_sha256"]
-                criteria_path = ROOT / state["grading_criteria"]["path"]
-                criteria_sha = state["grading_criteria"]["sha256"]
-            if state["step"] != "S09" or digest(holdout) != holdout_sha or digest(criteria_path) != criteria_sha:
-                raise ValueError("Only the explicitly retired evaluation set can be used for regression")
-            assessment = json.loads(criteria_path.read_text())
-            criteria = assessment.get("criteria", assessment)
-        rows = [json.loads(line) for line in holdout.read_text().splitlines()]
-        if len(rows) != 30 or {r["id"] for r in rows} != set(criteria):
-            raise ValueError("Retired evaluation IDs do not match the grading criteria")
-        extras["job-prompts.json"].extend({"question_id": row["id"], "question": row["question"],
-                                          "task": criteria[row["id"]]["task"]} for row in rows)
-        regression = {"prompt_sha256": holdout_sha, "criteria_sha256": criteria_sha,
-                      "tasks": {key: value["task"] for key, value in criteria.items()}}
+        prompts, regression = retired_prompts()
+        dev_ids = {row["question_id"] for row in extras["job-prompts.json"]}
+        if dev_ids.intersection(row["question_id"] for row in prompts):
+            raise ValueError("A retired evaluation ID collides with a development ID")
+        extras["job-prompts.json"].extend(prompts)
     if task:
         extras["job-prompts.json"] = [row for row in extras["job-prompts.json"] if row["task"] == task]
     contents = {name: digest(ROOT / name) for name in

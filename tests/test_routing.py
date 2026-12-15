@@ -18,6 +18,12 @@ class RoutingTests(unittest.TestCase):
         result = route("저는 우유를 사요. Tekshir, tarjima qil va sababini ayt")
         self.assertEqual(result.tasks, ("correct", "translate", "explain"))
 
+    def test_language_and_ending_requests_without_translation_keyword(self):
+        self.assertEqual(route("Koreyscha ayting: ertaga dam olaman.").direction, "uz-ko")
+        mixed = route("«직접 먹어 보니까 맵더라고요.» -더라고요 nimani sezdiradi? O‘zbekchada ham ayting.")
+        self.assertEqual((mixed.tasks, mixed.direction), (("translate", "explain"), "ko-uz"))
+        self.assertEqual(route("«시간이 없는데요.» -는데요 qanday ohang beradi?").tasks, ("explain",))
+
     def test_follow_up_uses_only_provided_user_history(self):
         previous = "학교에 가요."
         result = route("Nega bu yerda shunday?", [

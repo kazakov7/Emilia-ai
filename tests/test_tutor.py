@@ -150,6 +150,33 @@ class TutorTests(unittest.TestCase):
         tutor("Bu yerda yugurmasangiz bo‘ladimi? Koreyschaga tarjima qiling.")
         self.assertIn("-지 말아 주세요", backend.call_args.args[0][0]["content"])
 
+    def test_polite_travel_translation_preserves_register_and_duration(self):
+        backend = Mock(return_value="제주도에 가서 일주일 동안 머물 거예요.")
+        tutor = Tutor(backend)
+        tutor("Ukamga muloyim uslubda koreyscha ayting: Jejuga bir haftaga boraman.")
+        system = backend.call_args.args[0][0]["content"]
+        self.assertIn("-아요/-어요", system)
+        self.assertIn("qancha qolish", system)
+
+    def test_contextual_grammar_and_vocabulary_hints(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        cases = {
+            "생각보다 춥더라고요.": ("o‘ylaganidan", "boshdan kechirib"),
+            "저는 시간이 없는데요.": ("yechim",),
+            "약국에 갔다가 올게요.": ("hali yuz bermagan",),
+            "저는 기타를 칠 수 알아요.": ("ikki qolipni",),
+            "횡단보도에서 기다려요.": ("piyodalar o‘tish joyi",),
+            "아무리 추워도 두 번은 갈 거예요.": ("eng kam",),
+            "공연을 다음 주로 미뤘어요.": ("keyinga surmoq",),
+        }
+        for sentence, expected in cases.items():
+            with self.subTest(sentence=sentence):
+                for part in expected:
+                    self.assertIn(part, " ".join(lexical_notes(sentence)))
+        self.assertFalse(lexical_notes("두 번 갔어요."))
+        self.assertFalse(lexical_notes("정황으로 미루어 보니 알겠어요."))
+
     def test_verified_review_explains_degree_inflection_and_action_location(self):
         if _analyzer() is None:
             self.skipTest("Optional Korean tokenizer unavailable")

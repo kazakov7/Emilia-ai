@@ -63,7 +63,9 @@ V29 shu to‘plamda **28/30** oldi. Grammatika **10/10**, KO → UZ **5/5**, UZ 
 
 V30 avvalgi to‘plamda **30/30** oldi. Barcha toifalar to‘liq o‘tdi. V29’dan farq qilgan uchta javobni alohida agent baholadi. Ochiq savollardagi qat’iy hisob **29/30**. Bitta tarjimada uchrashuv keyinga surilishi aniq ifodalanmadi. Yangi Kaggle sessiyasidagi to‘qqizta ishga tushirish tekshiruvi o‘tdi.
 
-2.2 sinovlari `emilia-2.2` branchida saqlanadi. Yakuniy 30/30 mezoni alohida tuzilgan yangi yopiq to‘plamda V31 orqali tekshirilmoqda.
+V31 alohida tuzilgan yangi yopiq to‘plamda **21/30** oldi. Grammatika **6/10**, KO → UZ **3/5**, UZ → KO **4/5**, gap tuzatish **8/10**. Savollarni tuzgan va javoblarni baholagan agentlar alohida ishladi. Inson ekspert tekshirmagan. Gapdagi vaqt va ohangni talqin qilish, tarjimada eng kam miqdorni saqlash hamda so‘ralgan muloyim uslubni tanlashda kamchiliklar chiqdi. Shu to‘plam endi regressiya uchun ishlatiladi.
+
+2.2 sinovlari `emilia-2.2` branchida saqlanadi. Yangi yopiq to‘plam uchun 30/30 maqsadi ochiq.
 
 ## Natijani qayta olish va tiklash
 

@@ -925,7 +925,7 @@
     "attach_uz": "Harakat fe’li negizidan keyin",
     "rule_uz": "Birinchi harakat tugagach keyingisi bajarilishini bildiradi.",
     "contrast_uz": "O‘zbekchadagi -gandan keyin ga yaqin.",
-    "limits_uz": "Harakat ketma-ketligida 고 ham kelishi mumkin.",
+    "limits_uz": "-고 나서 harakatlar tartibini bildiradi. Orada qancha vaqt o‘tishi bu shakldan ma’lum bo‘lmaydi. Harakat ketma-ketligida 고 ham kelishi mumkin.",
     "examples": [
       {
         "ko": "청소하고 나서 쉬었어요.",
@@ -942,7 +942,8 @@
       "why_uz": "Tugallangan harakatga 고 나서 ulanadi."
     },
     "compare": [
-      "before"
+      "before",
+      "immediate_sequence"
     ],
     "review": "source_verified",
     "source": {
@@ -1818,7 +1819,7 @@
     "attach_uz": "Harakat negiziga -다가 qo‘shiladi.",
     "rule_uz": "Davom etayotgan ish to‘xtab, boshqa hodisa yuz berganini ko‘rsatishi mumkin.",
     "contrast_uz": "O‘zbekchadagi «-ayotganida» yoki «-ayotib, keyin …».",
-    "limits_uz": "O‘tgan zamon qo‘shimchasi bilan -았/었다가 boshqa ketma-ketlikni ham ifodalaydi.",
+    "limits_uz": "-았/었다가 bilan avvalgi ish tugab, keyin boshqasi boshlanadi. Asosiy kesim kelasi zamonda bo‘lsa, ikkala ish ham rejalashtirilgan bo‘lishi mumkin.",
     "examples": [
       {
         "ko": "편지를 쓰다가 전화가 왔어요.",
