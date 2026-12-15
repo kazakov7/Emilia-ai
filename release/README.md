@@ -75,6 +75,8 @@ V34 V33’ning muzlatilgan konfiguratsiyasi bilan yangi mustaqil sinovda **22/30
 
 V35 o‘sha savollar bo‘yicha regressiyada **29/30** oldi. Sakkiz xatodan yettitasi tuzaldi. Ochiq sinov va ikki oldingi regressiya to‘plamida **30/30** saqlandi. 120 javobda texnik xato chiqmadi.
 
+V36 ochiq savollarda 30/30 va uchta avvalgi nazorat to‘plamida 90/90 oldi. V35 bilan solishtirganda bitta javob o‘zgardi. Uni alohida agent avvalgi mezonda baholadi. Qolgan 119 javob aynan saqlandi. Yangi sessiyada 9 ta tekshiruv o‘tdi. Muzlatilgan konfiguratsiya V37 da yangi 30 ta savolda sinovga qo‘yildi.
+
 Tajriba natijalari `emilia-2.2` branchida saqlanadi. Yangi yopiq to‘plamda **30/30** hali tasdiqlanmagan.
 
 ## Natijani qayta olish va tiklash

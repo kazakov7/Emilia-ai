@@ -1,6 +1,6 @@
 # EMILIA tajribalari · V01–V36
 
-2026-yil 16-dekabr, Seul vaqti. V35 gacha yakunlangan natijalar hisobga olindi. V36 dagi 120 ta savol avval ishlatilgan. Yangi savollarda eng yuqori tasdiqlangan ball **22/30**.
+2026-yil 16-dekabr, Seul vaqti. V36 avval ishlatilgan 120 ta savolda 120 ball oldi. V35 bilan qiyosda yagona o‘zgargan javobni alohida agent qayta baholadi. Yangi savollarda eng yuqori tasdiqlangan ball **22/30**.
 
 ## Qaysi usulni davom ettiramiz?
 
@@ -44,4 +44,4 @@ Teskari tarjimadagi ikkala xatoda muloyim uslub yo‘qolgan. Alohida mahalliy ta
 
 V34 da 8 ball yetishmadi. Har yaxshilash davrida yangi savollarda saqlanadigan sof yutuq 1 ball bo‘lsa 8 davr, 2 ball bo‘lsa 4 davr, 4 ball bo‘lsa 2 davr kerak bo‘ladi. Bu shartli hisob. Bir davrga bir nechta Kaggle versiyasi ketishi mumkin. Ikki davrda foyda ko‘rinmasa usul o‘zgaradi. Maqsad oldindan ajratilgan yangi 30 savolda 30 ta to‘g‘ri javob olish.
 
-Mahalliy tekshiruvda javob fayli mavjud 25 ishning 1 492 qatori, ish identifikatorlari, kirish va chiqish xeshlari tekshirildi. Bu songa bir xil savollarga turli variantlarning javoblari ham kiradi. Xom javoblar va nazorat to‘plamlari yopiq saqlanadi.
+V35 gacha o‘tkazilgan mahalliy tekshiruvda javob fayli mavjud 25 ishning 1 492 qatori, ish identifikatorlari, kirish va chiqish xeshlari tekshirildi. Bu songa bir xil savollarga turli variantlarning javoblari ham kiradi. Xom javoblar va nazorat to‘plamlari yopiq saqlanadi.
