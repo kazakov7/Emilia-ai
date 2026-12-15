@@ -8,7 +8,7 @@ import sys
 from time import monotonic
 
 from .baseline import checksum, spec_for, sync_row
-from .runtime import environment
+from .runtime import ModelSpec, environment
 
 
 def measure_product(prompts, tutor, stream, variant="D"):
@@ -70,7 +70,8 @@ def run_integration(root):
         raise RuntimeError("GPU required")
     torch.manual_seed(42)
     manifest = json.loads((root / "job-spec.json").read_text())
-    spec = asdict(spec_for("gemma-tutor"))
+    settings = manifest.get("model_spec")
+    spec = asdict(ModelSpec(**settings) if settings else spec_for("gemma-tutor"))
     tutor = run({"root": root, "mode": "chat", "manifest": {**manifest, "model_spec": spec}})
     prompts = json.loads((root / "job-prompts.json").read_text())
     path = root.parent / "integration-answers.jsonl"

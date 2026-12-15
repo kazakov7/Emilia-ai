@@ -51,6 +51,12 @@ Foydalanuvchi ilgari **17/30** natija bildirgan. O‘sha sinovning savol-javobla
 
 Savollarni alohida agent avvalgi ishlanmalarni ko‘rmasdan tuzdi. Baholash mezonlari model javoblaridan oldin saqlandi. Boshqa agent model versiyasini bilmay turib baholadi. 27 ta javob aynan bir xil chiqdi. Uchta farqli javob qayta baholandi. Bir ball farq ishlar ketma-ketligini tushuntirgan grammatika javobida chiqdi. Ikkala versiyada ham tuzatish sababini izohlashda xatolar ko‘p. S13 maqomi **TARGET_NOT_MET**.
 
+### EMILIA 2.2 tajribasi
+
+V26 javobni qayta tekshirish usuli bilan avvalgi yopiq to‘plamda **18/30** oldi. Toifalar bo‘yicha grammatika **6/10**, KO → UZ **5/5**, UZ → KO **5/5** va gap tuzatish **2/10**. Shu savollarda V24 **14/30** olgan edi. Ochiq to‘plamda V26 **28/30**, V24 esa **30/30** oldi. Kundalik foydalanish uchun V21 tanlangan.
+
+2.2 sinovlari `emilia-2.2` branchida saqlanadi. 30/30 mezoni yangi yopiq savollarda baholanadi.
+
 ## Natijani qayta olish va tiklash
 
 ```sh

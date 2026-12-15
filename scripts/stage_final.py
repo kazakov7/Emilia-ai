@@ -9,7 +9,7 @@ from build_notebook import build
 from jobs import begin
 from progress import ROOT, WORK, atomic_json, digest, locked_state, now
 from seal_eval import EXPECTED, HOLDOUT
-from stage_kaggle import IMAGE, REF
+from stage_kaggle import BASE_MODEL_SOURCE, IMAGE, REF
 
 PRODUCT_FILES = (
     "emilia/__init__.py", "emilia/runtime.py", "emilia/notebook.py", "emilia/baseline.py",
@@ -57,11 +57,11 @@ def freeze(run_id):
         candidate = {"frozen_at_utc": now(), "cold_start_run": run_id,
                      "version": review["version"], "product_files": hashes,
                      "cold_start_manifest_sha256": digest(result_path),
-                     "model_spec": result["spec"], "trained_artifact": result["trained_artifact"],
+                     "model_spec": result["spec"], "trained_artifact": result.get("trained_artifact"),
                      "seed": result["seed"], "rubric_sha256": digest(ROOT/"data/rubric.md"),
                      "packages": ["transformers==5.27.1", "kiwipiepy==0.26.0", "peft==0.21.2",
                                   "bitsandbytes==0.51.0", "accelerate==1.15.0"],
-                     "image": IMAGE, "model_source": "google/gemma-4/Transformers/gemma-4-12b-it/2"}
+                     "image": IMAGE, "model_source": result.get("model_source", BASE_MODEL_SOURCE)}
         if result.get("review_answers"):
             candidate["review_answers"] = True
         released = state.get("release_candidate")
@@ -127,7 +127,8 @@ def stage(run_id):
         metadata = {"id": REF, "title": "Emilia AI 2.0 Codex", "code_file": "EMILIA_AI_2_0.ipynb",
                     "language": "python", "kernel_type": "notebook", "is_private": True,
                     "enable_gpu": True, "enable_internet": True, "competition_sources": [],
-                    "dataset_sources": [artifact["dataset"]], "kernel_sources": ["kevindev03/gemma4-qlora-kaggle"],
+                    "dataset_sources": [artifact["dataset"]] if artifact else [],
+                    "kernel_sources": ["kevindev03/gemma4-qlora-kaggle"] if candidate["model_spec"]["adapter"] else [],
                     "model_sources": [candidate["model_source"]], "docker_image": candidate["image"],
                     "machine_shape": "NvidiaTeslaT4"}
         candidate_bundle_sha256 = hashlib.sha256(json.dumps(candidate, ensure_ascii=False).encode()).hexdigest()

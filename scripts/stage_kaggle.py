@@ -14,16 +14,26 @@ from progress import WORK, atomic_json, digest, locked_state
 REF = "kevindev03/emilia-ai-2-0-codex"
 IMAGE = ("gcr.io/kaggle-private-byod/python@sha256:"
          "fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf")
+BASE_MODEL_SOURCE = "google/gemma-4/Transformers/gemma-4-12b-it/2"
+ALTERNATE_MODELS = {
+    "google/gemma-4/Transformers/gemma-4-26b-a4b-it/1",
+    "google/gemma-4/Transformers/gemma-4-31b-it/1",
+}
 STAGES = {"smoke": "S04", "baseline": "S04", "evaluate_dev": "S05",
           "methods": "S08", "integration": "S09", "train_smoke": "S11", "train": "S11",
           "compare": "S11", "candidate": "S12", "regression": "S09"}
 
 
-def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False):
+def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, model_source=None, thinking=False):
     if review_answers and mode not in {"candidate", "regression"}:
         raise ValueError("Answer review is available for tutor evaluations")
+    if model_source and (model_source not in ALTERNATE_MODELS or trained_artifact or cpu
+                         or mode not in {"candidate", "regression"}):
+        raise ValueError("Alternate models require a supported GPU tutor evaluation with matching weights")
+    if thinking and not model_source:
+        raise ValueError("This thinking experiment requires an unadapted model")
     adapter_modes = {"compare", "candidate", "regression"}
-    if mode in adapter_modes:
+    if mode in adapter_modes and not model_source:
         if not trained_artifact or not re.fullmatch(r"[\w-]+/[\w-]+", trained_artifact["dataset"]):
             raise ValueError("A private adapter dataset reference is required")
         for key in ("weights_sha256", "config_sha256"):
@@ -98,27 +108,35 @@ def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False):
                            "kevindev03/emilia-multicorpus-training",
                            "kevindev03/emilia-translation-stage-2",
                            "kevindev03/gemma4-qlora-kaggle"] if model_run else [],
-        "model_sources": ["google/gemma-4/Transformers/gemma-4-12b-it/2"] if model_run else [],
+        "model_sources": [model_source or BASE_MODEL_SOURCE] if model_run else [],
         "docker_image": IMAGE,
         "machine_shape": "NvidiaTeslaT4" if model_run else "",
     }
     if mode in {"evaluate_dev", "integration", "train_smoke", "train", *adapter_modes}:
         metadata["kernel_sources"] = ["kevindev03/gemma4-qlora-kaggle"]
-    if mode in adapter_modes:
+    if mode in adapter_modes and not model_source:
         metadata["dataset_sources"] = [trained_artifact["dataset"]]
         contents["trained_artifact"] = hashlib.sha256(
             json.dumps(trained_artifact, sort_keys=True).encode()
         ).hexdigest()
     if mode == "methods":
         metadata.update(kernel_sources=[], model_sources=[])
+    if model_source:
+        metadata["kernel_sources"] = []
+        model_spec = {"model_id": f"/kaggle/input/models/{model_source.lower()}", "revision": None,
+                      "gemma": True, "max_new_tokens": 768 if thinking else 320, "thinking": thinking}
+    else:
+        model_spec = None
     if cpu:
         metadata.update(enable_gpu=False, machine_shape="")
     fingerprint = hashlib.sha256(json.dumps({"inputs": contents, "mode": mode, "kernel": metadata,
-                                            "review_answers": review_answers},
+                                            "review_answers": review_answers, "model_spec": model_spec},
                                             sort_keys=True).encode()).hexdigest()
     job = {"run_id": run_id, "input_fingerprint": fingerprint, "mode": mode, "device": "cpu" if cpu else "default"}
-    if mode in adapter_modes:
+    if mode in adapter_modes and not model_source:
         job["trained_artifact"] = trained_artifact
+    if model_source:
+        job.update(model_spec=model_spec, model_source=model_source)
     if regression:
         job["retired_regression"] = regression
     if review_answers:
@@ -139,10 +157,12 @@ if __name__ == "__main__":
     parser.add_argument("run_id")
     parser.add_argument("--trained-artifact", type=Path)
     parser.add_argument("--review-answers", action="store_true")
+    parser.add_argument("--model-source", choices=sorted(ALTERNATE_MODELS))
+    parser.add_argument("--thinking", action="store_true")
     args = parser.parse_args()
     artifact = json.loads(args.trained_artifact.read_text()) if args.trained_artifact else None
-    fingerprint, staging = stage(args.mode, args.run_id, trained_artifact=artifact,
-                                 review_answers=args.review_answers)
+    fingerprint, staging = stage(args.mode, args.run_id, trained_artifact=artifact, review_answers=args.review_answers,
+                                 model_source=args.model_source, thinking=args.thinking)
     if not begin(WORK, STAGES[args.mode], args.run_id, fingerprint, REF):
         sys.exit("An active job already owns this step")
     print(staging)

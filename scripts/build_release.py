@@ -22,10 +22,12 @@ INSTALL = """if MODE == 'chat':
     import torch
     assert torch.cuda.is_available(), 'Kaggle sessiyasida GPU yoqing.'
     torch.manual_seed(manifest['seed'])
-    original = Path(manifest['model_spec']['adapter'])
-    for name, expected in manifest.get('original_adapter_files', {}).items():
-        with (original / name).open('rb') as stream:
-            assert hashlib.file_digest(stream, 'sha256').hexdigest() == expected, name
+    original_files = manifest.get('original_adapter_files', {})
+    if original_files:
+        original = Path(manifest['model_spec']['adapter'])
+        for name, expected in original_files.items():
+            with (original / name).open('rb') as stream:
+                assert hashlib.file_digest(stream, 'sha256').hexdigest() == expected, name
 """
 
 CHECK = """if MODE == 'chat' and os.environ.get('EMILIA_CHECK_RELEASE', '1') == '1':
@@ -61,7 +63,7 @@ def build_release(candidate_path, output):
     notebook = nbformat.read(output, as_version=4)
     notebook.cells[1].source = (
         "## Ishga tushirish\n\nKaggle’da GPU yoqing va Run All ni bosing. "
-        "Model va yopiq adapter manbalarini biriktiring. "
+        "Muzlatilgan konfiguratsiyada ko‘rsatilgan manbalarni biriktiring. "
         "Savol berish uchun `emilia(savol, history=[])` funksiyasini chaqiring."
     )
     notebook.cells.insert(5, nbformat.v4.new_code_cell(INSTALL, id="emilia-pinned-packages"))

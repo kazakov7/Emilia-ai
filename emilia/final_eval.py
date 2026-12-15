@@ -6,7 +6,7 @@ import subprocess
 import sys
 from time import monotonic
 
-from .baseline import checksum, spec_for, sync_row
+from .baseline import checksum, sync_row
 from .runtime import environment
 
 
@@ -51,15 +51,15 @@ def run_final(root):
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for the frozen Gemma candidate")
     torch.manual_seed(candidate["seed"])
-    original = spec_for("gemma-tutor")
-    for key in ("model_id", "revision", "adapter", "gemma", "quantize", "max_new_tokens",
-                "no_repeat_ngram_size", "cpu_nf4", "cuda_fp32_compute"):
-        if getattr(original, key) != candidate["model_spec"][key]:
-            raise ValueError(f"Mounted model setting differs from the frozen configuration: {key}")
-    original_path = Path(original.adapter)
-    for name, expected in candidate.get("original_adapter_files", {}).items():
-        if checksum(original_path / name) != expected:
-            raise ValueError(f"Original adapter checksum mismatch: {name}")
+    expected_path = Path("/kaggle/input/models") / candidate["model_source"].lower()
+    if Path(candidate["model_spec"]["model_id"]) != expected_path or not expected_path.is_dir():
+        raise ValueError("The frozen model version is not mounted")
+    original_files = candidate.get("original_adapter_files", {})
+    if original_files:
+        original_path = Path(candidate["model_spec"]["adapter"])
+        for name, expected in original_files.items():
+            if checksum(original_path / name) != expected:
+                raise ValueError(f"Original adapter checksum mismatch: {name}")
     tutor = run({"root": root, "mode": "chat", "manifest": candidate})
     output = root.parent / "final-answers.jsonl"
     with output.open("x", encoding="utf-8") as stream:
