@@ -101,6 +101,12 @@ def grounded_messages(request, cards, review_answers=False):
         notes = lexical_notes(request.question)
         if notes:
             content["verified_vocabulary"] = notes
+    if review_answers and {"explain", "correct"}.intersection(request.tasks):
+        query = normalize(request.question)
+        if re.search(r"\b(?:ustoz\w*|o'qituvchi\w*|hurmat\w*|muloyim\w*)\b|선생님|교수님", query):
+            system += (" Hurmat ifodasida murojaat kimga va ishni kim bajarishiga e’tibor ber. "
+                       "Aynan shu vaziyatga mos muloyim variantni izohla. Uslubiy tavsiyani barcha "
+                       "gaplar uchun majburiy qoida sifatida taqdim etma.")
     if request.direction == "uz-ko":
         query = normalize(request.question)
         words = query.split()
