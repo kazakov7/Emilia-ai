@@ -150,6 +150,45 @@ class TutorTests(unittest.TestCase):
         tutor("Bu yerda yugurmasangiz bo‘ladimi? Koreyschaga tarjima qiling.")
         self.assertIn("-지 말아 주세요", backend.call_args.args[0][0]["content"])
 
+    def test_verified_review_explains_degree_inflection_and_action_location(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        tutor = Tutor(Mock(return_value="Kun qizigani sari suvni tez-tez iching."),
+                      load_default_cards(), review_answers=True)
+        q = "더울수록 물을 자주 마셔요. -(으)ㄹ수록 ni tushuntir va misol ber."
+        result = tutor(q, debug=True)
+        self.assertEqual(result["validation"], "verified_rule")
+        self.assertIn("ㅂ tushadi, 우 qo‘shiladi", result["answer"])
+        self.assertIn("더울수록", result["answer"])
+        self.assertIn("Misol", result["answer"])
+
+        backend = Mock(return_value="도서관에서 공부해요. 에 faqat yo‘nalishni bildiradi.")
+        tutor = Tutor(backend, review_answers=True)
+        result = tutor("«도서관에 공부해요.» Gapni tekshir va sababini ayt.", debug=True)
+        self.assertEqual(result["validation"], "verified_grammar")
+        self.assertIn("ish-harakat bajariladigan joy", result["answer"])
+        self.assertNotIn("faqat", result["answer"])
+        backend.assert_called_once()
+
+    def test_verified_review_keeps_the_elapsed_and_reported_meaning(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        cases = [
+            ("«여기서 일한 지 삼 년에 됐어요.» Gapni tuzat va izohla.",
+             "여기서 일한 지 삼 년이 됐어요. 에 hech qachon muddat uchun kelmaydi.",
+             "삼 년 qancha vaqt o‘tganini bildiradi"),
+            ("«누나는 여행을 가고 싶대요.» Gapni tekshir va izohla.",
+             "누나는 여행을 가고 싶대요. Opam safardan keyin biror joyga borishni xohlaydi.",
+             "boshqa odam aytgan istak"),
+        ]
+        for question, draft, expected in cases:
+            with self.subTest(question=question):
+                backend = Mock(return_value=draft)
+                reply = Tutor(backend, review_answers=True)(question, debug=True)
+                self.assertEqual(reply["validation"], "verified_grammar")
+                self.assertIn(expected, reply["answer"])
+                backend.assert_called_once()
+
     def test_review_preserves_draft_for_invalid_revisions(self):
         for revision in ('izoh', '{"decision":"revise","answer":"Uzbek only."}'):
             with self.subTest(revision=revision):

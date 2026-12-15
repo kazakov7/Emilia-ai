@@ -59,6 +59,8 @@ Gemma 31B asosidagi V27 o‘sha avvalgi yopiq to‘plamda **27/30** oldi. Gramma
 
 V28 shakllantirilgan javobni o‘sha gap tuzatish to‘plamida sinadi va **7/10** oldi. Keyingi nomzod V27 dagi tekshiruv usulidan foydalanadi.
 
+V29 shu to‘plamda **28/30** oldi. Grammatika **10/10**, KO → UZ **5/5**, UZ → KO **5/5**, gap tuzatish **8/10**. Ikki xato o‘tgan muddat va bilvosita nutq izohlarida chiqdi. Bu holatlar uchun qo‘shimcha tekshiruvlar V30 da sinalmoqda.
+
 2.2 sinovlari `emilia-2.2` branchida saqlanadi. 30/30 mezoni yangi yopiq savollarda baholanadi.
 
 ## Natijani qayta olish va tiklash

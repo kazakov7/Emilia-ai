@@ -6,13 +6,17 @@ from pathlib import Path
 from time import monotonic
 
 from .correction import (
+    confirmed_action_location,
     confirmed_complement,
     confirmed_direction_explanation,
+    confirmed_elapsed_time,
     confirmed_location_explanation,
+    confirmed_reported_desire,
     verified_ending_correction,
 )
 from .morphology import (
     confirmed_particle_explanation,
+    degree_irregular,
     has_new_korean_example,
     lexical_notes,
     literal_sentence,
@@ -221,6 +225,14 @@ class Tutor:
             raise RuntimeError("EMILIA javob modeli hali sozlanmagan")
         else:
             translation = purpose_translation(request, cards)
+            degree_note = None
+            if (self.review_answers and request.tasks == ("explain",) and len(cards) == 1
+                    and cards[0]["id"] == "changing_degree" and "farq" not in normalize(question)):
+                degree = degree_irregular(request.question)
+                if degree:
+                    sentence, degree_note = degree
+                    translation = replace(request, question=sentence, tasks=("translate",),
+                                          direction="ko-uz", context=None)
             messages = grounded_messages(translation, ()) if translation else grounded_messages(
                 request, cards, self.review_answers)
             answer = self.generator(messages).strip()
@@ -231,7 +243,7 @@ class Tutor:
             check = "nonempty"
             if translation:
                 card = cards[0]
-                answer = f"{answer} {card['rule_uz']} {card['attach_uz']}"
+                answer = f"{answer} {card['rule_uz']} {degree_note or card['attach_uz']}"
                 if "misol" in normalize(question):
                     sample = next((e for e in card["examples"] if e["ko"].rstrip(".") not in question), None)
                     if sample:
@@ -245,6 +257,12 @@ class Tutor:
                     confirmed = (confirmed_complement(request.question, answer)
                                  or confirmed_location_explanation(request.question, answer)
                                  or confirmed_direction_explanation(request.question, answer))
+                    if not confirmed and self.review_answers:
+                        source = correction_source(request.question)
+                        confirmed = (confirmed_action_location(source, answer)
+                                     or confirmed_elapsed_time(source, answer))
+                        if not confirmed and "qachon" not in normalize(request.question):
+                            confirmed = confirmed_reported_desire(source, answer)
                     if confirmed:
                         answer, check = confirmed, "verified_grammar"
             if (self.review_answers and check == "nonempty"

@@ -11,6 +11,8 @@ IRREGULAR_ENDINGS = {
     "춥어요": ("추워요", "춥다 sifatidagi ㅂ -어요 oldidan 우 ga aylanadi, 우 va 어 qo‘shilib 워 hosil qiladi."),
     "어렵어요": ("어려워요", "어렵다 sifatidagi ㅂ -어요 oldidan 우 ga aylanadi, 우 va 어 qo‘shilib 워 hosil qiladi."),
 }
+LOCATION_ACTIONS = {"공부", "독서", "마시", "먹", "운동", "읽", "일"}
+DURATION_UNITS = {"년", "개월", "주", "일", "시간", "분", "초"}
 
 
 def verified_ending_correction(question):
@@ -83,6 +85,59 @@ def confirmed_location_explanation(question, answer):
     if noun.form.endswith(("시", "분", "월", "일", "년", "때")):
         return None
     return f"Gap to‘g‘ri. {sentence} {noun.form} dan keyingi 에 mavjudlik joyini bildiradi."
+
+
+def confirmed_action_location(source, answer):
+    fixed = literal_sentence(answer)
+    analyzer = _analyzer()
+    if not source or not fixed or not analyzer:
+        return None
+    tokens = analyzer.tokenize(fixed)
+    for noun, particle in zip(tokens, tokens[1:]):
+        if (noun.tag not in {"NNG", "NNP"} or particle.form != "에서"
+                or particle.tag != "JKB" or noun.end != particle.start):
+            continue
+        if source != fixed[:particle.start] + "에" + fixed[particle.end:]:
+            continue
+        predicates = [t for t in tokens if t.tag.startswith(("VV", "VA", "XSV"))]
+        if len(predicates) != 1:
+            return None
+        predicate = predicates[0]
+        action = predicate.form
+        if predicate.tag == "XSV":
+            action = next((t.form for t in tokens if t.end == predicate.start and t.tag == "NNG"), "")
+        if action in LOCATION_ACTIONS:
+            return (f"{fixed} Bu gapda {noun.form} ish-harakat bajariladigan joyni bildiradi, "
+                    f"shuning uchun {noun.form}에서 ishlatiladi.")
+    return None
+
+
+def confirmed_elapsed_time(source, answer):
+    fixed = literal_sentence(answer)
+    analyzer = _analyzer()
+    if not source or not fixed or not analyzer:
+        return None
+    tokens = analyzer.tokenize(fixed)
+    if not any(ending.tag == "ETM" and ending.form in {"은", "ᆫ"} and bound.form == "지" and bound.tag == "NNB"
+               for ending, bound in zip(tokens, tokens[1:])):
+        return None
+    for number, unit, marker, predicate in zip(tokens, tokens[1:], tokens[2:], tokens[3:]):
+        if (number.tag not in {"MM", "NR", "SN"} or unit.form not in DURATION_UNITS
+                or marker.form not in {"이", "가"} or marker.tag not in {"JKS", "JKC"}
+                or predicate.form != "되" or not predicate.tag.startswith("VV")):
+            continue
+        if source == fixed[:marker.start] + "에" + fixed[marker.end:]:
+            duration = fixed[number.start:unit.end]
+            return (f"{fixed} Bu gapda {duration} qancha vaqt o‘tganini bildiradi. "
+                    f"-(으)ㄴ 지 … 되다 qolipida muddatdan keyin {marker.form} kelishi mumkin.")
+    return None
+
+
+def confirmed_reported_desire(source, answer):
+    if not source or not source.endswith(("고 싶대요.", "고 싶대요!")) or literal_sentence(answer) != source:
+        return None
+    return (f"Gap tabiiy. {source} 싶대요 — 싶다고 해요 ning qisqa shakli. "
+            "Bu yerda boshqa odam aytgan istak bilvosita yetkazilyapti.")
 
 
 def confirmed_direction_explanation(question, answer):

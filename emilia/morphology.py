@@ -26,6 +26,24 @@ def motion_purpose_sentence(text):
     return None
 
 
+def degree_irregular(text):
+    match = KOREAN_PREFIX.match(text)
+    analyzer = _analyzer()
+    if not match or analyzer is None:
+        return None
+    sentence = match["sentence"].strip()
+    tokens = analyzer.tokenize(sentence)
+    for stem, ending in zip(tokens, tokens[1:]):
+        last = stem.form[-1]
+        if (stem.tag.endswith("-I") and "가" <= last <= "힣"
+                and FINAL_CONSONANTS[(ord(last) - ord("가")) % 28] == "ㅂ"
+                and ending.tag == "EC" and ending.form == "을수록"):
+            form = sentence[stem.start:ending.end]
+            return (sentence, f"{stem.form}다 fe’li yoki sifati ㅂ istisnosiga kiradi. "
+                    f"Bu shaklda ㅂ tushadi, 우 qo‘shiladi va ㄹ수록 ulanadi. Natijada {form} bo‘ladi.")
+    return None
+
+
 @lru_cache(maxsize=1)
 def _analyzer():
     try:
