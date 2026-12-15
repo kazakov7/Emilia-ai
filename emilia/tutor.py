@@ -51,6 +51,8 @@ def grounded_messages(request, cards):
             content["verified_vocabulary"] = notes
     if request.direction == "uz-ko" and "rasmiy" in normalize(request.question).split():
         system += " Rasmiy koreyscha tarjimada -습니다/-ㅂ니다, rasmiy iltimosda -십시오 uslubini saqla."
+    if request.direction == "uz-ko":
+        system += " Egalik qo‘shimchasi ma’noga ta’sir qilsa, egalik va shaxsni koreyschada ham ifodala."
     return [{"role": "system", "content": system},
             {"role": "user", "content": json.dumps(content, ensure_ascii=False)}]
 

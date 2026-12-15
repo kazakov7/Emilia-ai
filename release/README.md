@@ -1,8 +1,8 @@
-# EMILIA AI 2.0
+# EMILIA AI
 
 ## Kaggle’da ishlatish
 
-1. [Private EMILIA notebookining versiyalar ro‘yxatini](https://www.kaggle.com/code/kevindev03/emilia-ai-2-0-codex/versions) oching. `21`-versiya topshirish uchun tayyorlangan. Mahalliy topshirish nusxasi `.emilia/release/EMILIA_AI_2_0.ipynb` da saqlanadi.
+1. [Private EMILIA notebookining versiyalar ro‘yxatini](https://www.kaggle.com/code/kevindev03/emilia-ai-2-0-codex/versions) oching. Kundalik foydalanish uchun EMILIA 2.0 (V21) tanlandi. EMILIA 2.1 (V24) sinov versiyasi. Mahalliy nusxalar mos ravishda `.emilia/release/EMILIA_AI_2_0.ipynb` va `.emilia/release-2.1/EMILIA_AI_2_0.ipynb` da saqlanadi.
 2. Notebookni o‘z hisobingizga nusxalasangiz, **GPU T4 ×2** va **Internet** sozlamalarini yoqing. Quyidagi model va ikkita adapter manbasini biriktiring. Ularga Kaggle hisobingizdan kirish kerak.
 3. **Run All** ni bosing. Notebook `chat` rejimida kutubxonalarni o‘rnatadi, adapter fayllarini xesh orqali tekshiradi va birinchi savolda modelni yuklaydi. Yakunda tarjima, grammatika, tuzatish va oldingi gapga doir javobni ko‘rasiz.
 
@@ -27,7 +27,7 @@ print(emilia("Nega bu yerda -에 ishlatilgan?", history=history))
 
 ## FAMORA integratsiyasi
 
-Kaggle notebooki va FAMORA bir xil `emilia` Python paketidan foydalanishi mumkin. Model, adapterlar va kod bir muhitda bo‘lganda `emilia.notebook.configure` hamda `run` orqali tutorni bir marta yarating. So‘ng uni `emilia(savol, history=oldingi_xabarlar)` shaklida chaqiring. Oldingi xabarlar `role` va `content` maydonlaridan iborat ro‘yxat. 38 ta grammatika kartasi [data/verified_grammar.json](../data/verified_grammar.json) faylida joylashgan.
+Kaggle notebooki va FAMORA bir xil `emilia` Python paketidan foydalanishi mumkin. Model, adapterlar va kod bir muhitda bo‘lganda `emilia.notebook.configure` hamda `run` orqali tutorni bir marta yarating. So‘ng uni `emilia(savol, history=oldingi_xabarlar)` shaklida chaqiring. Oldingi xabarlar `role` va `content` maydonlaridan iborat ro‘yxat. 60 ta grammatika kartasi [data/verified_grammar.json](../data/verified_grammar.json) faylida joylashgan.
 
 ## Natijalar
 
@@ -36,16 +36,28 @@ Kaggle notebooki va FAMORA bir xil `emilia` Python paketidan foydalanishi mumkin
 | Ochilganidan oldingi mustaqil nazorat | 18 | 7 | 2 | 4 | 1 | 14 |
 | O‘sha savollarda birinchi qayta sinov | 19 | 7 | 2 | 4 | 7 | 20 |
 | O‘sha savollarda ikkinchi qayta sinov | 20 | 7 | 2 | 4 | 9 | 22 |
+| O‘sha savollarda EMILIA 2.1 qayta sinovi | 22 | 8 | 3 | 4 | 10 | 25 |
 
-Ochiq ishlab chiqish savollarida dastlabki Gemma tutor **21/30** olgan. Muzlatilgan V17 variant **30/30** oldi, V20 esa shu 30 ta javobni aynan takrorladi. Yopiq savollar ilk ishlatilganda mezonlar javoblardan oldin yozildi. Javoblar tartibi aralashtirilib, har band 0 yoki 1 bilan baholandi. Mazmunni Codex baholadi. Inson ekspert tekshirmagan.
+Ochiq ishlab chiqish savollarida dastlabki Gemma tutor **21/30** olgan. Muzlatilgan V17 variant **30/30** oldi. V20 va V22 shu 30 ta javobni aynan takrorladi. Yopiq savollar ilk ishlatilganda mezonlar javoblardan oldin yozildi. Javoblar tartibi aralashtirilib, har band 0 yoki 1 bilan baholandi. Mazmunni Codex baholadi. Inson ekspert tekshirmagan.
 
-S13 maqomi **TARGET_NOT_MET**. O‘sha nazorat savollari endi qayta sinov uchun ishlatiladi. 30/30 mezonini tekshirish uchun shu qamrovdagi yangi mustaqil yopiq to‘plam kerak. V20 da ayniqsa koreyschadan o‘zbekchaga tarjima va ayrim grammatik sabablarni izohlashda xatolar qoldi. Foydalanuvchi ilgari **17/30** natija bildirgan. O‘sha sinovning savol-javoblari topilmagani uchun bu ko‘rsatkich qayta o‘lchanmagan.
+Foydalanuvchi ilgari **17/30** natija bildirgan. O‘sha sinovning savol-javoblari topilmagani uchun bu ko‘rsatkich qayta o‘lchanmagan.
+
+### Yangi mustaqil yopiq sinov
+
+| Model | Kaggle sinovi | Grammatika /10 | KO → UZ /5 | UZ → KO /5 | Tuzatish /10 | Jami /30 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| EMILIA 2.0 | 25 | 5 | 3 | 5 | 2 | 15 |
+| EMILIA 2.1 | 23 | 4 | 3 | 5 | 2 | 14 |
+
+Savollarni alohida agent avvalgi ishlanmalarni ko‘rmasdan tuzdi. Baholash mezonlari model javoblaridan oldin saqlandi. Boshqa agent model versiyasini bilmay turib baholadi. 27 ta javob aynan bir xil chiqdi. Uchta farqli javob qayta baholandi. Bir ball farq ishlar ketma-ketligini tushuntirgan grammatika javobida chiqdi. Ikkala versiyada ham tuzatish sababini izohlashda xatolar ko‘p. S13 maqomi **TARGET_NOT_MET**.
 
 ## Natijani qayta olish va tiklash
 
 ```sh
 kaggle kernels status kevindev03/emilia-ai-2-0-codex/21
 kaggle kernels output kevindev03/emilia-ai-2-0-codex/21 -p emilia-v21
+kaggle kernels status kevindev03/emilia-ai-2-0-codex/24
+kaggle kernels output kevindev03/emilia-ai-2-0-codex/24 -p emilia-v24
 ```
 
 `emilia/release-check.json` faylida ishga tushirish namunalari va muhit yoziladi. Asl S13 metrikalari, qayta sinovning bandma-band baholari va checkpoint xeshlari mahalliy `.emilia/evidence/` da saqlanadi.

@@ -40,7 +40,8 @@ def run_final(root):
         raise ValueError("Evaluation prompt checksum mismatch")
     prompts = [json.loads(line) for line in source.splitlines()]
     if (len(prompts) != 30 or len({row["id"] for row in prompts}) != 30
-            or any(set(row) != {"id", "question"} for row in prompts)):
+            or any(set(row) != {"id", "question"} for row in prompts)
+            or ("evaluation_ids" in job and sorted(r["id"] for r in prompts) != job["evaluation_ids"])):
         raise ValueError("Invalid private evaluation prompts")
 
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", *candidate["packages"]],
@@ -55,6 +56,10 @@ def run_final(root):
                 "no_repeat_ngram_size", "cpu_nf4", "cuda_fp32_compute"):
         if getattr(original, key) != candidate["model_spec"][key]:
             raise ValueError(f"Mounted model setting differs from the frozen configuration: {key}")
+    original_path = Path(original.adapter)
+    for name, expected in candidate.get("original_adapter_files", {}).items():
+        if checksum(original_path / name) != expected:
+            raise ValueError(f"Original adapter checksum mismatch: {name}")
     tutor = run({"root": root, "mode": "chat", "manifest": candidate})
     output = root.parent / "final-answers.jsonl"
     with output.open("x", encoding="utf-8") as stream:

@@ -7,6 +7,8 @@ from .particles import PAIRS, particle_for
 KOREAN_SENTENCE = re.compile(r"""^\s*[«"'“‘]?(?P<sentence>[가-힣][가-힣 \t]*[.!?])""")
 KOREAN_PREFIX = re.compile(r"""^\s*[«"'“‘]?(?P<sentence>[가-힣][가-힣 \t]*[.!?]?)""")
 FINAL_CONSONANTS = ("", *"ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ")
+PERMISSIVE_ENDINGS = {"아도", "어도", "여도"}
+REQUIRED_ENDINGS = {"아야", "어야", "여야"}
 
 
 def literal_sentence(text):
@@ -32,6 +34,13 @@ def _analyzer():
     return Kiwi(num_workers=1)
 
 
+def completed_before(tokens):
+    for stem, ending, noun in zip(tokens, tokens[1:], tokens[2:]):
+        if (stem.tag.startswith(("VV", "XSV")) and ending.tag == "ETM"
+                and ending.form in {"은", "ᆫ"} and noun.form == "후" and noun.tag == "NNG"):
+            yield stem, ending
+
+
 def grammar_cues(text):
     analyzer = _analyzer()
     if analyzer is None:
@@ -43,6 +52,13 @@ def grammar_cues(text):
                and right.form in {"가", "오", "다니"} and right.tag.startswith("VV")
                for left, right in zip(tokens, tokens[1:])):
             cues["purpose"] = 75
+        if any(completed_before(tokens)):
+            cues["after_completed"] = 80
+        for ending, predicate in zip(tokens, tokens[1:]):
+            if ending.tag == "EC" and predicate.form == "되" and ending.form in PERMISSIVE_ENDINGS:
+                cues["permission"] = 78
+            elif ending.tag == "EC" and predicate.form in {"되", "하"} and ending.form in REQUIRED_ENDINGS:
+                cues["obligation"] = 78
         for previous, current in zip(tokens, tokens[1:]):
             if previous.tag not in {"NNG", "NNP", "XSN"} or previous.end != current.start:
                 continue
@@ -110,7 +126,7 @@ def lexical_notes(question):
     if analyzer is None:
         return []
     notes = []
-    for phrase in re.findall(r"[가-힣]+(?:[ \t]+[가-힣]+)*", question):
+    for phrase in re.findall(r"[가-힣0-9]+(?:[ \t]+[가-힣0-9]+)*", question):
         tokens = analyzer.tokenize(phrase)
         words = [token.form for token in tokens]
         if any(a == "우산" and b in {"을", "를"} and c == "쓰"
@@ -120,15 +136,28 @@ def lexical_notes(question):
             notes.append("Jismoniy yuk yoki buyum haqida 무겁다 — og‘ir bo‘lmoq.")
         if any(token.form == "밖에" and token.tag == "JX" for token in tokens):
             notes.append("밖에 inkor bilan birga miqdorni cheklaydi. «Faqat» yoki «atigi» ma’nosini saqla.")
-        if any(token.form == "시" and token.tag == "NNB" for token in tokens):
-            notes.append("Sondan keyingi 시 kunning soatini bildiradi. Davomiylikdagi 시간 dan farqlanadi.")
-        for stem, ending, after in zip(tokens, tokens[1:], tokens[2:]):
-            if (stem.tag.startswith("VV") and ending.tag == "ETM" and ending.form == "은"
-                    and after.form == "후" and "가" <= stem.form[-1] <= "힣"):
-                final = FINAL_CONSONANTS[(ord(stem.form[-1]) - ord("가")) % 28]
-                if final and final != "ㄹ":
-                    notes.append(f"{stem.form}- negizi {final} bilan tugaydi. Tugallangan harakatdan keyingi "
-                                 "vaqtni ifodalash uchun -은 qo‘shilib, 후 alohida yoziladi.")
+        if "지금" in words and any(t.form == "있" and t.tag == "VA" for t in tokens):
+            notes.append("지금 ayni paytni bildiradi. Joydagi mavjudlikni hozirgi holat sifatida tarjima qil.")
+        if any(a == "지금" and b == "까지" for a, b in zip(words, words[1:])):
+            notes.append("지금까지 — hozirgacha. Qobiliyat yoki imkonsizlik ifodalangan bo‘lsa, uni tarjimada saqla.")
+        for number, unit in zip(tokens, tokens[1:]):
+            if number.tag in {"NR", "MM", "SN"} and unit.form == "시" and unit.tag == "NNB":
+                notes.append(f"{number.form} 시 kunning soati. Uni davom etgan soatlar soni deb tarjima qilma.")
+        if any(t.form == "빌리" and t.tag.startswith("VV") for t in tokens):
+            notes.append("빌리다 — qarzga olmoq, 빌려주다 — qarzga bermoq. Kim olgani yoki berganini "
+                         "ega va kontekstdan aniqlab, tushirilgan shaxsni o‘zboshimchalik bilan belgilama.")
+        for stem, ending in completed_before(tokens):
+            final = FINAL_CONSONANTS[(ord(stem.form[-1]) - ord("가")) % 28] if "가" <= stem.form[-1] <= "힣" else ""
+            if ending.form == "은" and final and final != "ㄹ":
+                notes.append(f"{stem.form}- negizi {final} undoshi bilan tugaydi, -은 bevosita negizga qo‘shiladi. "
+                             "Bu 후 oldidagi aniqlovchi shakl. -았/었 qo‘shimchasi ishlatilmagan.")
+            else:
+                notes.append("후 oldidagi -(으)ㄴ tugallangan harakatni aniqlaydi. 후 alohida yoziladi.")
+        for ending, predicate in zip(tokens, tokens[1:]):
+            if ending.tag == "EC" and predicate.form == "되" and ending.form in PERMISSIVE_ENDINGS:
+                notes.append("-아/어도 되다 ruxsat bildiradi. Savolda «…sa bo‘ladimi?» deb tarjima qilinadi.")
+            elif ending.tag == "EC" and predicate.form in {"되", "하"} and ending.form in REQUIRED_ENDINGS:
+                notes.append("-아/어야 하다 yoki 되다 zarurat bildiradi. Savolda «…sh kerakmi?» deb tarjima qilinadi.")
     return list(dict.fromkeys(notes))
 
 

@@ -62,6 +62,16 @@ def freeze(run_id):
                      "packages": ["transformers==5.27.1", "kiwipiepy==0.26.0", "peft==0.21.2",
                                   "bitsandbytes==0.51.0", "accelerate==1.15.0"],
                      "image": IMAGE, "model_source": "google/gemma-4/Transformers/gemma-4-12b-it/2"}
+        released = state.get("release_candidate")
+        if released:
+            released_path = ROOT / released["path"]
+            if digest(released_path) != released["sha256"]:
+                raise ValueError("Previous release manifest changed")
+            previous = json.loads(released_path.read_text())
+            if previous["model_spec"]["adapter"] == candidate["model_spec"]["adapter"]:
+                for key in ("original_adapter_source", "original_adapter_files"):
+                    if key in previous:
+                        candidate[key] = previous[key]
         path = WORK / "frozen" / run_id / "candidate_manifest.json"
         atomic_json(path, candidate)
         frozen = {"path": str(path.relative_to(ROOT)), "sha256": digest(path)}
@@ -84,13 +94,16 @@ def stage(run_id):
         candidate_path = ROOT / frozen["path"]
         if digest(candidate_path) != frozen["sha256"]:
             raise ValueError("Frozen candidate changed")
-        criteria = state["grading_criteria"]
+        criteria = state.get("evaluation_criteria") or state["grading_criteria"]
         criteria_path = ROOT / criteria["path"]
         if digest(criteria_path) != criteria["sha256"]:
             raise ValueError("Predeclared grading criteria changed")
         criteria_meta = json.loads(criteria_path.read_text())
+        registered_holdout = state.get("evaluation_holdout")
+        holdout_path = ROOT / registered_holdout["path"] if registered_holdout else HOLDOUT
+        holdout_hash = registered_holdout["sha256"] if registered_holdout else EXPECTED
         if (criteria_meta["candidate_sha256"] != frozen["sha256"]
-                or criteria_meta["holdout_sha256"] != EXPECTED):
+                or criteria_meta["holdout_sha256"] != holdout_hash):
             raise ValueError("Grading criteria do not identify this candidate and prompt set")
         candidate = json.loads(candidate_path.read_text())
         for name, expected in candidate["product_files"].items():
@@ -98,9 +111,13 @@ def stage(run_id):
                 raise ValueError(f"Frozen product file changed: {name}")
         if digest(ROOT/"data/rubric.md") != candidate["rubric_sha256"]:
             raise ValueError("Frozen rubric changed")
-        if digest(HOLDOUT) != EXPECTED:
+        if digest(holdout_path) != holdout_hash:
             raise ValueError("Private evaluation prompt checksum mismatch")
-        source = HOLDOUT.read_text(encoding="utf-8")
+        source = holdout_path.read_text(encoding="utf-8")
+        rows = [json.loads(line) for line in source.splitlines()]
+        ids = sorted(row["id"] for row in rows)
+        if len(ids) != 30 or len(set(ids)) != 30 or set(ids) != set(criteria_meta["criteria"]):
+            raise ValueError("Private evaluation IDs must match the sealed criteria")
         artifact = candidate["trained_artifact"]
         folder = WORK / "jobs" / run_id
         staging = folder / "staging"
@@ -112,8 +129,9 @@ def stage(run_id):
                     "model_sources": [candidate["model_source"]], "docker_image": candidate["image"],
                     "machine_shape": "NvidiaTeslaT4"}
         candidate_bundle_sha256 = hashlib.sha256(json.dumps(candidate, ensure_ascii=False).encode()).hexdigest()
-        inputs = {"candidate_sha256": candidate_bundle_sha256, "holdout_sha256": EXPECTED,
+        inputs = {"candidate_sha256": candidate_bundle_sha256, "holdout_sha256": holdout_hash,
                   "grading_criteria_sha256": criteria["sha256"],
+                  "evaluation_ids": ids,
                   "evaluator_sha256": digest(ROOT/"emilia/final_eval.py")}
         fingerprint = hashlib.sha256(json.dumps({"inputs": inputs, "metadata": metadata},
                                                   sort_keys=True).encode()).hexdigest()

@@ -99,6 +99,8 @@ def confirmed_direction_explanation(question, answer):
     for noun, ending in zip(tokens, tokens[1:]):
         if (noun.tag in {"NNG", "NNP"} and ending.tag == "JKB" and noun.end == ending.start
                 and ending.form == particle_for(noun.form, "direction")):
-            return (f"Gap to‘g‘ri. {sentence} {noun.form} bilan {ending.form} ishlatiladi. "
+            final = FINAL_CONSONANTS[(ord(noun.form[-1]) - ord("가")) % 28]
+            sound = f"{final} undoshi" if final else "unli"
+            return (f"Gap to‘g‘ri. {sentence} {noun.form} {sound} bilan tugagani uchun {ending.form} ishlatiladi. "
                     "Ot unli yoki ㄹ bilan tugasa 로, boshqa undosh bilan tugasa 으로 qo‘shiladi.")
     return None

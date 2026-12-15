@@ -95,13 +95,38 @@ class TutorTests(unittest.TestCase):
             ("‘부엌에 고양이가 있어요.’ Gapni tekshir, joy qo‘shimchasini izohla.",
              "Gap to‘g‘ri. Mushuk bu yerga keldi.", "mavjudlik joyini bildiradi"),
             ("‘버스로 집에 갔어요.’ Gapni tekshir. Nega 로 yoki 으로?",
-             "버스로 집에 갔어요. Sababi shu.", "boshqa undosh bilan tugasa 으로"),
+             "버스로 집에 갔어요. Sababi shu.", "버스 unli bilan tugagani uchun 로"),
+            ("‘연필로 그렸어요.’ Gapni tekshir. Nega 로 yoki 으로?",
+             "연필로 그렸어요. Sababi shu.", "연필 ㄹ undoshi bilan tugagani uchun 로"),
         ]
         for question, answer, expected in cases:
             with self.subTest(question=question):
                 result = Tutor(lambda _: answer)(question, debug=True)
                 self.assertEqual(result["validation"], "verified_grammar")
                 self.assertIn(expected, result["answer"])
+
+    def test_grammar_hints_distinguish_completion_permission_and_obligation(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        generator = Mock(return_value="Izoh tayyor.")
+        tutor = Tutor(generator, load_default_cards())
+        result = tutor("약을 먹은 후에 물을 마셔요. Grammatikani tushuntir.", debug=True)
+        self.assertIn("after_completed", result["card_ids"])
+        evidence = json.loads(generator.call_args.args[0][-1]["content"])
+        self.assertIn("먹- negizi ㄱ undoshi", evidence["verified_vocabulary"][0])
+        result = tutor("나가도 돼요? 나가야 돼요? Farqini tushuntir.", debug=True)
+        self.assertTrue({"permission", "obligation"} <= set(result["card_ids"]))
+        notes = json.loads(generator.call_args.args[0][-1]["content"])["verified_vocabulary"]
+        self.assertTrue(any("ruxsat" in note for note in notes))
+        self.assertTrue(any("zarurat" in note for note in notes))
+
+    def test_translation_hints_distinguish_time_of_day_and_duration(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        self.assertTrue(any("3 시 kunning soati" in note for note in lexical_notes("오후 3시에 만나요.")))
+        self.assertFalse(lexical_notes("세 시간 동안 공부했어요."))
+        notes = lexical_notes("지금 도서관에 있어요.")
+        self.assertTrue(any("hozirgi holat" in note for note in notes))
 
     def test_follow_up_with_named_particle_uses_history(self):
         tutor = Tutor(lambda _: "Bu yuklama boriladigan manzilni bildiradi.")

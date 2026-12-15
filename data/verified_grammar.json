@@ -1518,5 +1518,888 @@
         "uz": "Hozirgina kuylab bo‘lgan qo‘shig‘imni yozib oldim."
       }
     ]
+  },
+  {
+    "id": "obligation",
+    "forms": [
+      "-아야 하다",
+      "-어야 하다",
+      "-해야 하다",
+      "-아야 되다",
+      "-어야 되다",
+      "-해야 되다"
+    ],
+    "meaning": "obligation",
+    "attach_uz": "Fe’l yoki sifat negiziga -아야/-어야/-해야 ulanadi, keyin 하다 yoki 되다 keladi.",
+    "rule_uz": "Talab yoki zarur shartni bildiradi.",
+    "contrast_uz": "O‘zbekchadagi «-ish kerak» ifodasiga mos.",
+    "limits_uz": "Savoldagi «kerakmi?» va «bo‘ladimi?» modal jihatdan farq qiladi.",
+    "examples": [
+      {
+        "ko": "이 신청서는 오늘 내야 해요.",
+        "uz": "Bu arizani bugun topshirish kerak."
+      },
+      {
+        "ko": "여기서는 보호 안경을 써야 돼요.",
+        "uz": "Bu yerda himoya ko‘zoynagini taqish kerak."
+      }
+    ],
+    "mistake": {
+      "ko": "내일 아침 일찍 일어나어야 해요.",
+      "fix": "내일 아침 일찍 일어나야 해요.",
+      "why_uz": "일어나다 negizi ㅏ bilan tugaydi, -아야 bilan qisqaradi."
+    },
+    "compare": [
+      "permission",
+      "prohibition"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=80222",
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=89858"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "after_completed",
+    "forms": [
+      "-은 후에",
+      "-ㄴ 후에",
+      "-(으)ㄴ 후에"
+    ],
+    "meaning": "after_completed_action",
+    "attach_uz": "Muntazam fe’lda undoshdan keyin -은, unlidan keyin -ㄴ qo‘shing. ㄹ tushadigan negizda -ㄴ keladi. 후에 alohida yoziladi.",
+    "rule_uz": "Keyingi ish avvalgi harakat tugagandan so‘ng sodir bo‘lishini bildiradi.",
+    "contrast_uz": "O‘zbekchadagi «-gandan keyin»ga yaqin.",
+    "limits_uz": "Bu birikmada -(으)ㄴ otni aniqlaydi. Gapning zamoni keyingi kesim orqali ham ifodalanadi.",
+    "examples": [
+      {
+        "ko": "서류를 받은 후에 연락드릴게요.",
+        "uz": "Hujjatlarni olganimdan keyin siz bilan bog‘lanaman."
+      },
+      {
+        "ko": "표를 산 후에 역 앞에서 기다렸어요.",
+        "uz": "Chipta sotib olgach, vokzal oldida kutdim."
+      }
+    ],
+    "mistake": {
+      "ko": "옷을 갈아입ㄴ 후에 나갈게요.",
+      "fix": "옷을 갈아입은 후에 나갈게요.",
+      "why_uz": "갈아입- ㅂ bilan tugaydi, muntazam -은 shakli keladi."
+    },
+    "compare": [
+      "before",
+      "after"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://www.korean.go.kr/common/download.do?c_file_name=b29c6837-dee9-4f2a-918e-3f8edbb3c46a_0.pdf&file_path=reportData#page=230"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "only_with_negation",
+    "forms": [
+      "-밖에",
+      "밖에"
+    ],
+    "meaning": "exclusive_limit",
+    "attach_uz": "Ot yoki miqdorga 밖에 yopishib yoziladi. Bu ishlatishda kesim odatda inkor shaklida bo‘ladi.",
+    "rule_uz": "Oldingi unsurdan boshqasi yo‘qligini yoki miqdor cheklanganini bildiradi.",
+    "contrast_uz": "O‘zbekchada ko‘pincha «faqat» yoki «atigi» bilan beriladi.",
+    "limits_uz": "Uy tashqarisi ma’nosidagi 집 밖에 boshqa qurilma. Shu sababli yozilish va ma’no kontekstga qarab tekshiriladi.",
+    "examples": [
+      {
+        "ko": "지갑에 천 원밖에 없어요.",
+        "uz": "Hamyonimda atigi ming von bor."
+      },
+      {
+        "ko": "비가 와서 두 사람밖에 못 만났어요.",
+        "uz": "Yomg‘ir tufayli faqat ikki kishi bilan uchrasha oldim."
+      }
+    ],
+    "mistake": {
+      "ko": "의자가 하나 밖에 없어요.",
+      "fix": "의자가 하나밖에 없어요.",
+      "why_uz": "Cheklov yuklamasi 하나 ga qo‘shib yoziladi."
+    },
+    "compare": [
+      "negation",
+      "inability"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=70070"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "during",
+    "forms": [
+      "-는 동안",
+      "동안"
+    ],
+    "meaning": "duration_interval",
+    "attach_uz": "Vaqt oti bilan 동안, harakat fe’li bilan -는 동안 ishlatiladi. 동안 alohida yoziladi.",
+    "rule_uz": "Davrni yoki ikki hodisaning vaqt jihatdan ustma-ust kelishini bildiradi.",
+    "contrast_uz": "O‘zbekchada «davomida» yoki «-ayotganida».",
+    "limits_uz": "동안 vaqt oralig‘ini bildiradi. Vaziyatga qarab davomiy harakat yoki shu davr ichidagi hodisa keladi.",
+    "examples": [
+      {
+        "ko": "버스를 기다리는 동안 책을 읽었어요.",
+        "uz": "Avtobusni kutayotganimda kitob o‘qidim."
+      },
+      {
+        "ko": "우리는 사흘 동안 부산에 있었어요.",
+        "uz": "Biz uch kun Pusanda bo‘ldik."
+      }
+    ],
+    "mistake": {
+      "ko": "기다리는동안 물을 마셨어요.",
+      "fix": "기다리는 동안 물을 마셨어요.",
+      "why_uz": "동안 alohida yoziladi."
+    },
+    "compare": [
+      "progressive",
+      "ongoing_stage"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=70749"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "explicit_cause",
+    "forms": [
+      "-기 때문에",
+      "때문에"
+    ],
+    "meaning": "explicit_reason",
+    "attach_uz": "Kesim negiziga -기 때문에, sabab bildirgan otga 때문에 qo‘shiladi. 때문에 alohida yoziladi.",
+    "rule_uz": "Natijaga olib kelgan sababni ochiq ifodalaydi.",
+    "contrast_uz": "O‘zbekchadagi «-gani uchun» yoki «tufayli».",
+    "limits_uz": "Sababning o‘zi gapda odatiy kesim bo‘lsa, -기 sababni ifodalovchi birikmaga aylantiradi.",
+    "examples": [
+      {
+        "ko": "길이 미끄럽기 때문에 천천히 걸었어요.",
+        "uz": "Yo‘l sirpanchiq bo‘lgani uchun sekin yurdim."
+      },
+      {
+        "ko": "공사 때문에 길이 막혔어요.",
+        "uz": "Qurilish tufayli yo‘l to‘silib qoldi."
+      }
+    ],
+    "mistake": {
+      "ko": "시간이 없기때문에 택시를 탔어요.",
+      "fix": "시간이 없기 때문에 택시를 탔어요.",
+      "why_uz": "때문에 oldingi so‘zdan ajratiladi."
+    },
+    "compare": [
+      "reason",
+      "causal_instruction"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/m/eng/searchResult?mainSearchWord=%EB%95%8C%EB%AC%B8&nation=eng"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "causal_instruction",
+    "forms": [
+      "-으니까",
+      "-니까",
+      "-(으)니까"
+    ],
+    "meaning": "reason_for_suggestion",
+    "attach_uz": "Undoshli negizdan keyin -으니까, unli va ㄹ turidagi negizlarda -니까 ishlatiladi. ㄹ tushadi.",
+    "rule_uz": "Keyingi fikrga sabab yoki tavsiyaga asos beradi.",
+    "contrast_uz": "O‘zbekchadagi «-gani uchun» yoki «… ekan, …».",
+    "limits_uz": "Sabab ma’nosida buyruq va taklifga ulanadi. Qaysi ma’no kerakligini kontekst belgilaydi.",
+    "examples": [
+      {
+        "ko": "바람이 세니까 창문을 닫으세요.",
+        "uz": "Shamol kuchli ekan, derazani yoping."
+      },
+      {
+        "ko": "버스가 오니까 여기서 기다립시다.",
+        "uz": "Avtobus keladi, shu yerda kutaylik."
+      }
+    ],
+    "mistake": {
+      "ko": "늦었니까 얼른 출발하세요.",
+      "fix": "늦었으니까 얼른 출발하세요.",
+      "why_uz": "O‘tgan shakldagi ㅆ dan so‘ng -으니까 keladi."
+    },
+    "compare": [
+      "reason",
+      "explicit_cause"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=80137",
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=80139"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "background",
+    "forms": [
+      "-는데",
+      "-은데",
+      "-ㄴ데"
+    ],
+    "meaning": "background_or_contrast",
+    "attach_uz": "Harakat fe’liga odatda -는데, hozirgi sifatga -은데/-ㄴ데 ulanadi.",
+    "rule_uz": "Keyingi gap uchun vaziyat yaratadi yoki qarama-qarshilikni bildiradi.",
+    "contrast_uz": "O‘zbekchada «… ekan», «…-u» yoki «lekin» kabi shakllar mos kelishi mumkin.",
+    "limits_uz": "있다, 없다 va o‘tgan zamon qo‘shimchali shakllarda -는데 kelishi mumkin.",
+    "examples": [
+      {
+        "ko": "지금 회의 중인데 나중에 전화해도 돼요?",
+        "uz": "Hozir yig‘ilishdaman, keyin qo‘ng‘iroq qilsam bo‘ladimi?"
+      },
+      {
+        "ko": "방은 작은데 창문은 커요.",
+        "uz": "Xona kichik, lekin derazasi katta."
+      }
+    ],
+    "mistake": {
+      "ko": "방이 작는데 깨끗해요.",
+      "fix": "방이 작은데 깨끗해요.",
+      "why_uz": "작다 sifati undosh bilan tugaydi, -은데 kerak."
+    },
+    "compare": [
+      "contrast"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=85135",
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=85633",
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=85132"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "interrupted_action",
+    "forms": [
+      "-다가"
+    ],
+    "meaning": "interrupted_action",
+    "attach_uz": "Harakat negiziga -다가 qo‘shiladi.",
+    "rule_uz": "Davom etayotgan ish to‘xtab, boshqa hodisa yuz berganini ko‘rsatishi mumkin.",
+    "contrast_uz": "O‘zbekchadagi «-ayotganida» yoki «-ayotib, keyin …».",
+    "limits_uz": "O‘tgan zamon qo‘shimchasi bilan -았/었다가 boshqa ketma-ketlikni ham ifodalaydi.",
+    "examples": [
+      {
+        "ko": "편지를 쓰다가 전화가 왔어요.",
+        "uz": "Xat yozayotganimda telefon jiringladi."
+      },
+      {
+        "ko": "집에 가다가 친구를 만났어요.",
+        "uz": "Uyga ketayotib do‘stimni uchratdim."
+      }
+    ],
+    "mistake": {
+      "ko": "라디오를 듣다가를 잠들었어요.",
+      "fix": "라디오를 듣다가 잠들었어요.",
+      "why_uz": "-다가 kesimlarni bog‘laydi, unga 를 ulanmaydi."
+    },
+    "compare": [
+      "after",
+      "progressive"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=85740"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "observed_sequence",
+    "forms": [
+      "-더니"
+    ],
+    "meaning": "observed_change",
+    "attach_uz": "Kuzatilgan harakat yoki holat negiziga -더니 qo‘shiladi.",
+    "rule_uz": "Avvalgi kuzatuvdan keyingi o‘zgarish yoki natijani bog‘laydi.",
+    "contrast_uz": "O‘zbekchada «… edi, keyin …» yoki «… edi, endi …» kabi tarjima qilinadi.",
+    "limits_uz": "So‘zlovchi avvalgi holatni eslaydi yoki kuzatgan. Barcha -더니 gaplarida sabab qat’iy ifodalanmaydi.",
+    "examples": [
+      {
+        "ko": "아침에는 비가 오더니 지금은 하늘이 맑아요.",
+        "uz": "Ertalab yomg‘ir yog‘ayotgan edi, hozir osmon ochiq."
+      },
+      {
+        "ko": "동생이 기침을 하더니 병원에 갔어요.",
+        "uz": "Ukam yo‘talayotgan edi, keyin kasalxonaga bordi."
+      }
+    ],
+    "mistake": {
+      "ko": "어제는 춥 더니 오늘은 따뜻해요.",
+      "fix": "어제는 춥더니 오늘은 따뜻해요.",
+      "why_uz": "-더니 negizga qo‘shib yoziladi."
+    },
+    "compare": [
+      "retrospective_modifier",
+      "interrupted_action"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=85795"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "occupied_cause",
+    "forms": [
+      "-느라고"
+    ],
+    "meaning": "occupied_with_causing",
+    "attach_uz": "Harakat fe’li negiziga -느라고 ulanadi.",
+    "rule_uz": "Avvalgi ish keyingi vaziyatga sabab bo‘lganini bildiradi.",
+    "contrast_uz": "O‘zbekchadagi «… bilan band bo‘lib» mos kelishi mumkin.",
+    "limits_uz": "Bandlik sababli ulgurmaslik odatiy qo‘llanishlardan biri. Manba maqsad ma’nosini ham qayd etadi.",
+    "examples": [
+      {
+        "ko": "손님을 안내하느라고 점심을 못 먹었어요.",
+        "uz": "Mehmonlarga yo‘l ko‘rsatish bilan band bo‘lib tushlik qila olmadim."
+      },
+      {
+        "ko": "동생을 돌보느라고 답장을 늦게 보냈어요.",
+        "uz": "Ukamga qarab yurganim uchun javobni kech yubordim."
+      }
+    ],
+    "mistake": {
+      "ko": "짐을 싸 느라고 전화를 못 받았어요.",
+      "fix": "짐을 싸느라고 전화를 못 받았어요.",
+      "why_uz": "-느라고 negizga bitishib yoziladi."
+    },
+    "compare": [
+      "reason",
+      "explicit_cause"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=80327"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "desired_result",
+    "forms": [
+      "-도록"
+    ],
+    "meaning": "intended_result",
+    "attach_uz": "Kesim negiziga -도록 ulanadi.",
+    "rule_uz": "Keyingi ish qaysi natijani ko‘zlashini ifodalaydi.",
+    "contrast_uz": "O‘zbekchada «… bo‘lishi uchun» yoki «…adigan qilib».",
+    "limits_uz": "-도록 davom etgan daraja yoki chegarani ham ko‘rsatishi mumkin. Maqsad talqinini kontekst belgilaydi.",
+    "examples": [
+      {
+        "ko": "모두가 들을 수 있도록 크게 말해 주세요.",
+        "uz": "Hamma eshita olishi uchun baland ovozda gapiring."
+      },
+      {
+        "ko": "아이가 혼자 읽도록 그림을 더 넣었어요.",
+        "uz": "Bola mustaqil o‘qiy olishi uchun yana rasm qo‘shdim."
+      }
+    ],
+    "mistake": {
+      "ko": "모두가 듣도록을 천천히 말했어요.",
+      "fix": "모두가 듣도록 천천히 말했어요.",
+      "why_uz": "-도록 bog‘lovchi qo‘shimchasidan keyin bu gapda 을 kelmaydi."
+    },
+    "compare": [
+      "purpose",
+      "formal_purpose"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=80286"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "ongoing_stage",
+    "forms": [
+      "-는 중에",
+      "-는 중",
+      "중이다"
+    ],
+    "meaning": "action_in_progress",
+    "attach_uz": "Harakat negizidan keyin -는 중, faoliyat otidan keyin 중 ishlatiladi.",
+    "rule_uz": "Ish ayni paytda yoki tilga olingan davrda davom etayotganini bildiradi.",
+    "contrast_uz": "O‘zbekchada «… qilyapti» va «… jarayonida».",
+    "limits_uz": "중 alohida yoziladi. 중이다 kesim bo‘lib kelishi mumkin, 중에 davr ichidagi holatni belgilashi mumkin.",
+    "examples": [
+      {
+        "ko": "지금 자료를 확인하는 중이에요.",
+        "uz": "Hozir materiallarni tekshiryapman."
+      },
+      {
+        "ko": "이사하는 중에 상자를 하나 잃어버렸어요.",
+        "uz": "Ko‘chayotganimizda bitta qutini yo‘qotib qo‘ydik."
+      }
+    ],
+    "mistake": {
+      "ko": "고객과 통화하는중이에요.",
+      "fix": "고객과 통화하는 중이에요.",
+      "why_uz": "중 alohida yoziladi."
+    },
+    "compare": [
+      "during",
+      "progressive"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=327566"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "formal_purpose",
+    "forms": [
+      "-기 위해서",
+      "-기 위해",
+      "위해서"
+    ],
+    "meaning": "purpose_of_action",
+    "attach_uz": "Harakat negizidan keyin -기 위해 yoki -기 위해서 keladi.",
+    "rule_uz": "Asosiy ish nima maqsadda bajarilganini ko‘rsatadi.",
+    "contrast_uz": "O‘zbekchadagi «-ish uchun»ga mos.",
+    "limits_uz": "Ot bilan «N을/를 위해» shakli ishlatiladi.",
+    "examples": [
+      {
+        "ko": "발음을 익히기 위해 매일 소리 내어 읽어요.",
+        "uz": "Talaffuzni o‘zlashtirish uchun har kuni ovoz chiqarib o‘qiyman."
+      },
+      {
+        "ko": "시간을 아끼기 위해서 지하철을 탔어요.",
+        "uz": "Vaqtni tejash uchun metroga chiqdim."
+      }
+    ],
+    "mistake": {
+      "ko": "제시간에 도착하기위해 뛰었어요.",
+      "fix": "제시간에 도착하기 위해 뛰었어요.",
+      "why_uz": "위해 alohida yoziladi."
+    },
+    "compare": [
+      "intention",
+      "purpose"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=29736"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "try_action",
+    "forms": [
+      "-아 보다",
+      "-어 보다",
+      "-해 보다"
+    ],
+    "meaning": "trying_or_experience",
+    "attach_uz": "Fe’lning -아/-어/-해 shaklidan keyin 보다 yordamchi fe’li keladi.",
+    "rule_uz": "Harakatni sinab ko‘rish yoki bunday tajriba borligini bildiradi.",
+    "contrast_uz": "O‘zbekchadagi «-ib ko‘rmoq»ga mos.",
+    "limits_uz": "Oddiy 보다 ko‘rish harakati bo‘lishi ham mumkin. Sintaktik bog‘lanishni tekshiring.",
+    "examples": [
+      {
+        "ko": "새로 나온 차를 마셔 보세요.",
+        "uz": "Yangi chiqqan choyni ichib ko‘ring."
+      },
+      {
+        "ko": "이 도구를 써 봤어요.",
+        "uz": "Bu asbobni ishlatib ko‘rganman."
+      }
+    ],
+    "mistake": {
+      "ko": "새 노래를 듣다 보세요.",
+      "fix": "새 노래를 들어 보세요.",
+      "why_uz": "Sinab ko‘rish ma’nosida 듣다 dan 들어 shakli yasaladi."
+    },
+    "compare": [
+      "ability"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=62171"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "benefactive",
+    "forms": [
+      "-아 주다",
+      "-어 주다",
+      "-해 주다"
+    ],
+    "meaning": "action_for_someone",
+    "attach_uz": "Fe’lning -아/-어/-해 shaklidan keyin 주다 yordamchi fe’li qo‘shiladi.",
+    "rule_uz": "Biror ish boshqa kishi uchun bajarilishini bildiradi.",
+    "contrast_uz": "O‘zbekchada «-ib bermoq» yoki muloyim iltimos shakli.",
+    "limits_uz": "Odam va vaziyatga qarab berishning 드리다 kabi hurmatli shakli keladi.",
+    "examples": [
+      {
+        "ko": "입구에서 사진을 찍어 주세요.",
+        "uz": "Kirish joyida suratga olib bering."
+      },
+      {
+        "ko": "친구가 제 가방을 들어 주었어요.",
+        "uz": "Do‘stim sumkamni ko‘tarib berdi."
+      }
+    ],
+    "mistake": {
+      "ko": "주소를 쓰다 주세요.",
+      "fix": "주소를 써 주세요.",
+      "why_uz": "쓰다 fe’lidan 써 shakli kerak."
+    },
+    "compare": [
+      "honorific"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://www.korean.go.kr/common/download.do?c_file_name=a25e5027-b908-474f-8b4a-bba35c98d1ff_0.pdf&file_path=reportData#page=117"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "maintained_result",
+    "forms": [
+      "-아 놓다",
+      "-어 놓다",
+      "-해 놓다"
+    ],
+    "meaning": "maintained_result",
+    "attach_uz": "Fe’lning -아/-어/-해 shaklidan so‘ng 놓다 yordamchi fe’li keladi.",
+    "rule_uz": "Bajarilgan ishning natijasi saqlanib qolishini ifodalaydi.",
+    "contrast_uz": "O‘zbekchadagi «-ib qo‘ymoq»ga yaqin.",
+    "limits_uz": "Tayyorlab qo‘yish ma’nosi keyingi ehtiyoj yoki holatdan bilinishi mumkin.",
+    "examples": [
+      {
+        "ko": "저녁에 먹을 국을 끓여 놓았어요.",
+        "uz": "Kechqurun yeyish uchun sho‘rvani qaynatib qo‘ydim."
+      },
+      {
+        "ko": "바람이 들어오도록 문을 열어 놓았어요.",
+        "uz": "Shamol kirib tursin deb eshikni ochiq qoldirdim."
+      }
+    ],
+    "mistake": {
+      "ko": "내일 쓸 컵을 꺼내다 놓았어요.",
+      "fix": "내일 쓸 컵을 꺼내 놓았어요.",
+      "why_uz": "꺼내다 bu birikmada 꺼내 shaklida keladi."
+    },
+    "compare": [
+      "after"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=72578"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "completed_outcome",
+    "forms": [
+      "-아 버리다",
+      "-어 버리다",
+      "-해 버리다"
+    ],
+    "meaning": "completed_outcome",
+    "attach_uz": "Fe’lning -아/-어/-해 shaklidan so‘ng 버리다 yordamchi fe’li keladi.",
+    "rule_uz": "Ish batamom tugaganini ta’kidlaydi.",
+    "contrast_uz": "O‘zbekchada kontekstga qarab «-ib yubordim», «-ib qo‘ydim» kabi beriladi.",
+    "limits_uz": "Afsuslanish yoki yengillik ohangi vaziyatga bog‘liq.",
+    "examples": [
+      {
+        "ko": "주소를 잊어버렸어요.",
+        "uz": "Manzilni unutib qo‘ydim."
+      },
+      {
+        "ko": "남은 서류는 아침에 정리해 버렸어요.",
+        "uz": "Qolgan hujjatlarning hammasini ertalab tartibga solib bo‘ldim."
+      }
+    ],
+    "mistake": {
+      "ko": "비밀번호를 잊다 버렸어요.",
+      "fix": "비밀번호를 잊어버렸어요.",
+      "why_uz": "잊다 fe’li bu shaklda 잊어 bo‘ladi."
+    },
+    "compare": [
+      "after_completed"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=62601"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "became_to",
+    "forms": [
+      "-게 되다"
+    ],
+    "meaning": "change_of_state",
+    "attach_uz": "Kesim negiziga -게 qo‘shiladi, keyin 되다 keladi.",
+    "rule_uz": "Vaziyat natijasida yangi holat yoki odat paydo bo‘lganini bildiradi.",
+    "contrast_uz": "O‘zbekchada «-a boshlamoq» yoki «… qiladigan bo‘lmoq» kabi ifodalanadi.",
+    "limits_uz": "O‘tgan, hozirgi yoki kelajakdagi o‘zgarish 되다 ning gapdagi shaklidan anglashiladi.",
+    "examples": [
+      {
+        "ko": "다음 달부터 재택근무를 하게 됐어요.",
+        "uz": "Kelasi oydan uydan ishlaydigan bo‘ldim."
+      },
+      {
+        "ko": "이웃이 준 책을 읽고 그 작가를 알게 됐어요.",
+        "uz": "Qo‘shnim bergan kitobni o‘qib, o‘sha yozuvchi haqida bilib oldim."
+      }
+    ],
+    "mistake": {
+      "ko": "여기에서 일하게됐어요.",
+      "fix": "여기에서 일하게 됐어요.",
+      "why_uz": "Bu birikmada 되다 alohida yoziladi."
+    },
+    "compare": [
+      "future"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=89858"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "confirmation",
+    "forms": [
+      "-지요",
+      "-죠"
+    ],
+    "meaning": "shared_knowledge_confirmation",
+    "attach_uz": "Kesim negiziga -지요 qo‘shiladi. Qisqa shakli -죠.",
+    "rule_uz": "Tasdiq kutish yoki ma’lum gapni eslatish uchun ishlatiladi.",
+    "contrast_uz": "O‘zbekchada ohangga qarab «to‘g‘rimi?» yoki «…-ku» bilan ifodalanadi.",
+    "limits_uz": "Tasdiq so‘rovi va ta’kid gap ohangi hamda tinish belgisi orqali farqlanishi mumkin.",
+    "examples": [
+      {
+        "ko": "회의는 두 시에 시작하지요?",
+        "uz": "Yig‘ilish soat ikkida boshlanadi, to‘g‘rimi?"
+      },
+      {
+        "ko": "물론 그 이야기를 기억하죠.",
+        "uz": "Albatta, u voqeani eslayman-ku."
+      }
+    ],
+    "mistake": {
+      "ko": "내일 오지요요?",
+      "fix": "내일 오지요?",
+      "why_uz": "-지요 shaklining o‘zida muloyim 요 bor."
+    },
+    "compare": [
+      "formal"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=85770",
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=85771"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "alternatives",
+    "forms": [
+      "-거나"
+    ],
+    "meaning": "alternatives",
+    "attach_uz": "Kesim negiziga -거나 qo‘shiladi.",
+    "rule_uz": "Harakat yoki holatlardan birini muqobil qilib ko‘rsatadi.",
+    "contrast_uz": "O‘zbekchadagi «yoki»ga mos.",
+    "limits_uz": "Otlar orasidagi muqobilda odatda (이)나 ishlatiladi.",
+    "examples": [
+      {
+        "ko": "저녁에 산책하거나 집에서 쉬어요.",
+        "uz": "Kechqurun sayr qilaman yoki uyda dam olaman."
+      },
+      {
+        "ko": "색이 너무 밝거나 어두우면 바꿔 주세요.",
+        "uz": "Rangi juda yorqin yoki juda to‘q bo‘lsa, almashtirib bering."
+      }
+    ],
+    "mistake": {
+      "ko": "손으로 쓰 거나 컴퓨터로 입력하세요.",
+      "fix": "손으로 쓰거나 컴퓨터로 입력하세요.",
+      "why_uz": "-거나 negizga qo‘shib yoziladi."
+    },
+    "compare": [
+      "conditional"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66346"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "realization",
+    "forms": [
+      "-네요"
+    ],
+    "meaning": "noticed_fact",
+    "attach_uz": "Kesimga -네요 ulanadi.",
+    "rule_uz": "Yangi sezilgan holatga munosabat yoki taassurotni bildiradi.",
+    "contrast_uz": "O‘zbekchada «… ekan» shakli ko‘pincha shu ohangni beradi.",
+    "limits_uz": "O‘tgan shakldan keyin ham kelishi mumkin, masalan -았네요.",
+    "examples": [
+      {
+        "ko": "이 동네는 밤에도 조용하네요.",
+        "uz": "Bu mahalla kechasi ham tinch ekan."
+      },
+      {
+        "ko": "창문에 눈이 쌓였네요.",
+        "uz": "Deraza oldida qor yig‘ilib qolgan ekan."
+      }
+    ],
+    "mistake": {
+      "ko": "공원이 넓 네요.",
+      "fix": "공원이 넓네요.",
+      "why_uz": "-네요 kesim negiziga qo‘shib yoziladi."
+    },
+    "compare": [
+      "confirmation"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=85934"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
+  },
+  {
+    "id": "prohibited_condition",
+    "forms": [
+      "-으면 안 되다",
+      "-면 안 되다",
+      "-(으)면 안 되다"
+    ],
+    "meaning": "prohibited_condition",
+    "attach_uz": "Kesimga -(으)면 ulanadi, undan so‘ng 안 되다 ishlatiladi.",
+    "rule_uz": "Harakatga ruxsat yo‘qligini yoki holat qabul qilinmasligini ifodalaydi.",
+    "contrast_uz": "O‘zbekchadagi «… qilish mumkin emas» yoki «… qilmaslik kerak».",
+    "limits_uz": "Bu tuzilmada 안 va 되다 alohida yoziladi.",
+    "examples": [
+      {
+        "ko": "이 통로에 자전거를 세우면 안 돼요.",
+        "uz": "Bu yo‘lakka velosiped qo‘yish mumkin emas."
+      },
+      {
+        "ko": "지문에 없는 내용을 답에 쓰면 안 돼요.",
+        "uz": "Matnda bo‘lmagan javobni yozmaslik kerak."
+      }
+    ],
+    "mistake": {
+      "ko": "여기에서 뛰면 안돼요.",
+      "fix": "여기에서 뛰면 안 돼요.",
+      "why_uz": "안 되다 bu yerda inkor shakli bo‘lgani uchun ajratiladi."
+    },
+    "compare": [
+      "permission",
+      "prohibition"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://www.korean.go.kr/common/download.do?book_seq=295&c_file_name=fbe8dc8b-5b54-46d0-96cb-229db3f23b4f_0.pdf&downGubun=bookDataView&file_path=bookData#page=160"
+      ],
+      "examples": "Original EMILIA 2.1"
+    }
   }
 ]

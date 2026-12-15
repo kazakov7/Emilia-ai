@@ -18,8 +18,8 @@ def verify(job):
     if digest(path) != manifest["answers_sha256"]:
         raise ValueError("Final answer checksum mismatch")
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
-    expected = {f"E{i:02}" for i in range(1, 31)}
-    if len(rows) != manifest["rows"] or len(rows) != 30 or {r["id"] for r in rows} != expected:
+    expected = set(spec.get("evaluation_ids", [f"E{i:02}" for i in range(1, 31)]))
+    if len(expected) != 30 or len(rows) != manifest["rows"] or len(rows) != 30 or {r["id"] for r in rows} != expected:
         raise ValueError("Final output must contain all 30 unique evaluation IDs")
     return rows
 

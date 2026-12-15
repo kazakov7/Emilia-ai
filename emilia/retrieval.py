@@ -54,9 +54,9 @@ class GrammarIndex:
         cues = {}
         if "correct" in request.tasks:
             cues = grammar_cues(query)
-        elif "explain" in request.tasks and ("던" in query or "러 " in query):
+        elif "explain" in request.tasks and any(marker in query for marker in ("던", "러 ", "후", "도 되", "야 ")):
             cues = {key: value for key, value in grammar_cues(query).items()
-                    if key in {"purpose", "retrospective_modifier"}}
+                    if key in {"purpose", "retrospective_modifier", "after_completed", "permission", "obligation"}}
         matches = []
         for key, card in self.cards.items():
             points = max((_score(form, query) for form in card["forms"]), default=0)
