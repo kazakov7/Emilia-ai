@@ -1,5 +1,7 @@
 """Paired S08 methods on open development prompts and correction controls."""
+from base64 import b64encode
 from dataclasses import asdict
+import gzip
 import json
 import subprocess
 import sys
@@ -80,5 +82,9 @@ def run_methods(root):
     manifest.update(rows=count, answers_sha256=checksum(path), spec=asdict(spec),
                     peak_gpu_bytes=[torch.cuda.max_memory_allocated(i) for i in range(torch.cuda.device_count())],
                     environment=environment(root))
-    (root.parent / "run-manifest.json").write_text(json.dumps(manifest))
+    (root.parent / "run-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    # Kaggle can retain the executed notebook even when its file bundle is absent.
+    backup = json.dumps({"manifest": manifest, "answers": path.read_text(encoding="utf-8")},
+                        ensure_ascii=False).encode()
+    print("EMILIA_METHODS_OUTPUT " + b64encode(gzip.compress(backup)).decode("ascii"), flush=True)
     return manifest

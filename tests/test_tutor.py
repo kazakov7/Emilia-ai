@@ -1,7 +1,11 @@
 import json
+from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 
-from emilia.tutor import Tutor, emilia
+from emilia.adapters import TaskAdapters
+from emilia.morphology import _analyzer, confirmed_particle_explanation, lexical_notes
+from emilia.tutor import Tutor, emilia, load_default_cards
 
 
 class TutorTests(unittest.TestCase):
@@ -26,6 +30,112 @@ class TutorTests(unittest.TestCase):
     def test_translation_requires_hangul_for_korean(self):
         with self.assertRaisesRegex(ValueError, "Hangul"):
             Tutor(lambda _: "Wrong language")("Men ishlayapman. Koreyschaga tarjima qil")
+
+    def test_translation_drops_gemma_thought_label(self):
+        tutor = Tutor(lambda _: "thought\n지금 수업 중이에요.")
+        self.assertEqual(tutor("Men hozir darsdaman. Koreyschaga o‘gir."), "지금 수업 중이에요.")
+
+    def test_task_adapters_switch_and_reuse_the_loaded_model(self):
+        base, model = Mock(model=None), Mock()
+        base.load.side_effect = lambda: setattr(base, "model", model)
+        peft = SimpleNamespace(PeftModel=SimpleNamespace(from_pretrained=Mock(return_value=model)))
+        with patch.dict("sys.modules", {"peft": peft}):
+            select = TaskAdapters(base, "original", "trained")
+            tutor = Tutor(select)
+            base.return_value = "지금 수업 중이에요."
+            tutor("Men hozir darsdaman. Koreyschaga o‘gir.")
+            tutor("공부해요. Gapni tekshir va sababini ayt.")
+            tutor("Men hozir darsdaman. Koreyschaga o‘gir.")
+        base.load.assert_called_once()
+        model.load_adapter.assert_called_once_with("trained", adapter_name="correction", is_trainable=False)
+        self.assertEqual([item.args[0] for item in model.set_adapter.call_args_list],
+                         ["original", "correction", "original"])
+
+    def test_confirmed_particle_edit_explains_actual_consonant(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        tutor = Tutor(lambda _: "장갑을 꼈어요. 장갑 unli bilan tugaydi.")
+        result = tutor("장갑를 꼈어요. Gapni tekshir va sababini ayt.", debug=True)
+        self.assertEqual(result["validation"], "verified_particle")
+        self.assertIn("ㅂ undoshi", result["answer"])
+        self.assertIsNone(confirmed_particle_explanation(
+            "장갑를 꼈어요.", "장갑을 낄 거예요.",
+        ))
+        self.assertIn("soyabonni ochib tutmoq", lexical_notes("우산을 쓰고 걸어요.")[0])
+        self.assertEqual(lexical_notes("우산이 있어요. 편지를 써요."), [])
+
+    def test_quoted_particle_correction_without_explicit_explain_route(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        tutor = Tutor(lambda _: "물을 마셔요. 물 unli bilan tugaydi.")
+        result = tutor("‘물를 마셔요.’ Xatoni tuzat va qoidani yoz.", debug=True)
+        self.assertEqual(result["validation"], "verified_particle")
+        self.assertIn("ㄹ undoshi", result["answer"])
+
+    def test_verified_endings_and_korean_locative_target(self):
+        tutor = Tutor()
+        for source, expected in [
+            ("‘날씨가 춥어요.’ Gapni tuzat.", "날씨가 추워요."),
+            ("음악을 듣어요. Gapni tekshir.", "음악을 들어요."),
+            ("다음 달에 쉴 거에요. Xatoni tuzat.", "다음 달에 쉴 거예요."),
+            ("선물을 만들을 수 있어요. Gapni tekshir.", "선물을 만들 수 있어요."),
+        ]:
+            with self.subTest(source=source):
+                self.assertTrue(tutor(source).startswith(expected))
+        backend = Tutor(lambda _: "문을 닫아 주세요.")
+        response = backend("Koreyschada muloyim ayt. Faqat tarjima. Iltimos, eshikni yoping.", debug=True)
+        self.assertEqual(response["direction"], "uz-ko")
+
+    def test_grounded_correction_explains_complement_and_location(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        cases = [
+            ("‘동생은 배우 아니에요.’ Tushib qolgan yuklamani tikla.",
+             "동생은 배우가 아니에요. Sababi shu.", "unli bilan tugagani uchun 가"),
+            ("‘부엌에 고양이가 있어요.’ Gapni tekshir, joy qo‘shimchasini izohla.",
+             "Gap to‘g‘ri. Mushuk bu yerga keldi.", "mavjudlik joyini bildiradi"),
+            ("‘버스로 집에 갔어요.’ Gapni tekshir. Nega 로 yoki 으로?",
+             "버스로 집에 갔어요. Sababi shu.", "boshqa undosh bilan tugasa 으로"),
+        ]
+        for question, answer, expected in cases:
+            with self.subTest(question=question):
+                result = Tutor(lambda _: answer)(question, debug=True)
+                self.assertEqual(result["validation"], "verified_grammar")
+                self.assertIn(expected, result["answer"])
+
+    def test_follow_up_with_named_particle_uses_history(self):
+        tutor = Tutor(lambda _: "Bu yuklama boriladigan manzilni bildiradi.")
+        q = "Nega bu yerda -에 ishlatilgan?"
+        self.assertEqual(tutor(q, debug=True)["validation"], "clarification")
+        history = [{"role": "user", "content": "시청에 가요."}]
+        self.assertEqual(tutor(q, history=history, debug=True)["validation"], "nonempty")
+
+    def test_missing_example_uses_the_verified_requested_form(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        q = "종이 울리자마자 밖으로 나왔어요. -자마자 ni tushuntir va boshqa misol ber."
+        explanation = "종이 울리자마자 밖으로 나왔어요. Qo‘ng‘iroq chalinishi bilan tashqariga chiqdim."
+        tutor = Tutor(lambda _: explanation, load_default_cards())
+        result = tutor(q, debug=True)
+        self.assertEqual(result["validation"], "verified_example")
+        self.assertIn("불을 켜자마자 고양이가 깼어요.", result["answer"])
+        complete = explanation + " 수업이 끝나자마자 책을 덮었어요. Dars tugashi bilan kitobni yopdim."
+        answer = Tutor(lambda _: complete, load_default_cards())(q)
+        self.assertEqual(answer, complete)
+
+    def test_motion_purpose_retrieves_inflected_verb_pattern(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        def translate(messages):
+            request = json.loads(messages[-1]["content"])
+            self.assertEqual(request["question"], "친구를 만나러 가요")
+            self.assertEqual(request["tasks"], ["translate"])
+            return "Do‘stimni ko‘rgani ketyapman."
+        tutor = Tutor(translate, load_default_cards())
+        result = tutor("친구를 만나러 가요 gapini tushuntir.", debug=True)
+        self.assertEqual(result["card_ids"], ["purpose"])
+        self.assertEqual(result["validation"], "verified_rule")
+        self.assertIn("unli yoki ㄹ bilan tugasa -러", result["answer"])
 
 
 if __name__ == "__main__":

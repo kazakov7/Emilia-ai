@@ -18,6 +18,7 @@ class ModelSpec:
     no_repeat_ngram_size: int = 0
     quantize: bool = True
     cpu_nf4: bool = False
+    cuda_fp32_compute: bool = False
 
 
 def environment(path):
@@ -65,7 +66,8 @@ class Generator:
             self.tokenizer = AutoTokenizer.from_pretrained(tokenizer_path, **tokenizer_options)
             model_class = AutoModelForCausalLM
         device = "cuda" if torch.cuda.is_available() else "cpu"
-        kwargs.update(dtype=torch.float16 if device == "cuda" else torch.float32)
+        dtype = torch.float16 if device == "cuda" and not s.cuda_fp32_compute else torch.float32
+        kwargs.update(dtype=dtype)
         if s.cpu_nf4:
             if device != "cpu":
                 raise RuntimeError("CPU benchmark requires a CPU-only runtime")
@@ -84,7 +86,7 @@ class Generator:
             if s.quantize:
                 kwargs["quantization_config"] = BitsAndBytesConfig(
                     load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                    bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True,
+                    bnb_4bit_compute_dtype=dtype, bnb_4bit_use_double_quant=True,
                 )
         model = model_class.from_pretrained(s.model_id, **kwargs)
         if s.adapter:

@@ -5,7 +5,8 @@ import os
 
 from .runtime import environment
 
-MODES = ("smoke", "methods", "baseline", "evaluate_dev", "train", "resume", "evaluate_final",
+MODES = ("smoke", "methods", "integration", "compare", "candidate", "regression", "baseline", "evaluate_dev", "train_smoke",
+         "train", "resume", "evaluate_final",
          "chat", "verify_release")
 
 
@@ -33,6 +34,7 @@ def run(config):
             (root.parent / "run-manifest.json").write_text(json.dumps(result, indent=2))
         return result
     if mode == "chat":
+        from dataclasses import replace
         from .tutor import Tutor, load_default_cards
         from .runtime import Generator, ModelSpec
 
@@ -45,7 +47,13 @@ def run(config):
                 else:
                     from .baseline import spec_for
                     spec = spec_for("gemma-tutor")
-                backend = Generator(spec)
+                artifact = config["manifest"].get("trained_artifact")
+                if artifact:
+                    from .adapters import TaskAdapters, locate_trained_adapter
+                    backend = TaskAdapters(Generator(replace(spec, adapter=None)), spec.adapter,
+                                           locate_trained_adapter(artifact))
+                else:
+                    backend = Generator(spec)
             return backend(messages)
 
         backend = None
@@ -53,6 +61,18 @@ def run(config):
     if mode == "methods":
         from .methods import run_methods
         return run_methods(config["root"])
+    if mode in {"integration", "candidate", "regression"}:
+        from .integration import run_integration
+        return run_integration(config["root"])
+    if mode == "compare":
+        from .compare import run_comparison
+        return run_comparison(config["root"])
+    if mode == "evaluate_final":
+        from .final_eval import run_final
+        return run_final(config["root"])
+    if mode in {"train_smoke", "train"}:
+        from .training import run_training
+        return run_training(config["root"], smoke=mode == "train_smoke")
     if mode == "baseline":
         from .baseline import run_baseline
         return run_baseline(config["root"])

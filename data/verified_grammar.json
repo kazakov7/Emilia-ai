@@ -1165,14 +1165,14 @@
       "-러 가다"
     ],
     "meaning": "purpose_of_movement",
-    "attach_uz": "Harakat fe’li negiziga 러 yoki 으러 ulanadi",
+    "attach_uz": "Negiz unli yoki ㄹ bilan tugasa -러, boshqa undosh bilan tugasa -으러 ulanadi.",
     "rule_uz": "Boshqa harakatni qilish maqsadida borish yoki kelishni bildiradi.",
     "contrast_uz": "O‘zbekchadagi -gani bormoq ga yaqin.",
-    "limits_uz": "ㄹ oxirli negizga 러 ulanadi, o‘zgaruvchan negizlarni alohida tekshiring.",
+    "limits_uz": "O‘zgaruvchan negizlarda fe’lning tuslanishini alohida tekshiring.",
     "examples": [
       {
-        "ko": "약을 받으러 가요.",
-        "uz": "Dori olgani ketyapman."
+        "ko": "책을 빌리러 도서관에 가요.",
+        "uz": "Kitob olgani kutubxonaga ketyapman."
       },
       {
         "ko": "사진을 찍으러 왔어요.",
@@ -1284,7 +1284,7 @@
     ],
     "meaning": "elapsed_time",
     "rule_uz": "Ish sodir bo‘lganidan beri qancha vaqt o‘tganini bildiradi.",
-    "attach_uz": "Fe’lning aniqlovchi shaklidan keyin 지 alohida yoziladi.",
+    "attach_uz": "Fe’l negiziga aniqlovchi -(으)ㄴ shakli ulanadi. Mustaqil 지 bo‘sh joy bilan yoziladi.",
     "contrast_uz": "Kelganimga ikki kun bo‘ldi kabi tarjima qilinadi.",
     "examples": [
       {
@@ -1361,7 +1361,7 @@
       "-ㄹ지도 모르다"
     ],
     "meaning": "uncertain_guess",
-    "rule_uz": "Gapiruvchi hodisani ehtimol sifatida ko‘rsatadi.",
+    "rule_uz": "Hodisa sodir bo‘lishi yoki sodir bo‘lgan bo‘lishi mumkinligini bildiradi. Ehtimol darajasini bu shaklning o‘zi belgilamaydi.",
     "attach_uz": "Negizga -(으)ㄹ지도 ulanadi, 모르다 alohida yoziladi.",
     "contrast_uz": "O‘zbekchada «balki» yoki «…gan bo‘lishi mumkin» deyiladi.",
     "examples": [
@@ -1379,7 +1379,7 @@
       "fix": "표가 매진됐을지도 몰라요.",
       "why_uz": "몰라요 oldidan bo‘sh joy kerak."
     },
-    "limits_uz": "O‘tgan hodisa haqida taxminda oldingi fe’l o‘tgan zamonda kelishi mumkin.",
+    "limits_uz": "O‘tgan hodisa haqidagi taxminda -았/었- belgisi 모르다 ga emas, oldingi fe’lga qo‘shiladi.",
     "compare": [
       "future"
     ],
@@ -1494,7 +1494,7 @@
       "fix": "제가 쓰던 가방이에요.",
       "why_uz": "-던 negizga qo‘shiladi."
     },
-    "limits_uz": "Tugallangan harakatni ifodalovchi -(으)ㄴ bilan ma’no farqini hisobga oling.",
+    "limits_uz": "-던 ilgari davom etgan yoki tugallanmay qolgan jarayonni eslatadi. Fe’lga qo‘shilgan -(으)ㄴ esa bu taqqoslashda tugallangan harakatni bildiradi.",
     "compare": [
       "past"
     ],
@@ -1504,8 +1504,19 @@
       "reviewer": "Codex",
       "examples": "Original EMILIA",
       "entry_urls": [
-        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=86038"
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=86038",
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=80344"
       ]
-    }
+    },
+    "comparison_examples": [
+      {
+        "ko": "부르던 노래를 이어서 불렀어요.",
+        "uz": "Kuylayotgan qo‘shig‘imni davom ettirdim."
+      },
+      {
+        "ko": "아까 부른 노래를 녹음했어요.",
+        "uz": "Hozirgina kuylab bo‘lgan qo‘shig‘imni yozib oldim."
+      }
+    ]
   }
 ]

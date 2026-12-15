@@ -51,7 +51,12 @@ class GrammarIndex:
         if not {"explain", "correct", "vocabulary"}.intersection(request.tasks):
             return []
         query = normalize(request.question + (" " + request.context if request.context else ""))
-        cues = grammar_cues(query) if "correct" in request.tasks or "던" in query else {}
+        cues = {}
+        if "correct" in request.tasks:
+            cues = grammar_cues(query)
+        elif "explain" in request.tasks and ("던" in query or "러 " in query):
+            cues = {key: value for key, value in grammar_cues(query).items()
+                    if key in {"purpose", "retrospective_modifier"}}
         matches = []
         for key, card in self.cards.items():
             points = max((_score(form, query) for form in card["forms"]), default=0)

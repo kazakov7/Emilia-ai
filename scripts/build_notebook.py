@@ -31,9 +31,10 @@ def build(mode, files, output, extra_files=None):
 from pathlib import Path
 
 BUNDLE = json.loads({bundle!r})
-COLAB = "COLAB_RELEASE_TAG" in os.environ and Path("/content").is_dir()
+KAGGLE = Path("/kaggle/working").is_dir()
+COLAB = not KAGGLE and "COLAB_RELEASE_TAG" in os.environ and Path("/content").is_dir()
 REMOTE = Path("/content/emilia/source") if COLAB else Path("/kaggle/working/emilia/source")
-ROOT = REMOTE if COLAB or Path("/kaggle/working").is_dir() else Path.cwd()
+ROOT = REMOTE if COLAB or KAGGLE else Path.cwd()
 for name, entry in BUNDLE.items():
     data = base64.b64decode(entry["base64"], validate=True)
     assert hashlib.sha256(data).hexdigest() == entry["sha256"], name
@@ -61,11 +62,11 @@ sys.path.insert(0, str(ROOT))
         heading("## Model\n\nModel faqat so‘rov yoki aniq baholash rejimi talab qilganda yuklanadi."),
         code("from emilia.runtime import Generator, ModelSpec"),
         heading("## Baholash"),
-        code("result = run(config) if MODE in ('baseline', 'evaluate_dev', 'evaluate_final', 'methods') else None"),
+        code("result = run(config) if MODE in ('baseline', 'evaluate_dev', 'evaluate_final', 'methods', 'integration', 'compare', 'candidate', 'regression') else None"),
         heading("## Qidiruv va javob"),
         code("from importlib.util import find_spec\nif find_spec('emilia.tutor') is not None:\n    from emilia.tutor import emilia"),
         heading("## Shartli trening"),
-        code("if MODE in ('train', 'resume'):\n    result = run(config)"),
+        code("if MODE in ('train_smoke', 'train', 'resume'):\n    result = run(config)"),
         heading("## Eksport va tekshiruv"),
         code("if MODE in ('smoke', 'verify_release'):\n    result = run(config)\n    print(result)"),
         heading("## Suhbat\n\nMahsulot moduli tayyor bo‘lganda emilia funksiyasiga Koreys tili bo‘yicha savol berish mumkin."),
@@ -85,7 +86,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=ROOT / "EMILIA_AI_2_0.ipynb")
     parser.add_argument("--include", action="append", default=[])
     args = parser.parse_args()
-    product = ("emilia/tutor.py", "emilia/particles.py", "emilia/retrieval.py",
-               "emilia/routing.py", "emilia/morphology.py", "emilia/baseline.py",
+    product = ("emilia/tutor.py", "emilia/correction.py", "emilia/particles.py", "emilia/retrieval.py",
+               "emilia/routing.py", "emilia/morphology.py", "emilia/baseline.py", "emilia/adapters.py",
                "data/verified_grammar.json")
     build(args.mode, (*BASE_FILES, *product, *args.include), args.output)

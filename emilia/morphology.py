@@ -2,7 +2,25 @@
 from functools import lru_cache
 import re
 
-from .particles import particle_for
+from .particles import PAIRS, particle_for
+
+KOREAN_SENTENCE = re.compile(r"""^\s*[«"'“‘]?(?P<sentence>[가-힣][가-힣 \t]*[.!?])""")
+KOREAN_PREFIX = re.compile(r"""^\s*[«"'“‘]?(?P<sentence>[가-힣][가-힣 \t]*[.!?]?)""")
+FINAL_CONSONANTS = ("", *"ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ")
+
+
+def literal_sentence(text):
+    match = KOREAN_SENTENCE.match(text)
+    return match["sentence"] if match else None
+
+
+def motion_purpose_sentence(text):
+    match = KOREAN_PREFIX.match(text)
+    if match:
+        sentence = match["sentence"].strip()
+        if grammar_cues(sentence).get("purpose"):
+            return sentence
+    return None
 
 
 @lru_cache(maxsize=1)
@@ -21,6 +39,10 @@ def grammar_cues(text):
     cues = {}
     for phrase in re.findall(r"[가-힣]+(?: +[가-힣]+)*", text):
         tokens = analyzer.tokenize(phrase)
+        if any(left.form in {"러", "으러"} and left.tag == "EC"
+               and right.form in {"가", "오", "다니"} and right.tag.startswith("VV")
+               for left, right in zip(tokens, tokens[1:])):
+            cues["purpose"] = 75
         for previous, current in zip(tokens, tokens[1:]):
             if previous.tag not in {"NNG", "NNP", "XSN"} or previous.end != current.start:
                 continue
@@ -48,3 +70,77 @@ def grammar_cues(text):
             elif token.tag == "ETM" and token.form == "던":
                 cues["retrospective_modifier"] = 48
     return cues
+
+
+def confirmed_particle_explanation(question, answer):
+    source, corrected = literal_sentence(question), literal_sentence(answer)
+    if not source or not corrected or source == corrected or source[-1] != corrected[-1]:
+        return None
+    before = source[:-1].split()
+    after = list(re.finditer(r"[^\s]+", corrected[:-1]))
+    if len(before) != len(after):
+        return None
+    changes = [(old, new) for old, new in zip(before, after) if old != new[0]]
+    if len(changes) != 1:
+        return None
+    old, new = changes[0]
+    analyzer = _analyzer()
+    if analyzer is None:
+        return None
+    tokens = analyzer.tokenize(corrected)
+    for role, tag, label in (("object", "JKO", "to‘ldiruvchi"), ("subject", "JKS", "ega")):
+        for suffix in PAIRS[role]:
+            if not old.endswith(suffix):
+                continue
+            noun = old[:-len(suffix)]
+            expected = particle_for(noun, role)
+            if not expected or expected == suffix or new[0] != noun + expected:
+                continue
+            boundary = new.start() + len(noun)
+            if any(t.tag == tag and t.start == boundary and t.end == new.end() for t in tokens):
+                final = FINAL_CONSONANTS[(ord(noun[-1]) - ord("가")) % 28]
+                ending = f"{final} undoshi" if final else "unli"
+                reason = f"{noun} so‘zi {ending} bilan tugaydi, shuning uchun {label} yuklamasi {expected} bo‘ladi."
+                return f"{corrected} {reason}"
+    return None
+
+
+def lexical_notes(question):
+    analyzer = _analyzer()
+    if analyzer is None:
+        return []
+    notes = []
+    for phrase in re.findall(r"[가-힣]+(?:[ \t]+[가-힣]+)*", question):
+        tokens = analyzer.tokenize(phrase)
+        words = [token.form for token in tokens]
+        if any(a == "우산" and b in {"을", "를"} and c == "쓰"
+               for a, b, c in zip(words, words[1:], words[2:])):
+            notes.append("우산을 쓰다 — soyabonni ochib tutmoq.")
+        if "무겁" in words and {"짐", "가방", "상자", "돌"}.intersection(words):
+            notes.append("Jismoniy yuk yoki buyum haqida 무겁다 — og‘ir bo‘lmoq.")
+        if any(token.form == "밖에" and token.tag == "JX" for token in tokens):
+            notes.append("밖에 inkor bilan birga miqdorni cheklaydi. «Faqat» yoki «atigi» ma’nosini saqla.")
+        if any(token.form == "시" and token.tag == "NNB" for token in tokens):
+            notes.append("Sondan keyingi 시 kunning soatini bildiradi. Davomiylikdagi 시간 dan farqlanadi.")
+        for stem, ending, after in zip(tokens, tokens[1:], tokens[2:]):
+            if (stem.tag.startswith("VV") and ending.tag == "ETM" and ending.form == "은"
+                    and after.form == "후" and "가" <= stem.form[-1] <= "힣"):
+                final = FINAL_CONSONANTS[(ord(stem.form[-1]) - ord("가")) % 28]
+                if final and final != "ㄹ":
+                    notes.append(f"{stem.form}- negizi {final} bilan tugaydi. Tugallangan harakatdan keyingi "
+                                 "vaqtni ifodalash uchun -은 qo‘shilib, 후 alohida yoziladi.")
+    return list(dict.fromkeys(notes))
+
+
+def has_new_korean_example(question, answer):
+    analyzer = _analyzer()
+    if analyzer is None:
+        return True
+    source = re.sub(r"[^가-힣]", "", question)
+    for phrase in re.findall(r"[가-힣]+(?:[ \t]+[가-힣]+)+", answer):
+        if re.sub(r"[^가-힣]", "", phrase) in source:
+            continue
+        tokens = analyzer.tokenize(phrase)
+        if tokens and tokens[-1].tag == "EF":
+            return True
+    return False

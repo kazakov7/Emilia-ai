@@ -6,12 +6,16 @@ import unicodedata
 HANGUL = re.compile(r"[가-힣]")
 APOSTROPHES = str.maketrans("‘’ʻʼ`´", "''''''")
 TRANSLATE = re.compile(r"\b(?:tarjima\w*|o'gir\w*|ugir\w*|tarjma\w*)\b")
-CORRECT = re.compile(r"\b(?:tekshir\w*|tuzat\w*|to'g'rila\w*|xatoni)\b")
-EXPLAIN = re.compile(r"\b(?:tushuntir\w*|izohla\w*|nega|sabab\w*|farqi|tahlil)\b")
+CORRECT = re.compile(r"\b(?:tekshir\w*|tuzat\w*|to'g'rila\w*|xatoni|xato\s+bormi)\b")
+RESTORE_PARTICLE = re.compile(r"\b(?:yuklama\w*|qo'shimcha\w*|tushib qolgan)\b.+\btikla\w*\b")
+EXPLAIN = re.compile(r"\b(?:tushuntir\w*|izoh\w*|nega|sabab\w*|farq\w*|tahlil)\b")
+NO_EXPLANATION = re.compile(r"\bizohsiz\b|\bizoh\s+(?:kerak emas|berma\w*)\b")
+COMPARISON = re.compile(r"\b(?:qaysi biri|chalkashtir\w*)\b")
 GRAMMAR_CONTEXT = re.compile(r"\b(?:gapida(?:gi)?|qoida\w*|grammatik shakl)\b")
-GRAMMAR_QUESTION = re.compile(r"\b(?:qanday ishlaydi|qanday ma'no|ma'nosi nima|nimani bildiradi)\b")
+GRAMMAR_QUESTION = re.compile(r"\b(?:qanday ishlaydi|qanday yoz\w*|qanday ma'no|ma'nosi nima|ma'nosini|nimani bildiradi)\b")
 FOLLOW_UP = re.compile(r"^(?:nega(?:\b|$)|(?:bu|shu) yerda\b|unda\b|nima uchun\b)")
-KOREAN_TARGET = re.compile(r"\bkoreys(?:cha(?:ga|sini)?|\s+tiliga)\b")
+STANDALONE_ENDING = re.compile(r"(?<!\w)-[가-힣ㄱ-ㅎㅏ-ㅣ]+")
+KOREAN_TARGET = re.compile(r"\bkoreys(?:cha(?:ga|da|sini)?|\s+tili(?:ga|da))\b")
 UZBEK_TARGET = re.compile(r"\bo'zbek(?:cha(?:ga|sini)?|\s+tiliga)\b")
 
 
@@ -34,7 +38,7 @@ def route(question, history=None):
     if not text:
         return Request(question, (), None, None, "Qaysi gap yoki qoidani ko‘rib chiqamiz?")
     context = None
-    if FOLLOW_UP.search(text) and not HANGUL.search(question):
+    if FOLLOW_UP.search(text) and not HANGUL.search(STANDALONE_ENDING.sub("", question)):
         for message in reversed(history or ()):
             content = message.get("content")
             if message.get("role") == "user" and isinstance(content, str) and HANGUL.search(content):
@@ -43,22 +47,27 @@ def route(question, history=None):
         if not context:
             return Request(question, (), None, None, "Qaysi koreyscha gapni nazarda tutyapsiz?")
     tasks = []
-    if CORRECT.search(text):
+    if CORRECT.search(text) or RESTORE_PARTICLE.search(text):
         tasks.append("correct")
     direction = None
     korean_target = KOREAN_TARGET.search(text)
     uzbek_target = UZBEK_TARGET.search(text)
-    if TRANSLATE.search(text) or ((korean_target or uzbek_target) and "tarjima" in text):
+    language_request = (korean_target or uzbek_target) and (
+        "tarjima" in text or bool(uzbek_target and HANGUL.search(question) and "ma'nosini yoz" in text)
+    )
+    if TRANSLATE.search(text) or language_request:
         tasks.append("translate")
         if korean_target and uzbek_target:
-            ending = re.search(r"\b(koreyschaga|o'zbekchaga|koreys tiliga|o'zbek tiliga)\b", text)
+            ending = re.search(r"\b(koreyscha(?:ga|da)|o'zbekchaga|koreys tili(?:ga|da)|o'zbek tiliga)\b", text)
             if ending:
                 direction = "uz-ko" if ending[1].startswith("koreys") else "ko-uz"
         elif korean_target:
             direction = "uz-ko"
         elif uzbek_target or HANGUL.search(question):
             direction = "ko-uz"
-    if EXPLAIN.search(text) or context or (GRAMMAR_CONTEXT.search(text) and GRAMMAR_QUESTION.search(text)):
+    explanation = NO_EXPLANATION.sub("", text)
+    if (EXPLAIN.search(explanation) or context or (HANGUL.search(question) and COMPARISON.search(text))
+            or (GRAMMAR_CONTEXT.search(text) and GRAMMAR_QUESTION.search(text))):
         tasks.append("explain")
     if not tasks:
         tasks.append("vocabulary" if re.search(r"\b(?:ma'no\w*|lug'at|nimani anglatadi)\b", text)
