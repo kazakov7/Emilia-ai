@@ -132,6 +132,24 @@ class TutorTests(unittest.TestCase):
         self.assertTrue(any("tushdan keyin" in note for note in notes))
         self.assertTrue(any("qabulga yozilgan vaqt" in note for note in notes))
 
+    def test_result_state_uses_inflected_grammar_and_preserves_numeric_examples(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        tutor = Tutor(Mock(return_value="Holat davom etyapti."), load_default_cards())
+        result = tutor("복도 불이 꺼져 있어요 gapini tushuntir.", debug=True)
+        self.assertIn("result_state", result["card_ids"])
+        self.assertTrue(any("ㅂ istisnosi" in note for note in lexical_notes("더울수록 물을 많이 마셔요.")))
+        tutor = Tutor(Mock(return_value="쓰레기를 버린 지 3일 됐어요. Chiqindini tashlaganimga uch kun bo‘ldi."),
+                      load_default_cards())
+        result = tutor("-ㄴ 지 uchun misol ber va qoidani tushuntir.", debug=True)
+        self.assertEqual(result["validation"], "nonempty")
+
+    def test_negative_requests_supply_a_polite_translation_hint(self):
+        backend = Mock(return_value="여기서는 뛰지 말아 주세요.")
+        tutor = Tutor(backend)
+        tutor("Bu yerda yugurmasangiz bo‘ladimi? Koreyschaga tarjima qiling.")
+        self.assertIn("-지 말아 주세요", backend.call_args.args[0][0]["content"])
+
     def test_review_preserves_draft_for_invalid_revisions(self):
         for revision in ('izoh', '{"decision":"revise","answer":"Uzbek only."}'):
             with self.subTest(revision=revision):

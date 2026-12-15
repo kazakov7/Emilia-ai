@@ -55,6 +55,8 @@ Savollarni alohida agent avvalgi ishlanmalarni ko‘rmasdan tuzdi. Baholash mezo
 
 V26 javobni qayta tekshirish usuli bilan avvalgi yopiq to‘plamda **18/30** oldi. Toifalar bo‘yicha grammatika **6/10**, KO → UZ **5/5**, UZ → KO **5/5** va gap tuzatish **2/10**. Shu savollarda V24 **14/30** olgan edi. Ochiq to‘plamda V26 **28/30**, V24 esa **30/30** oldi. Kundalik foydalanish uchun V21 tanlangan.
 
+Gemma 31B asosidagi V27 o‘sha avvalgi yopiq to‘plamda **27/30** oldi. Grammatika **9/10**, KO → UZ **5/5**, UZ → KO **4/5**, gap tuzatish **9/10**. Javoblarni model nomi ko‘rsatilmagan holda alohida agent baholadi.
+
 2.2 sinovlari `emilia-2.2` branchida saqlanadi. 30/30 mezoni yangi yopiq savollarda baholanadi.
 
 ## Natijani qayta olish va tiklash

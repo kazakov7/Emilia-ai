@@ -2607,5 +2607,45 @@
       ],
       "examples": "Original EMILIA"
     }
+  },
+  {
+    "id": "result_state",
+    "forms": [
+      "-아 있다",
+      "-어 있다",
+      "-해 있다"
+    ],
+    "meaning": "result_state",
+    "rule_uz": "O‘zgarish tugagandan keyin uning natijasi davom etayotganini bildiradi.",
+    "attach_uz": "Mos fe’lning -아/-어/-해 shaklidan so‘ng 있다 ishlatiladi.",
+    "contrast_uz": "O‘zbekchada «-ib turibdi» yoki hozirgi holatni bildiradigan sifat bilan beriladi.",
+    "limits_uz": "Natija saqlanadigan fe’l kerak. -고 있다 odatda davom etayotgan harakatni, ayrim fe’llarda saqlangan holatni bildiradi.",
+    "examples": [
+      {
+        "ko": "복도에 불이 켜져 있어요.",
+        "uz": "Yo‘lakda chiroq yonib turibdi."
+      },
+      {
+        "ko": "아기가 바닥에 앉아 있어요.",
+        "uz": "Chaqaloq polda o‘tiribdi."
+      }
+    ],
+    "mistake": {
+      "ko": "바닥에 앉어 있어요.",
+      "fix": "바닥에 앉아 있어요.",
+      "why_uz": "앉- negizi ㅏ unlisi bilan kelgani uchun -아 ishlatiladi."
+    },
+    "compare": [
+      "progressive"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "examples": "Original EMILIA",
+      "entry_urls": [
+        "https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=307233"
+      ]
+    }
   }
 ]

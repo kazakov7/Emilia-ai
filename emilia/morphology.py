@@ -9,6 +9,7 @@ KOREAN_PREFIX = re.compile(r"""^\s*[«"'“‘]?(?P<sentence>[가-힣][가-힣 \
 FINAL_CONSONANTS = ("", *"ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ")
 PERMISSIVE_ENDINGS = {"아도", "어도", "여도"}
 REQUIRED_ENDINGS = {"아야", "어야", "여야"}
+RESULT_ENDINGS = {"아", "어", "여"}
 
 
 def literal_sentence(text):
@@ -41,6 +42,12 @@ def completed_before(tokens):
             yield stem, ending
 
 
+def resultative(tokens):
+    return any(ending.tag == "EC" and ending.form in RESULT_ENDINGS
+               and auxiliary.form == "있" and auxiliary.tag == "VX"
+               for ending, auxiliary in zip(tokens, tokens[1:]))
+
+
 def grammar_cues(text):
     analyzer = _analyzer()
     if analyzer is None:
@@ -54,6 +61,8 @@ def grammar_cues(text):
             cues["purpose"] = 75
         if any(completed_before(tokens)):
             cues["after_completed"] = 80
+        if resultative(tokens):
+            cues["result_state"] = 79
         for ending, predicate in zip(tokens, tokens[1:]):
             if ending.tag == "EC" and predicate.form == "되" and ending.form in PERMISSIVE_ENDINGS:
                 cues["permission"] = 78
@@ -148,6 +157,15 @@ def lexical_notes(question):
             notes.append("예약 — oldindan band qilingan joy yoki vaqt. Tibbiy vaziyatda qabulga yozilgan vaqt.")
         if any(a == "아무" and b == "도" for a, b in zip(words, words[1:])):
             notes.append("Hech kim yoki hech narsa ma’nosidagi 아무도 inkor kesim bilan keladi.")
+        if resultative(tokens):
+            notes.append("-아/어 있다 tugagan o‘zgarishdan keyin saqlanayotgan holatni bildiradi. "
+                         "Misol uchun shu holatni tabiiy ifodalaydigan fe’l tanla.")
+        for stem, ending in zip(tokens, tokens[1:]):
+            if (stem.tag.endswith("-I") and stem.form and "가" <= stem.form[-1] <= "힣"
+                    and FINAL_CONSONANTS[(ord(stem.form[-1]) - ord("가")) % 28] == "ㅂ"
+                    and ending.tag == "EC" and ending.form == "을수록"):
+                notes.append(f"{stem.form}다 ㅂ istisnosiga kiradi. -(으)ㄹ수록 qo‘shilganda ㅂ o‘rniga 우 kelib, "
+                             "keyin ㄹ수록 ulanadi.")
         for stem, ending, noun in zip(tokens, tokens[1:], tokens[2:]):
             if stem.tag.startswith(("VV", "XSV")) and ending.tag == "ETM" and noun.tag == "NNB":
                 if noun.form == "지" and ending.form in {"은", "ᆫ"}:
@@ -181,11 +199,11 @@ def has_new_korean_example(question, answer):
     analyzer = _analyzer()
     if analyzer is None:
         return True
-    source = re.sub(r"[^가-힣]", "", question)
-    for phrase in re.findall(r"[가-힣]+(?:[ \t]+[가-힣]+)+", answer):
-        if re.sub(r"[^가-힣]", "", phrase) in source:
+    source = re.sub(r"[^가-힣0-9]", "", question)
+    for phrase in re.findall(r"[가-힣][가-힣0-9]*(?:[ \t]+[가-힣0-9]+)+", answer):
+        if re.sub(r"[^가-힣0-9]", "", phrase) in source:
             continue
-        tokens = analyzer.tokenize(phrase)
-        if tokens and tokens[-1].tag == "EF":
+        tokens = analyzer.tokenize(phrase + ".")
+        if len(tokens) > 1 and tokens[-2].tag == "EF":
             return True
     return False

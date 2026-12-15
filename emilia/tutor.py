@@ -58,6 +58,7 @@ CORRECTION_REVIEW_SYSTEM = (
 QUOTED_KOREAN = re.compile(r"""«([^»\n]+)»|“([^”\n]+)”|‘([^’\n]+)’|"([^"\n]+)"|(?<!\w)'([^'\n]+)'(?!\w)""")
 GENERIC_VERDICT = re.compile(r"\b(?:gap|jumla)\s+(?:grammatik jihatdan\s+)?(?:to'g'ri|tabiiy|xato)\b")
 UZBEK_WORD = re.compile(r"[a-z]+(?:'[a-z]+)*")
+NEGATIVE_REQUEST = re.compile(r"\b(?:\w+masang(?:iz|lar)?|\w+mang(?:lar)?)\b")
 
 
 def grounded_messages(request, cards, review_answers=False):
@@ -86,6 +87,11 @@ def grounded_messages(request, cards, review_answers=False):
         system += " Rasmiy koreyscha tarjimada -습니다/-ㅂ니다, rasmiy iltimosda -십시오 uslubini saqla."
     if request.direction == "uz-ko":
         system += " Egalik qo‘shimchasi ma’noga ta’sir qilsa, egalik va shaxsni koreyschada ham ifodala."
+        if NEGATIVE_REQUEST.search(normalize(request.question)):
+            system += (
+                " Kimdandir biror ishni qilmaslikni so‘ralganda iltimosning yo‘nalishini aniq saqla. "
+                "Vaziyatga mos -지 말아 주세요 yoki muloyim ijobiy muqobil ishlatilishi mumkin."
+            )
     if review_answers and "correct" in request.tasks:
         system += (
             " Koreyscha gapning grammatikasini va berilgan vaziyatga mos ma’nosini tekshir. "

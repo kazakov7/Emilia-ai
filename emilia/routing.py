@@ -37,8 +37,12 @@ def route(question, history=None):
     text = normalize(question)
     if not text:
         return Request(question, (), None, None, "Qaysi gap yoki qoidani ko‘rib chiqamiz?")
+    korean_target = KOREAN_TARGET.search(text)
+    uzbek_target = UZBEK_TARGET.search(text)
+    has_translation_target = bool(TRANSLATE.search(text) and (korean_target or uzbek_target))
     context = None
-    if FOLLOW_UP.search(text) and not HANGUL.search(STANDALONE_ENDING.sub("", question)):
+    if (FOLLOW_UP.search(text) and not has_translation_target
+            and not HANGUL.search(STANDALONE_ENDING.sub("", question))):
         for message in reversed(history or ()):
             content = message.get("content")
             if message.get("role") == "user" and isinstance(content, str) and HANGUL.search(content):
@@ -50,8 +54,6 @@ def route(question, history=None):
     if CORRECT.search(text) or RESTORE_PARTICLE.search(text):
         tasks.append("correct")
     direction = None
-    korean_target = KOREAN_TARGET.search(text)
-    uzbek_target = UZBEK_TARGET.search(text)
     language_request = (korean_target or uzbek_target) and (
         "tarjima" in text or bool(uzbek_target and HANGUL.search(question) and "ma'nosini yoz" in text)
     )
