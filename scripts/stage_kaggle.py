@@ -24,7 +24,8 @@ STAGES = {"smoke": "S04", "baseline": "S04", "evaluate_dev": "S05",
           "compare": "S11", "candidate": "S12", "regression": "S09"}
 
 
-def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, model_source=None, thinking=False):
+def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, model_source=None, thinking=False,
+          structured_correction=False):
     if review_answers and mode not in {"candidate", "regression"}:
         raise ValueError("Answer review is available for tutor evaluations")
     if model_source and (model_source not in ALTERNATE_MODELS or trained_artifact or cpu
@@ -32,6 +33,8 @@ def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, 
         raise ValueError("Alternate models require a supported GPU tutor evaluation with matching weights")
     if thinking and not model_source:
         raise ValueError("This thinking experiment requires an unadapted model")
+    if structured_correction and not review_answers:
+        raise ValueError("Structured correction requires answer review")
     adapter_modes = {"compare", "candidate", "regression"}
     if mode in adapter_modes and not model_source:
         if not trained_artifact or not re.fullmatch(r"[\w-]+/[\w-]+", trained_artifact["dataset"]):
@@ -130,7 +133,8 @@ def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, 
     if cpu:
         metadata.update(enable_gpu=False, machine_shape="")
     fingerprint = hashlib.sha256(json.dumps({"inputs": contents, "mode": mode, "kernel": metadata,
-                                            "review_answers": review_answers, "model_spec": model_spec},
+                                            "review_answers": review_answers, "model_spec": model_spec,
+                                            "structured_correction": structured_correction},
                                             sort_keys=True).encode()).hexdigest()
     job = {"run_id": run_id, "input_fingerprint": fingerprint, "mode": mode, "device": "cpu" if cpu else "default"}
     if mode in adapter_modes and not model_source:
@@ -141,6 +145,8 @@ def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False, 
         job["retired_regression"] = regression
     if review_answers:
         job["review_answers"] = True
+    if structured_correction:
+        job["structured_correction"] = True
     extras["job-spec.json"] = job
     atomic_json(staging / "kernel-metadata.json", metadata)
     atomic_json(folder / "job-spec.json", job)
@@ -159,10 +165,12 @@ if __name__ == "__main__":
     parser.add_argument("--review-answers", action="store_true")
     parser.add_argument("--model-source", choices=sorted(ALTERNATE_MODELS))
     parser.add_argument("--thinking", action="store_true")
+    parser.add_argument("--structured-correction", action="store_true")
     args = parser.parse_args()
     artifact = json.loads(args.trained_artifact.read_text()) if args.trained_artifact else None
     fingerprint, staging = stage(args.mode, args.run_id, trained_artifact=artifact, review_answers=args.review_answers,
-                                 model_source=args.model_source, thinking=args.thinking)
+                                 model_source=args.model_source, thinking=args.thinking,
+                                 structured_correction=args.structured_correction)
     if not begin(WORK, STAGES[args.mode], args.run_id, fingerprint, REF):
         sys.exit("An active job already owns this step")
     print(staging)

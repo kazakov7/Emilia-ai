@@ -58,7 +58,8 @@ def run(config):
 
         backend = None
         return Tutor(generate, load_default_cards(),
-                     review_answers=config["manifest"].get("review_answers", False))
+                     review_answers=config["manifest"].get("review_answers", False),
+                     structured_correction=config["manifest"].get("structured_correction", False))
     if mode == "methods":
         from .methods import run_methods
         return run_methods(config["root"])

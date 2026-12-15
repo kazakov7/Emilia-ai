@@ -150,6 +150,31 @@ class TutorTests(unittest.TestCase):
         result = Tutor(generator, review_answers=True)("방이 커요. Gapni tekshiring va izoh bering.", debug=True)
         self.assertEqual((result["answer"], result["validation"]), (revised, "revised"))
 
+    def test_structured_correction_requires_a_preserved_sentence_and_specific_reason(self):
+        original = "오늘은 날씨가 따뜻해요."
+        question = f"«{original}» Gapni tekshir va sababini ayt."
+        reason = "따뜻해요 hozirgi holatni muloyim uslubda bildiradi."
+        draft = f"{original} Gap tabiiy."
+        for sentence, explanation, expected in [
+            (original, reason, f"Gap tabiiy. {original}\n{reason}"),
+            ("오늘은 따뜻해요.", reason, draft),
+            (original, "Bu gap grammatik jihatdan to‘g‘ri.", draft),
+        ]:
+            with self.subTest(sentence=sentence, explanation=explanation):
+                checked = json.dumps({"verdict": "correct", "sentence": sentence, "reason_uz": explanation})
+                tutor = Tutor(Mock(side_effect=[draft, checked]), review_answers=True, structured_correction=True)
+                self.assertEqual(tutor(question), expected)
+
+    def test_structured_correction_replaces_the_full_sentence(self):
+        original = "작년에 부산에 가요."
+        corrected = "작년에 부산에 갔어요."
+        reason = "작년에 o‘tgan yilni bildiradi, shuning uchun 갔어요 ishlatiladi."
+        checked = json.dumps({"verdict": "incorrect", "sentence": corrected, "reason_uz": reason})
+        backend = Mock(side_effect=[original, checked])
+        tutor = Tutor(backend, review_answers=True, structured_correction=True)
+        result = tutor(f"«{original}» Gapni tekshir va sababini ayt.", debug=True)
+        self.assertEqual((result["answer"], result["validation"]), (f"{corrected}\n{reason}", "revised"))
+
     def test_unfinished_gemma_thought_is_not_returned_as_an_answer(self):
         tokenizer = Mock()
         tokenizer.decode.return_value = "<|channel>thought\nunfinished"
