@@ -184,6 +184,20 @@ class TutorTests(unittest.TestCase):
         self.assertFalse(lexical_notes("두 번 갔어요."))
         self.assertFalse(lexical_notes("정황으로 미루어 보니 알겠어요."))
 
+    def test_preserved_sentence_explains_supply_and_translates_purchase_details(self):
+        if _analyzer() is None:
+            self.skipTest("Optional Korean tokenizer unavailable")
+        source = "쌀이 떨어져서 시장에서 두 봉지 샀어요."
+        uzbek = "Guruch tugagani uchun bozordan ikki qop sotib oldim."
+        backend = Mock(side_effect=[source + " Noto‘g‘ri izoh.", uzbek])
+        result = Tutor(backend, review_answers=True)(f"«{source}» Gapni tekshiring va izoh bering.", debug=True)
+        self.assertEqual(result["validation"], "verified_grammar")
+        self.assertIn(source, result["answer"])
+        self.assertIn(uzbek, result["answer"])
+        self.assertIn("쌀 gapning egasi", result["answer"])
+        self.assertIn("떨어져서 zaxira tugaganini", result["answer"])
+        self.assertEqual(json.loads(backend.call_args.args[0][-1]["content"])["question"], source)
+
     def test_verified_review_explains_degree_inflection_and_action_location(self):
         if _analyzer() is None:
             self.skipTest("Optional Korean tokenizer unavailable")

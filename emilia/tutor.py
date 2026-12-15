@@ -15,7 +15,9 @@ from .correction import (
     verified_ending_correction,
 )
 from .morphology import (
+    _analyzer,
     confirmed_particle_explanation,
+    depleted_supply_clause,
     degree_irregular,
     has_new_korean_example,
     lexical_notes,
@@ -217,6 +219,25 @@ def purpose_translation(request, cards):
     return None
 
 
+def explain_supply_clause(generator, request, answer):
+    source = correction_source(request.question)
+    if not source or "떨어져서" not in source or literal_sentence(answer) != source:
+        return None
+    analyzer = _analyzer()
+    if not analyzer:
+        return None
+    tokens = analyzer.tokenize(source)
+    noun = depleted_supply_clause(tokens)
+    if not noun or noun.start != 0 or not any(t.form == "사" and t.tag == "VV" for t in tokens[4:]):
+        return None
+    translation = replace(request, question=source, tasks=("translate",), direction="ko-uz", context=None)
+    gloss = generator(grounded_messages(translation, ())).strip()
+    if not gloss or gloss.startswith("thought\n") or HANGUL.search(gloss):
+        return None
+    return (f"Gap tabiiy. {source}\n{gloss}\n"
+            f"{noun.form} gapning egasi. 떨어져서 zaxira tugaganini va shu sababdan xarid qilinganini bildiradi.")
+
+
 class Tutor:
     def __init__(self, generator=None, cards=(), *, review_answers=False, structured_correction=False):
         self.generator = generator
@@ -286,6 +307,10 @@ class Tutor:
                             confirmed = confirmed_reported_desire(source, answer)
                     if confirmed:
                         answer, check = confirmed, "verified_grammar"
+            if self.review_answers and check == "nonempty" and correction_only and "explain" in request.tasks:
+                explained = explain_supply_clause(self.generator, request, answer)
+                if explained:
+                    answer, check = explained, "verified_grammar"
             if (self.review_answers and check == "nonempty"
                     and ({"correct", "explain"}.intersection(request.tasks)
                          or request.direction == "ko-uz")):

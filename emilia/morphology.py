@@ -10,6 +10,7 @@ FINAL_CONSONANTS = ("", *"ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄ
 PERMISSIVE_ENDINGS = {"아도", "어도", "여도"}
 REQUIRED_ENDINGS = {"아야", "어야", "여야"}
 RESULT_ENDINGS = {"아", "어", "여"}
+SUPPLY_NOUNS = {"쌀", "우유", "기름", "물", "식량", "재료", "돈"}
 
 
 def literal_sentence(text):
@@ -58,6 +59,13 @@ def completed_before(tokens):
         if (stem.tag.startswith(("VV", "XSV")) and ending.tag == "ETM"
                 and ending.form in {"은", "ᆫ"} and noun.form == "후" and noun.tag == "NNG"):
             yield stem, ending
+
+
+def depleted_supply_clause(tokens):
+    return next((noun for noun, particle, predicate, ending in zip(tokens, tokens[1:], tokens[2:], tokens[3:])
+                 if noun.form in SUPPLY_NOUNS and particle.tag == "JKS" and predicate.form == "떨어지"
+                 and predicate.tag == "VV" and ending.tag == "EC" and ending.form == "어서"),
+                None)
 
 
 def resultative(tokens):
@@ -215,7 +223,7 @@ def lexical_notes(question):
             notes.append("지하 + raqam + 층 — yerosti qavati. Qavat raqamini ham, yer ostida ekanini ham saqla.")
         if "모레" in words:
             notes.append("모레 — indin. 모레까지 — indingacha. Bu muddat bo‘lsa, undan oldin ham bajarilishi mumkin.")
-        if "떨어지" in words and {"쌀", "우유", "기름", "물", "식량", "재료", "돈"}.intersection(words):
+        if depleted_supply_clause(tokens):
             notes.append("Zaxira haqida 떨어지다 — tugamoq. Sabab izohida zaxira nimadan iboratligi va undan keyin nima qilinganini ayt.")
         if "미루" in words and {"약속", "일정", "회의", "공연", "수업", "제출", "마감", "발표"}.intersection(words):
             notes.append("Biror reja yoki muddatni 미루다 — keyinga surmoq, kechiktirmoq.")

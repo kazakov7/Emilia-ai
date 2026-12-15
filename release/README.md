@@ -71,6 +71,8 @@ V33 ochiq sinovda va ikkala regressiya to‘plamida **30/30** dan oldi. So‘ngg
 
 V34 V33’ning muzlatilgan konfiguratsiyasi bilan yangi mustaqil sinovda **22/30** oldi. Grammatika **9/10**, KO → UZ **4/5**, UZ → KO **4/5**, gap tuzatish **5/10**. Barcha 30 javob qaytdi. Asosiy kamchilik to‘g‘ri koreyscha gapga chala yoki noto‘g‘ri o‘zbekcha izoh berilishi bo‘ldi. Alohida agent baholadi. Inson ekspert tekshirmagan.
 
+V35 o‘sha savollar bo‘yicha regressiyada **29/30** oldi. Sakkiz xatodan yettitasi tuzaldi. Ochiq sinov va ikki oldingi regressiya to‘plamida **30/30** saqlandi. 120 javobda texnik xato chiqmadi.
+
 Tajriba natijalari `emilia-2.2` branchida saqlanadi. Yangi yopiq to‘plamda **30/30** hali tasdiqlanmagan.
 
 ## Natijani qayta olish va tiklash
