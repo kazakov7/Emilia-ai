@@ -62,6 +62,8 @@ def freeze(run_id):
                      "packages": ["transformers==5.27.1", "kiwipiepy==0.26.0", "peft==0.21.2",
                                   "bitsandbytes==0.51.0", "accelerate==1.15.0"],
                      "image": IMAGE, "model_source": "google/gemma-4/Transformers/gemma-4-12b-it/2"}
+        if result.get("review_answers"):
+            candidate["review_answers"] = True
         released = state.get("release_candidate")
         if released:
             released_path = ROOT / released["path"]

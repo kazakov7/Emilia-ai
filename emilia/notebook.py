@@ -57,7 +57,8 @@ def run(config):
             return backend(messages)
 
         backend = None
-        return Tutor(generate, load_default_cards())
+        return Tutor(generate, load_default_cards(),
+                     review_answers=config["manifest"].get("review_answers", False))
     if mode == "methods":
         from .methods import run_methods
         return run_methods(config["root"])

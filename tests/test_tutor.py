@@ -5,6 +5,7 @@ from unittest.mock import Mock, patch
 
 from emilia.adapters import TaskAdapters
 from emilia.morphology import _analyzer, confirmed_particle_explanation, lexical_notes
+from emilia.runtime import decode_completion
 from emilia.tutor import Tutor, emilia, load_default_cards
 
 
@@ -127,6 +128,32 @@ class TutorTests(unittest.TestCase):
         self.assertFalse(lexical_notes("세 시간 동안 공부했어요."))
         notes = lexical_notes("지금 도서관에 있어요.")
         self.assertTrue(any("hozirgi holat" in note for note in notes))
+        notes = lexical_notes("오후 한 시에 진료 예약이 있어요.")
+        self.assertTrue(any("tushdan keyin" in note for note in notes))
+        self.assertTrue(any("qabulga yozilgan vaqt" in note for note in notes))
+
+    def test_review_preserves_draft_for_invalid_revisions(self):
+        for revision in ('izoh', '{"decision":"revise","answer":"Uzbek only."}'):
+            with self.subTest(revision=revision):
+                generator = Mock(side_effect=["방이 커요. Gap tabiiy.", revision])
+                tutor = Tutor(generator, review_answers=True)
+                answer = tutor("방이 커요. Gapni tekshiring va izoh bering.")
+                self.assertEqual(answer, "방이 커요. Gap tabiiy.")
+                review_input = json.loads(generator.call_args.args[0][-1]["content"])
+                self.assertEqual(review_input["tasks"], ["review"])
+                self.assertEqual(review_input["requested_tasks"], ["correct", "explain"])
+
+    def test_review_can_supply_missing_contextual_explanation(self):
+        revised = "방이 커요. 커요 xonaning kattaligini bildiradi."
+        generator = Mock(side_effect=["방이 커요. Gap tabiiy.",
+                                      json.dumps({"decision": "revise", "answer": revised})])
+        result = Tutor(generator, review_answers=True)("방이 커요. Gapni tekshiring va izoh bering.", debug=True)
+        self.assertEqual((result["answer"], result["validation"]), (revised, "revised"))
+
+    def test_unfinished_gemma_thought_is_not_returned_as_an_answer(self):
+        tokenizer = Mock()
+        tokenizer.decode.return_value = "<|channel>thought\nunfinished"
+        self.assertEqual(decode_completion(tokenizer, [1, 2], gemma=True), "")
 
     def test_follow_up_with_named_particle_uses_history(self):
         tutor = Tutor(lambda _: "Bu yuklama boriladigan manzilni bildiradi.")

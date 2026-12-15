@@ -19,7 +19,9 @@ STAGES = {"smoke": "S04", "baseline": "S04", "evaluate_dev": "S05",
           "compare": "S11", "candidate": "S12", "regression": "S09"}
 
 
-def stage(mode, run_id, cpu=False, trained_artifact=None):
+def stage(mode, run_id, cpu=False, trained_artifact=None, review_answers=False):
+    if review_answers and mode not in {"candidate", "regression"}:
+        raise ValueError("Answer review is available for tutor evaluations")
     adapter_modes = {"compare", "candidate", "regression"}
     if mode in adapter_modes:
         if not trained_artifact or not re.fullmatch(r"[\w-]+/[\w-]+", trained_artifact["dataset"]):
@@ -61,18 +63,27 @@ def stage(mode, run_id, cpu=False, trained_artifact=None):
         from seal_eval import HOLDOUT
 
         with locked_state() as state:
-            retired = json.loads((ROOT / state["final_evaluation"]["retired_set"]).read_text())
-            criteria_path = ROOT / state["grading_criteria"]["path"]
-            if (state["step"] != "S09" or digest(HOLDOUT) != retired["heldout_sha256"]
-                    or digest(criteria_path) != state["grading_criteria"]["sha256"]):
+            selection = state.get("regression_holdout")
+            if selection:
+                holdout = ROOT / selection["path"]
+                criteria_path = ROOT / selection["criteria_path"]
+                holdout_sha, criteria_sha = selection["sha256"], selection["criteria_sha256"]
+            else:
+                retired = json.loads((ROOT / state["final_evaluation"]["retired_set"]).read_text())
+                holdout = HOLDOUT
+                holdout_sha = retired["heldout_sha256"]
+                criteria_path = ROOT / state["grading_criteria"]["path"]
+                criteria_sha = state["grading_criteria"]["sha256"]
+            if state["step"] != "S09" or digest(holdout) != holdout_sha or digest(criteria_path) != criteria_sha:
                 raise ValueError("Only the explicitly retired evaluation set can be used for regression")
-            criteria = json.loads(criteria_path.read_text())["criteria"]
-        rows = [json.loads(line) for line in HOLDOUT.read_text().splitlines()]
+            assessment = json.loads(criteria_path.read_text())
+            criteria = assessment.get("criteria", assessment)
+        rows = [json.loads(line) for line in holdout.read_text().splitlines()]
         if len(rows) != 30 or {r["id"] for r in rows} != set(criteria):
             raise ValueError("Retired evaluation IDs do not match the grading criteria")
         extras["job-prompts.json"].extend({"question_id": row["id"], "question": row["question"],
                                           "task": criteria[row["id"]]["task"]} for row in rows)
-        regression = {"prompt_sha256": digest(HOLDOUT), "criteria_sha256": digest(criteria_path),
+        regression = {"prompt_sha256": holdout_sha, "criteria_sha256": criteria_sha,
                       "tasks": {key: value["task"] for key, value in criteria.items()}}
     contents = {name: digest(ROOT / name) for name in
                 (*files, "scripts/stage_kaggle.py", "scripts/build_notebook.py")}
@@ -102,13 +113,16 @@ def stage(mode, run_id, cpu=False, trained_artifact=None):
         metadata.update(kernel_sources=[], model_sources=[])
     if cpu:
         metadata.update(enable_gpu=False, machine_shape="")
-    fingerprint = hashlib.sha256(json.dumps({"inputs": contents, "mode": mode, "kernel": metadata},
+    fingerprint = hashlib.sha256(json.dumps({"inputs": contents, "mode": mode, "kernel": metadata,
+                                            "review_answers": review_answers},
                                             sort_keys=True).encode()).hexdigest()
     job = {"run_id": run_id, "input_fingerprint": fingerprint, "mode": mode, "device": "cpu" if cpu else "default"}
     if mode in adapter_modes:
         job["trained_artifact"] = trained_artifact
     if regression:
         job["retired_regression"] = regression
+    if review_answers:
+        job["review_answers"] = True
     extras["job-spec.json"] = job
     atomic_json(staging / "kernel-metadata.json", metadata)
     atomic_json(folder / "job-spec.json", job)
@@ -124,9 +138,11 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=STAGES)
     parser.add_argument("run_id")
     parser.add_argument("--trained-artifact", type=Path)
+    parser.add_argument("--review-answers", action="store_true")
     args = parser.parse_args()
     artifact = json.loads(args.trained_artifact.read_text()) if args.trained_artifact else None
-    fingerprint, staging = stage(args.mode, args.run_id, trained_artifact=artifact)
+    fingerprint, staging = stage(args.mode, args.run_id, trained_artifact=artifact,
+                                 review_answers=args.review_answers)
     if not begin(WORK, STAGES[args.mode], args.run_id, fingerprint, REF):
         sys.exit("An active job already owns this step")
     print(staging)

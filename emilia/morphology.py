@@ -140,6 +140,22 @@ def lexical_notes(question):
             notes.append("지금 ayni paytni bildiradi. Joydagi mavjudlikni hozirgi holat sifatida tarjima qil.")
         if any(a == "지금" and b == "까지" for a, b in zip(words, words[1:])):
             notes.append("지금까지 — hozirgacha. Qobiliyat yoki imkonsizlik ifodalangan bo‘lsa, uni tarjimada saqla.")
+        if "오후" in words:
+            notes.append("오후 — tushdan keyin. Soat bilan kelganida shu tafsilotni tarjimada saqla.")
+        if "오전" in words:
+            notes.append("오전 — tushgacha. Soat bilan kelganida shu tafsilotni tarjimada saqla.")
+        if "예약" in words:
+            notes.append("예약 — oldindan band qilingan joy yoki vaqt. Tibbiy vaziyatda qabulga yozilgan vaqt.")
+        if any(a == "아무" and b == "도" for a, b in zip(words, words[1:])):
+            notes.append("Hech kim yoki hech narsa ma’nosidagi 아무도 inkor kesim bilan keladi.")
+        for stem, ending, noun in zip(tokens, tokens[1:], tokens[2:]):
+            if stem.tag.startswith(("VV", "XSV")) and ending.tag == "ETM" and noun.tag == "NNB":
+                if noun.form == "지" and ending.form in {"은", "ᆫ"}:
+                    notes.append("V-(으)ㄴ 지 + muddat + 이/가 되다 o‘tgan vaqtni ifodalaydi. Mustaqil 지 ajratib yoziladi.")
+                elif noun.form == "편":
+                    notes.append("V-는 편이다 mutlaq hukm bermay, odat yoki moyillikni bildiradi.")
+                elif noun.form == "대로":
+                    notes.append("V-는 대로 shu ish yuz berishi bilan keyingi harakat bajarilishini bildirishi mumkin.")
         for number, unit in zip(tokens, tokens[1:]):
             if number.tag in {"NR", "MM", "SN"} and unit.form == "시" and unit.tag == "NNB":
                 notes.append(f"{number.form} 시 kunning soati. Uni davom etgan soatlar soni deb tarjima qilma.")

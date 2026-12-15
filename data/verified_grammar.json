@@ -2401,5 +2401,211 @@
       ],
       "examples": "Original EMILIA 2.1"
     }
+  },
+  {
+    "id": "tendency",
+    "forms": [
+      "-는 편이다",
+      "-은 편이다",
+      "-ㄴ 편이다",
+      "-(으)ㄴ 편이다"
+    ],
+    "meaning": "tendency",
+    "rule_uz": "Odat yoki qiyosiy xususiyatni bildiradi. O‘zbekchada «odatda …», «…roq» yoki «… tomonda» kabi ifodalanadi.",
+    "attach_uz": "Harakat fe’liga -는 편이다, sifatga -(으)ㄴ 편이다 ulanadi.",
+    "contrast_uz": "Tarjimani gapdagi vaziyat va aytilgan ma’noga moslang.",
+    "limits_uz": "Bu shakl «bir qismini bajaradi» degan ma’noni bermaydi.",
+    "examples": [
+      {
+        "ko": "저는 저녁에 차를 마시는 편이에요.",
+        "uz": "Men kechqurun odatda choy ichaman."
+      },
+      {
+        "ko": "이 골목은 밤에 조용한 편이에요.",
+        "uz": "Bu ko‘cha kechasi ancha tinch."
+      }
+    ],
+    "mistake": {
+      "ko": "민수는 일찍 자는편이에요.",
+      "fix": "민수는 일찍 자는 편이에요.",
+      "why_uz": "편 tobe ot, shuning uchun alohida yoziladi."
+    },
+    "compare": [
+      "background"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=71321"
+      ],
+      "examples": "Original EMILIA"
+    }
+  },
+  {
+    "id": "acknowledged_contrast",
+    "forms": [
+      "-기는 하지만",
+      "-기는 해도",
+      "-기는 하다"
+    ],
+    "meaning": "acknowledged_contrast",
+    "rule_uz": "Birinchi fikrni tan olib, keyingi qismda unga zid yoki muhim boshqa jihatni aytadi.",
+    "attach_uz": "Negizga -기는, keyin leksik jihatdan alohida 하다 shakli keladi.",
+    "contrast_uz": "Tarjimani gapdagi vaziyat va aytilgan ma’noga moslang.",
+    "limits_uz": "Tarjimada «… to‘g‘ri, lekin …» yoki «… bo‘lsa ham, …» tabiiy bo‘lishi mumkin.",
+    "examples": [
+      {
+        "ko": "가격이 비싸기는 하지만 오래 쓸 수 있어요.",
+        "uz": "Narxi qimmat bo‘lsa ham, uzoq ishlatsa bo‘ladi."
+      },
+      {
+        "ko": "밖은 춥기는 하지만 바람은 없어요.",
+        "uz": "Tashqarida sovuq, lekin shamol yo‘q."
+      }
+    ],
+    "mistake": {
+      "ko": "길이 멀기는하지만 경치가 좋아요.",
+      "fix": "길이 멀기는 하지만 경치가 좋아요.",
+      "why_uz": "기는 dan keyin 하지만 alohida yoziladi."
+    },
+    "compare": [
+      "contrast",
+      "concessive"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=62899",
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=78638"
+      ],
+      "examples": "Original EMILIA"
+    }
+  },
+  {
+    "id": "reported_statement",
+    "forms": [
+      "-대요",
+      "-ㄴ대요",
+      "-는대요"
+    ],
+    "meaning": "reported_statement",
+    "rule_uz": "Boshqa odamning aytgan darak mazmunini bilvosita yetkazadi.",
+    "attach_uz": "Fe’lning darak shakli -ㄴ/는대요, sifat va ko‘p o‘tgan shakllar esa -대요 bilan keladi.",
+    "contrast_uz": "Tarjimani gapdagi vaziyat va aytilgan ma’noga moslang.",
+    "limits_uz": "Ot kesim yoki boshqa gap turida -래요, -냐고 yoki -자고 kabi boshqa shakllar kerak bo‘lishi mumkin.",
+    "examples": [
+      {
+        "ko": "언니는 그 식당이 조용하대요.",
+        "uz": "Opam u restoran tinch ekanini aytdi."
+      },
+      {
+        "ko": "동료가 내일 온대요.",
+        "uz": "Hamkasbim ertaga kelishini aytyapti."
+      }
+    ],
+    "mistake": {
+      "ko": "친구가 출발했 대요.",
+      "fix": "친구가 출발했대요.",
+      "why_uz": "Bilvosita darak qo‘shimchasi negizga qo‘shib yoziladi."
+    },
+    "compare": [
+      "formal"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=85758",
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=85752",
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=89685"
+      ],
+      "examples": "Original EMILIA"
+    }
+  },
+  {
+    "id": "gradual_realization",
+    "forms": [
+      "-다 보니",
+      "-다 보니까"
+    ],
+    "meaning": "gradual_realization",
+    "rule_uz": "Ishni davom ettirganda yoki takrorlaganda sezilgan natija yoki o‘zgarishni bildiradi.",
+    "attach_uz": "Harakat fe’liga -다, keyin alohida 보니 yoki 보니까 yoziladi.",
+    "contrast_uz": "Tarjimani gapdagi vaziyat va aytilgan ma’noga moslang.",
+    "limits_uz": "O‘zbekchada «-averganimda», «-a borib», «-ganim sari» yoki «-gach» kontekstga qarab mos keladi.",
+    "examples": [
+      {
+        "ko": "매일 걷다 보니 숨이 덜 차요.",
+        "uz": "Har kuni yura borib, kamroq hansiraydigan bo‘ldim."
+      },
+      {
+        "ko": "계속 듣다 보니 자연스럽게 외워졌어요.",
+        "uz": "Eshitaverganimdan, o‘z-o‘zidan yod bo‘lib qoldi."
+      }
+    ],
+    "mistake": {
+      "ko": "자주 쓰다보니 익숙해졌어요.",
+      "fix": "자주 쓰다 보니 익숙해졌어요.",
+      "why_uz": "보니 oldingi so‘zdan ajratib yoziladi."
+    },
+    "compare": [
+      "interrupted_action",
+      "changing_degree"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://korean.go.kr/common/download.do?c_file_name=c9552700-e0ea-4cf8-8ae2-dd290ada1adb_0.pdf&file_path=reportData#page=266"
+      ],
+      "examples": "Original EMILIA"
+    }
+  },
+  {
+    "id": "almost",
+    "forms": [
+      "-을 뻔하다",
+      "-ㄹ 뻔하다",
+      "-(으)ㄹ 뻔하다"
+    ],
+    "meaning": "almost_happened",
+    "rule_uz": "Harakat yuz berishiga oz qolganini, ammo u sodir bo‘lmaganini bildiradi.",
+    "attach_uz": "Fe’lning kelasi aniqlovchi shaklidan keyin 뻔하다 alohida yoziladi.",
+    "contrast_uz": "Tarjimani gapdagi vaziyat va aytilgan ma’noga moslang.",
+    "limits_uz": "O‘zbekchada «sal qolsa …» ma’nosi saqlanadi. Keyingi holatni foydalanuvchi bergan vaziyatdan aniqlang.",
+    "examples": [
+      {
+        "ko": "물이 넘칠 뻔했어요.",
+        "uz": "Sal qolsa suv toshib ketardi."
+      },
+      {
+        "ko": "미끄러워서 넘어질 뻔했어요.",
+        "uz": "Sirpanchiqlikdan yiqilib tushishimga sal qoldi."
+      }
+    ],
+    "mistake": {
+      "ko": "유리잔을 떨어뜨릴뻔했어요.",
+      "fix": "유리잔을 떨어뜨릴 뻔했어요.",
+      "why_uz": "뻔하다 alohida yoziladi."
+    },
+    "compare": [
+      "future"
+    ],
+    "review": "source_verified",
+    "source": {
+      "entry_verified": true,
+      "reviewer": "Codex",
+      "entry_urls": [
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=74022",
+        "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=74023"
+      ],
+      "examples": "Original EMILIA"
+    }
   }
 ]

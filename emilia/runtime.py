@@ -19,6 +19,20 @@ class ModelSpec:
     quantize: bool = True
     cpu_nf4: bool = False
     cuda_fp32_compute: bool = False
+    thinking: bool = False
+
+
+def decode_completion(tokenizer, tokens, gemma=False):
+    if gemma:
+        raw = tokenizer.decode(tokens, skip_special_tokens=False)
+        if "<|channel>thought" in raw:
+            _, boundary, final = raw.rpartition("<channel|>")
+            if not boundary:
+                return ""
+            return tokenizer.decode(tokenizer.encode(final, add_special_tokens=False),
+                                    skip_special_tokens=True).strip()
+    raw = tokenizer.decode(tokens, skip_special_tokens=True).split("</think>")[-1]
+    return re.sub(r"<think>.*", "", raw, flags=re.S).strip()
 
 
 def environment(path):
@@ -99,7 +113,7 @@ class Generator:
 
         if self.model is None:
             self.load()
-        options = {"add_generation_prompt": True, "enable_thinking": False}
+        options = {"add_generation_prompt": True, "enable_thinking": self.spec.thinking}
         if self.spec.gemma:
             tokenizer = self.tokenizer.tokenizer
             prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, **options)
@@ -129,6 +143,4 @@ class Generator:
         tokens = output[0, length:].tolist()
         eos_set = set(eos if isinstance(eos, list) else [eos])
         stop = next((i for i, token in enumerate(tokens) if token in eos_set), len(tokens))
-        raw = tokenizer.decode(tokens[:stop], skip_special_tokens=True)
-        raw = raw.split("</think>")[-1]
-        return re.sub(r"<think>.*", "", raw, flags=re.S).strip()
+        return decode_completion(tokenizer, tokens[:stop], gemma=self.spec.gemma)
