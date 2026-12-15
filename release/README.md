@@ -57,6 +57,8 @@ V26 javobni qayta tekshirish usuli bilan avvalgi yopiq to‘plamda **18/30** old
 
 Gemma 31B asosidagi V27 o‘sha avvalgi yopiq to‘plamda **27/30** oldi. Grammatika **9/10**, KO → UZ **5/5**, UZ → KO **4/5**, gap tuzatish **9/10**. Javoblarni model nomi ko‘rsatilmagan holda alohida agent baholadi.
 
+V28 shakllantirilgan javobni o‘sha gap tuzatish to‘plamida sinadi va **7/10** oldi. Keyingi nomzod V27 dagi tekshiruv usulidan foydalanadi.
+
 2.2 sinovlari `emilia-2.2` branchida saqlanadi. 30/30 mezoni yangi yopiq savollarda baholanadi.
 
 ## Natijani qayta olish va tiklash

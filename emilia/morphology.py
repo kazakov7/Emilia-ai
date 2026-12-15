@@ -159,7 +159,7 @@ def lexical_notes(question):
             notes.append("Hech kim yoki hech narsa ma’nosidagi 아무도 inkor kesim bilan keladi.")
         if resultative(tokens):
             notes.append("-아/어 있다 tugagan o‘zgarishdan keyin saqlanayotgan holatni bildiradi. "
-                         "Misol uchun shu holatni tabiiy ifodalaydigan fe’l tanla.")
+                         "Misol so‘ralsa, tayanch kartadagi saqlanib turgan holatga mos misolni ishlat.")
         for stem, ending in zip(tokens, tokens[1:]):
             if (stem.tag.endswith("-I") and stem.form and "가" <= stem.form[-1] <= "힣"
                     and FINAL_CONSONANTS[(ord(stem.form[-1]) - ord("가")) % 28] == "ㅂ"

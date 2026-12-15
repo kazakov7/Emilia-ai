@@ -61,6 +61,14 @@ UZBEK_WORD = re.compile(r"[a-z]+(?:'[a-z]+)*")
 NEGATIVE_REQUEST = re.compile(r"\b(?:\w+masang(?:iz|lar)?|\w+mang(?:lar)?)\b")
 
 
+def correction_source(question):
+    quoted = [part.strip() for match in QUOTED_KOREAN.finditer(question)
+              for part in match.groups() if part and HANGUL.search(part)]
+    if len(quoted) > 1:
+        return None
+    return quoted[0] if quoted else literal_sentence(question)
+
+
 def grounded_messages(request, cards, review_answers=False):
     content = {"question": request.question, "tasks": request.tasks,
                "translation_direction": request.direction, "relevant_context": request.context,
@@ -93,10 +101,14 @@ def grounded_messages(request, cards, review_answers=False):
                 "Vaziyatga mos -지 말아 주세요 yoki muloyim ijobiy muqobil ishlatilishi mumkin."
             )
     if review_answers and "correct" in request.tasks:
+        source = correction_source(request.question)
+        if source:
+            content["original_sentence"] = source
         system += (
             " Koreyscha gapning grammatikasini va berilgan vaziyatga mos ma’nosini tekshir. "
-            "Zarur tuzatish bo‘lsa, to‘liq tuzatilgan gapni yoz. Tabiiy gap saqlansa ham, izoh so‘ralganda "
-            "aniq shaklni ko‘rsat va aynan bu gapda qanday ma’no yoki uslub berishini ayt."
+            "Tuzatishni berilgan gapdagi so‘zlar bilan solishtir. Vaqt, daraja va uslubga oid tafsilotlarni "
+            "saqla. Zarur tuzatish bo‘lsa, to‘liq tuzatilgan gapni yoz. Tabiiy gap saqlansa ham, izoh "
+            "so‘ralganda aniq shaklning shu gapdagi vazifasini ayt. Misol faqat so‘ralganda ber."
         )
     elif review_answers and "explain" in request.tasks:
         system += (
@@ -135,11 +147,7 @@ def audited_answer(generator, messages, draft, request):
 
 
 def audited_correction(generator, messages, draft, question):
-    quoted = [part.strip() for match in QUOTED_KOREAN.finditer(question)
-              for part in match.groups() if part and HANGUL.search(part)]
-    if len(quoted) > 1:
-        return None
-    original = quoted[0] if quoted else literal_sentence(question)
+    original = correction_source(question)
     if not original:
         return None
     result = review_response(generator, messages, draft, CORRECTION_REVIEW_SYSTEM, original_sentence=original)

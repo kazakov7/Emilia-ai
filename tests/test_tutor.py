@@ -192,6 +192,8 @@ class TutorTests(unittest.TestCase):
         tutor = Tutor(backend, review_answers=True, structured_correction=True)
         result = tutor(f"«{original}» Gapni tekshir va sababini ayt.", debug=True)
         self.assertEqual((result["answer"], result["validation"]), (f"{corrected}\n{reason}", "revised"))
+        draft_input = json.loads(backend.call_args_list[0].args[0][-1]["content"])
+        self.assertEqual(draft_input["original_sentence"], original)
 
     def test_unfinished_gemma_thought_is_not_returned_as_an_answer(self):
         tokenizer = Mock()
